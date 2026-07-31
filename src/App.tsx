@@ -806,79 +806,80 @@ export default function App() {
               <span>BACK TO CATALOG</span>
             </button>
 
+            {/* Header info (niche badges + title) */}
+            <div className="space-y-3 mb-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="bg-indigo-50 text-[#4648d4] border border-indigo-100 px-3 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono">
+                  {selectedTheme.niche}
+                </span>
+                {selectedTheme.best_seller && (
+                  <span className="bg-amber-500 text-white border border-amber-600 px-3 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider font-mono animate-pulse">
+                    ★ BEST SELLER
+                  </span>
+                )}
+                <div className="flex items-center space-x-0.5 bg-amber-50 border border-amber-100 px-3 py-0.5 rounded text-[10px] font-bold text-amber-600 font-mono">
+                  <span>★</span>
+                  <span>{selectedTheme.rating} ({selectedTheme.reviews} REVIEWS)</span>
+                </div>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight font-mono uppercase">
+                {selectedTheme.theme_name}
+              </h2>
+            </div>
+
             {/* Showcase details layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="flex flex-col w-full">
               
-              {/* Preview Block (Static Specs scrollable layout) */}
-              <div className="lg:col-span-6 space-y-4">
-                <div className="bg-slate-950 rounded border border-slate-800 shadow-xl overflow-hidden flex flex-col w-full h-[520px]">
-                  {/* Fake Browser top bar for consistent visual theme */}
-                  <div className="bg-slate-950 px-4 py-2.5 border-b border-slate-800 flex items-center space-x-1.5 shrink-0 select-none">
-                    <span className="w-2 h-2 rounded-full bg-slate-800"></span>
-                    <span className="w-2 h-2 rounded-full bg-slate-800"></span>
-                    <span className="w-2 h-2 rounded-full bg-slate-800"></span>
-                    <div className="flex-1 mx-4 bg-slate-900 border border-slate-850 rounded px-3 py-0.5 text-center text-slate-500 text-[8px] font-mono truncate">
-                      {selectedTheme.theme_name} Static Layout
-                    </div>
-                    <div className="text-[7.5px] font-mono font-bold tracking-widest text-[#4648d4] uppercase bg-[#4648d4]/10 border border-[#4648d4]/20 px-1.5 py-0.5 rounded">
-                      Static Spec
-                    </div>
+              {/* Preview Block (Static Specs scrollable layout - Full Width) */}
+              <div className="w-full bg-slate-950 rounded border border-slate-800 shadow-xl overflow-hidden flex flex-col h-[580px] md:h-[620px] mb-8">
+                {/* Fake Browser top bar for consistent visual theme */}
+                <div className="bg-slate-950 px-4 py-2.5 border-b border-slate-800 flex items-center space-x-1.5 shrink-0 select-none">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                  <div className="flex-1 mx-4 bg-slate-900 border border-slate-850 rounded px-3 py-0.5 text-center text-slate-500 text-[8px] font-mono truncate">
+                    {selectedTheme.theme_name} Static Layout Preview
                   </div>
-                  
-                  {/* Scrollable screenshot container */}
-                  <div className="flex-1 w-full overflow-y-auto bg-[#0d0f17] relative overflow-x-hidden">
-                    {selectedTheme.download_url ? (
-                      <div className="w-full flex flex-col items-center overflow-x-hidden relative">
-                        {/* Screenshot Image */}
-                        <img 
-                          src={selectedTheme.download_url} 
-                          alt={selectedTheme.theme_name} 
-                          className={`${
-                            selectedTheme.theme_name === 'AURA Syndicate' || selectedTheme.download_url.includes('-mobile')
-                              ? 'w-full'
-                              : 'w-[180%] max-w-none'
-                          } h-auto block select-none pointer-events-none animate-fade-in-up`}
-                          style={{ WebkitUserDrag: 'none' } as React.CSSProperties}
-                        />
-                        {/* Diagonally repeating watermark grid overlay */}
-                        <div className="absolute inset-0 z-10 pointer-events-none bg-repeat opacity-40" style={{
-                          backgroundImage: 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'250\' viewBox=\'0 0 250 250\'><text fill=\'rgba(255,255,255,0.06)\' font-size=\'10\' font-family=\'monospace\' x=\'20\' y=\'120\' transform=\'rotate(-30 120 120)\'>FLUXX STORE STATIC SPEC - PROTECTED</text></svg>")'
-                        }} />
-                      </div>
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-400 font-mono text-xs select-none">
-                        NO SPEC IMAGE AVAILABLE
-                      </div>
-                    )}
+                  <div className="text-[7.5px] font-mono font-bold tracking-widest text-[#4648d4] uppercase bg-[#4648d4]/10 border border-[#4648d4]/20 px-1.5 py-0.5 rounded">
+                    Static Spec
                   </div>
+                </div>
+                
+                {/* Scrollable screenshot container */}
+                <div className="flex-1 w-full overflow-y-auto bg-[#0d0f17] relative overflow-x-hidden">
+                  {selectedTheme.download_url ? (
+                    <div className="w-full flex flex-col items-center overflow-x-hidden relative">
+                      {/* Screenshot Image */}
+                      <img 
+                        src={selectedTheme.download_url} 
+                        alt={selectedTheme.theme_name} 
+                        className={`${
+                          selectedTheme.theme_name === 'AURA Syndicate' || selectedTheme.download_url.includes('-mobile')
+                            ? 'w-full'
+                            : 'w-[140%] md:w-[120%] max-w-none'
+                        } h-auto block select-none pointer-events-none animate-fade-in-up`}
+                        style={{ WebkitUserDrag: 'none' } as React.CSSProperties}
+                      />
+                      {/* Diagonally repeating watermark grid overlay */}
+                      <div className="absolute inset-0 z-10 pointer-events-none bg-repeat opacity-40" style={{
+                        backgroundImage: 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'250\' viewBox=\'0 0 250 250\'><text fill=\'rgba(255,255,255,0.06)\' font-size=\'10\' font-family=\'monospace\' x=\'20\' y=\'120\' transform=\'rotate(-30 120 120)\'>FLUXX STORE STATIC SPEC - PROTECTED</text></svg>")'
+                      }} />
+                    </div>
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-slate-400 font-mono text-xs select-none">
+                      NO SPEC IMAGE AVAILABLE
+                    </div>
+                  )}
                 </div>
               </div>
 
-
-              {/* Text Information Block */}
-              <div className="lg:col-span-6 space-y-6 lg:pl-2">
-                {/* Header detail */}
-                <div className="space-y-3.5">
-                  <div className="flex items-center space-x-2.5">
-                    <span className="bg-indigo-50 text-[#4648d4] border border-indigo-100 px-3 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono">
-                      {selectedTheme.niche}
-                    </span>
-                    {selectedTheme.best_seller && (
-                      <span className="bg-amber-500 text-white border border-amber-600 px-3 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider font-mono animate-pulse">
-                        ★ BEST SELLER
-                      </span>
-                    )}
-                    <div className="flex items-center space-x-0.5 bg-amber-50 border border-amber-100 px-3 py-0.5 rounded text-[10px] font-bold text-amber-600 font-mono">
-                      <span>★</span>
-                      <span>{selectedTheme.rating} ({selectedTheme.reviews} REVIEWS)</span>
-                    </div>
-                  </div>
-
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight font-mono uppercase">
-                    {selectedTheme.theme_name}
-                  </h2>
-                  <div className="space-y-4">
-                    <p className="text-slate-600 text-sm md:text-base leading-relaxed">
+              {/* Specs & Detailed Information Grid below */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                {/* Left Column (Description & Features) */}
+                <div className="lg:col-span-7 space-y-6">
+                  <div className="space-y-4 bg-slate-50 p-6 rounded border border-slate-200/60">
+                    <p className="text-slate-700 text-sm md:text-base leading-relaxed">
                       {selectedTheme.description}
                     </p>
                     
@@ -901,75 +902,79 @@ export default function App() {
                       )}
                     </div>
                   </div>
-                </div>
 
-                {/* Pricing / CTA Section */}
-                <div className="bg-white p-5 rounded border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-5 relative overflow-hidden">
-                  <div className="absolute top-0 left-0 w-[3px] h-full bg-[#4648d4]"></div>
-                  <div>
-                    <span className="text-[9px] text-slate-400 uppercase tracking-widest font-bold block mb-0.5 font-mono">LICENSING COST</span>
-                    <div className="flex items-baseline space-x-2">
-                      <span className="text-2xl font-bold text-slate-900 font-mono">₹{selectedTheme.price.toFixed(2)}</span>
-                      <span className="text-xs text-slate-400 line-through font-mono">₹{(selectedTheme.price * 1.5).toFixed(2)}</span>
+                  {/* Features List */}
+                  <div className="space-y-3">
+                    <h3 className="text-slate-900 font-bold text-xs uppercase tracking-wider font-mono border-b border-slate-200 pb-2">
+                      CONFIGURATION MATRIX
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {selectedTheme.features.map(feat => (
+                        <div key={feat} className="flex items-start space-x-2">
+                          <CheckCircle2 className="w-4.5 h-4.5 text-[#4648d4] shrink-0 mt-0.5" />
+                          <span className="text-xs text-slate-600 leading-relaxed font-semibold">{feat}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
-
-                  {/* Buy CTA */}
-                  <button 
-                    onClick={() => {
-                      trackCheckoutStart(selectedTheme);
-                      const confirmBuy = window.confirm(`Ready to download AURA ${selectedTheme.theme_name}?\n\nThis will trigger a simulated purchase event in the Admin Funnel and download the files.`);
-                      if (confirmBuy) {
-                        trackPurchase(selectedTheme);
-                        alert(`Thank you for purchasing AURA ${selectedTheme.theme_name}!\n\nThe zip file '${selectedTheme.folder_name}.zip' is ready for download in your themes output directory.`);
-                      }
-                    }}
-                    className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white px-6 py-3.5 rounded font-bold text-xs flex items-center justify-center space-x-2 transition-colors active:scale-[0.98] cursor-pointer font-mono uppercase tracking-wider"
-                  >
-                    <ShoppingBag className="w-4 h-4" />
-                    <span>PURCHASE PRESET</span>
-                  </button>
                 </div>
 
-                {/* Features List */}
-                <div className="space-y-3">
-                  <h3 className="text-slate-900 font-bold text-xs uppercase tracking-wider font-mono border-b border-slate-200 pb-2">
-                    CONFIGURATION MATRIX
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {selectedTheme.features.map(feat => (
-                      <div key={feat} className="flex items-start space-x-2">
-                        <CheckCircle2 className="w-4.5 h-4.5 text-[#4648d4] shrink-0 mt-0.5" />
-                        <span className="text-xs text-slate-600 leading-relaxed font-semibold">{feat}</span>
+                {/* Right Column (Pricing & Specifications) */}
+                <div className="lg:col-span-5 space-y-6">
+                  {/* Pricing / CTA Section */}
+                  <div className="bg-white p-5 rounded border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-5 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-[3px] h-full bg-[#4648d4]"></div>
+                    <div>
+                      <span className="text-[9px] text-slate-400 uppercase tracking-widest font-bold block mb-0.5 font-mono">LICENSING COST</span>
+                      <div className="flex items-baseline space-x-2">
+                        <span className="text-2xl font-bold text-slate-900 font-mono">₹{selectedTheme.price.toFixed(2)}</span>
+                        <span className="text-xs text-slate-400 line-through font-mono">₹{(selectedTheme.price * 1.5).toFixed(2)}</span>
                       </div>
-                    ))}
+                    </div>
+
+                    {/* Buy CTA */}
+                    <button 
+                      onClick={() => {
+                        trackCheckoutStart(selectedTheme);
+                        const confirmBuy = window.confirm(`Ready to download AURA ${selectedTheme.theme_name}?\n\nThis will trigger a simulated purchase event in the Admin Funnel and download the files.`);
+                        if (confirmBuy) {
+                          trackPurchase(selectedTheme);
+                          alert(`Thank you for purchasing AURA ${selectedTheme.theme_name}!\n\nThe zip file '${selectedTheme.folder_name}.zip' is ready for download in your themes output directory.`);
+                        }
+                      }}
+                      className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white px-6 py-3.5 rounded font-bold text-xs flex items-center justify-center space-x-2 transition-colors active:scale-[0.98] cursor-pointer font-mono uppercase tracking-wider"
+                    >
+                      <ShoppingBag className="w-4 h-4" />
+                      <span>PURCHASE PRESET</span>
+                    </button>
+                  </div>
+
+                  {/* Developer documentation layout info */}
+                  <div className="space-y-3">
+                    <h3 className="text-slate-900 font-bold text-xs uppercase tracking-wider font-mono border-b border-slate-200 pb-2">
+                      LIQUID SPECIFICATIONS
+                    </h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[10px] font-mono">
+                      <div className="p-3 bg-slate-50 border border-slate-200 rounded">
+                        <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">ENGINE</span>
+                        <span className="text-slate-800 font-bold">LIQUID OS 2.0</span>
+                      </div>
+                      <div className="p-3 bg-slate-50 border border-slate-200 rounded">
+                        <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">STYLING</span>
+                        <span className="text-slate-800 font-bold">VANILLA CSS</span>
+                      </div>
+                      <div className="p-3 bg-slate-50 border border-slate-200 rounded">
+                        <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">STRUCTURE</span>
+                        <span className="text-slate-800 font-bold">CLEAN SCHEMAS</span>
+                      </div>
+                      <div className="p-3 bg-slate-50 border border-slate-200 rounded">
+                        <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">FORMAT</span>
+                        <span className="text-slate-800 font-bold">ARCHIVE ZIP</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Developer documentation layout info */}
-                <div className="space-y-3">
-                  <h3 className="text-slate-900 font-bold text-xs uppercase tracking-wider font-mono border-b border-slate-200 pb-2">
-                    LIQUID SPECIFICATIONS
-                  </h3>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[10px] font-mono">
-                    <div className="p-3 bg-slate-50 border border-slate-200 rounded">
-                      <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">ENGINE</span>
-                      <span className="text-slate-800 font-bold">LIQUID OS 2.0</span>
-                    </div>
-                    <div className="p-3 bg-slate-50 border border-slate-200 rounded">
-                      <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">STYLING</span>
-                      <span className="text-slate-800 font-bold">VANILLA CSS</span>
-                    </div>
-                    <div className="p-3 bg-slate-50 border border-slate-200 rounded">
-                      <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">STRUCTURE</span>
-                      <span className="text-slate-800 font-bold">CLEAN SCHEMAS</span>
-                    </div>
-                    <div className="p-3 bg-slate-50 border border-slate-200 rounded">
-                      <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">FORMAT</span>
-                      <span className="text-slate-800 font-bold">ARCHIVE ZIP</span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
