@@ -227,16 +227,21 @@ export default function App() {
 
   // Category grouping helper
   const getThemeCategory = (theme: Theme) => {
+    const folder = theme.folder_name;
+    if (folder === 'aura-theme' || folder === 'nomad-theme' || folder === 'wilder-heritage-theme') return 'Fashion & Apparel';
+    if (folder === 'chapters-theme') return 'Tech & Gadgets';
+    if (folder === 'galerie-modern-theme' || folder === 'paradox-luxe-theme' || folder === 'lumiere-theme') return 'Luxury & Lifestyle';
+    
     const fashionFolders = ['aurora-flow', 'haute-couture', 'brutalist-street', 'sleek-apparel', 'kinetic-motion', 'bold-skincare'];
     const techFolders = ['apex-tech', 'titan-wearables', 'resonance-audio', 'venture-grid'];
     const luxuryFolders = ['monolith-minimalist', 'noir-prestige', 'narrative-studio', 'the-gazette', 'pure-living', 'atelier-studio', 'crafted-legacy'];
     const businessFolders = ['syndicate-trade', 'matrix-digital'];
 
-    if (fashionFolders.includes(theme.folder_name)) return 'Fashion & Apparel';
-    if (techFolders.includes(theme.folder_name)) return 'Tech & Gadgets';
-    if (luxuryFolders.includes(theme.folder_name)) return 'Luxury & Lifestyle';
-    if (businessFolders.includes(theme.folder_name)) return 'Business & SaaS';
-    return 'Creative & Boutique';
+    if (fashionFolders.includes(folder)) return 'Fashion & Apparel';
+    if (techFolders.includes(folder)) return 'Tech & Gadgets';
+    if (luxuryFolders.includes(folder)) return 'Luxury & Lifestyle';
+    if (businessFolders.includes(folder)) return 'Business & SaaS';
+    return 'Luxury & Lifestyle';
   };
 
   const categoriesList = ['All', 'Fashion & Apparel', 'Tech & Gadgets', 'Luxury & Lifestyle', 'Business & SaaS'];

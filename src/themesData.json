@@ -90,5 +90,76 @@
     ],
     "download_url": "/theme-previews/paradox-luxe.jpg",
     "best_seller": true
+  },
+  {
+    "theme_name": "Nomad",
+    "folder_name": "nomad-theme",
+    "price": 599,
+    "rating": 4.97,
+    "reviews": 36,
+    "niche": "Streetwear & Fashion",
+    "description": "Premium clothing storefront preset designed for streetwear, D2C fashion, and luxury apparel. Includes full-screen cinematic banner sections and sticky filters.",
+    "features": [
+      "Full-screen cinematic hero banner",
+      "Mega menu & predictive search",
+      "Variant swatches & size guides",
+      "Sticky Add to Cart button",
+      "Countdown promo timer bar"
+    ],
+    "animations": [
+      "Cinematic Hero Scroll Fades",
+      "Smooth Collection Swipe Scrollers",
+      "Thumb-friendly Sticky Filters",
+      "AJAX Slide-Out Cart drawer"
+    ],
+    "download_url": "/theme-previews/nomad.jpg",
+    "best_seller": true
+  },
+  {
+    "theme_name": "Lumière",
+    "folder_name": "lumiere-theme",
+    "price": 599,
+    "rating": 4.99,
+    "reviews": 42,
+    "niche": "Fine Jewellery & Luxury",
+    "description": "Luxury jewellery storefront layout designed for fine diamonds, wedding collections, and handmade accessories. Incorporates elegant typography and custom engraving options.",
+    "features": [
+      "Craftsmanship editorial panels",
+      "Stone & metal custom selectors",
+      "Ring size visual helper popup",
+      "Diamond authenticity trust badges",
+      "Insured shipping secure checkout"
+    ],
+    "animations": [
+      "Luxury Gold Accent animations",
+      "Zoom on hover craftsmanship details",
+      "Gesture-based swipe collections",
+      "Premium card-hover highlight drifts"
+    ],
+    "download_url": "/theme-previews/lumiere.jpg",
+    "best_seller": true
+  },
+  {
+    "theme_name": "Chapters",
+    "folder_name": "chapters-theme",
+    "price": 599,
+    "rating": 4.94,
+    "reviews": 21,
+    "niche": "Online Book Store",
+    "description": "Cozy library-inspired e-commerce bookstore layout. Features browse by genre shelves, author spotlights, and sample chapter drawers.",
+    "features": [
+      "Cozy library-inspired genre shelf",
+      "Browse by author & publisher specs",
+      "Book preview & sample chapters drawer",
+      "Physical & digital download formats",
+      "Student bundle discounts setup"
+    ],
+    "animations": [
+      "Book Shelf Reveal transitions",
+      "Reading goal progress animations",
+      "Inside Look flipbook animations",
+      "Fictional banner slide transitions"
+    ],
+    "download_url": "/theme-previews/chapters.jpg"
   }
 ]
