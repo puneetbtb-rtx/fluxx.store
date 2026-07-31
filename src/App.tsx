@@ -22,7 +22,9 @@ import {
   Copy,
   Terminal,
   Database,
-  Server
+  Server,
+  Monitor,
+  Smartphone
 } from 'lucide-react';
 import themesDataRaw from './themesData.json';
 const themesData = themesDataRaw as Theme[];
@@ -89,6 +91,13 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [copiedCodeIndex, setCopiedCodeIndex] = useState<number | null>(null);
+  const [detailDevice, setDetailDevice] = useState<'desktop' | 'mobile'>('desktop');
+
+  useEffect(() => {
+    if (selectedTheme) {
+      setDetailDevice('desktop');
+    }
+  }, [selectedTheme]);
 
 
 
@@ -832,30 +841,58 @@ export default function App() {
               
               {/* Preview Block (Static Specs scrollable layout - Full Width) */}
               <div className="w-full bg-slate-950 rounded border border-slate-800 shadow-xl overflow-hidden flex flex-col h-[580px] md:h-[620px] mb-8">
-                {/* Fake Browser top bar for consistent visual theme */}
-                <div className="bg-slate-950 px-4 py-2.5 border-b border-slate-800 flex items-center space-x-1.5 shrink-0 select-none">
-                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
-                  <div className="flex-1 mx-4 bg-slate-900 border border-slate-850 rounded px-3 py-0.5 text-center text-slate-500 text-[8px] font-mono truncate">
-                    {selectedTheme.theme_name} Static Layout Preview
+                {/* Fake Browser top bar with viewport toggles */}
+                <div className="bg-slate-950 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between shrink-0 select-none">
+                  <div className="flex items-center space-x-1.5">
+                    <span className="w-2 h-2 rounded-full bg-red-500/80"></span>
+                    <span className="w-2 h-2 rounded-full bg-yellow-500/80"></span>
+                    <span className="w-2 h-2 rounded-full bg-green-500/80"></span>
                   </div>
-                  <div className="text-[7.5px] font-mono font-bold tracking-widest text-[#4648d4] uppercase bg-[#4648d4]/10 border border-[#4648d4]/20 px-1.5 py-0.5 rounded">
-                    Static Spec
+
+                  {/* Device Switcher Controls */}
+                  <div className="flex items-center bg-slate-900 border border-slate-800 p-0.5 rounded">
+                    <button 
+                      onClick={() => setDetailDevice('desktop')}
+                      className={`px-3 py-1 rounded text-[9px] font-mono font-bold uppercase tracking-wider flex items-center space-x-1 transition-all cursor-pointer ${
+                        detailDevice === 'desktop' ? 'bg-[#4648d4] text-white' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <Monitor className="w-3 h-3" />
+                      <span>Desktop View</span>
+                    </button>
+                    <button 
+                      onClick={() => setDetailDevice('mobile')}
+                      className={`px-3 py-1 rounded text-[9px] font-mono font-bold uppercase tracking-wider flex items-center space-x-1 transition-all cursor-pointer ${
+                        detailDevice === 'mobile' ? 'bg-[#4648d4] text-white' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <Smartphone className="w-3 h-3" />
+                      <span>Mobile View</span>
+                    </button>
+                  </div>
+
+                  <div className="text-[7px] font-mono font-bold tracking-widest text-[#4648d4] uppercase bg-[#4648d4]/10 border border-[#4648d4]/20 px-1.5 py-0.5 rounded">
+                    {detailDevice === 'desktop' ? 'Desktop Spec' : 'Mobile Spec'}
                   </div>
                 </div>
                 
                 {/* Scrollable screenshot container */}
                 <div className="flex-1 w-full overflow-y-auto bg-[#0d0f17] relative overflow-x-hidden">
                   {selectedTheme.download_url ? (
-                    <div className="w-full flex flex-col items-center overflow-x-hidden relative">
+                    <div className="w-full flex flex-col items-center overflow-x-hidden relative min-h-full justify-start py-4">
                       {/* Screenshot Image */}
                       <img 
-                        src={selectedTheme.download_url} 
+                        src={
+                          selectedTheme.theme_name === 'AURA Syndicate'
+                            ? '/theme-previews/aura-syndicate.jpg'
+                            : detailDevice === 'mobile'
+                              ? `/theme-previews/${selectedTheme.folder_name.replace('-theme', '')}-mobile.jpg`
+                              : `/theme-previews/${selectedTheme.folder_name.replace('-theme', '')}.jpg`
+                        } 
                         alt={selectedTheme.theme_name} 
                         className={`${
-                          selectedTheme.theme_name === 'AURA Syndicate' || selectedTheme.download_url.includes('-mobile')
-                            ? 'w-full'
+                          selectedTheme.theme_name === 'AURA Syndicate' || detailDevice === 'mobile'
+                            ? 'w-full max-w-[390px] border border-slate-800/80 shadow-2xl rounded-lg bg-[#0d0f17]'
                             : 'w-[140%] md:w-[120%] max-w-none'
                         } h-auto block select-none pointer-events-none animate-fade-in-up`}
                         style={{ WebkitUserDrag: 'none' } as React.CSSProperties}
