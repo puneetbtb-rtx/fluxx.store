@@ -898,7 +898,7 @@ export default function App() {
                         className={`${
                           selectedTheme.theme_name === 'AURA Syndicate' || detailDevice === 'mobile'
                             ? 'w-full max-w-[390px] border border-slate-800/80 shadow-2xl rounded-lg bg-[#0d0f17]'
-                            : 'w-[140%] md:w-[120%] max-w-none'
+                            : 'w-full'
                         } h-auto block select-none pointer-events-none animate-fade-in-up`}
                         style={{ WebkitUserDrag: 'none' } as React.CSSProperties}
                       />
