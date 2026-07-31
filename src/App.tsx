@@ -826,21 +826,25 @@ export default function App() {
                   </div>
                   
                   {/* Scrollable screenshot container */}
-                  <div className="flex-1 w-full overflow-y-auto bg-[#0d0f17] relative">
+                  <div className="flex-1 w-full overflow-y-auto bg-[#0d0f17] relative overflow-x-hidden">
                     {selectedTheme.download_url ? (
-                      <>
+                      <div className="w-full flex flex-col items-center overflow-x-hidden relative">
                         {/* Screenshot Image */}
                         <img 
                           src={selectedTheme.download_url} 
                           alt={selectedTheme.theme_name} 
-                          className="w-full h-auto block select-none pointer-events-none animate-fade-in-up"
+                          className={`${
+                            selectedTheme.theme_name === 'AURA Syndicate' || selectedTheme.download_url.includes('-mobile')
+                              ? 'w-full'
+                              : 'w-[180%] max-w-none'
+                          } h-auto block select-none pointer-events-none animate-fade-in-up`}
                           style={{ WebkitUserDrag: 'none' } as React.CSSProperties}
                         />
                         {/* Diagonally repeating watermark grid overlay */}
                         <div className="absolute inset-0 z-10 pointer-events-none bg-repeat opacity-40" style={{
                           backgroundImage: 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'250\' viewBox=\'0 0 250 250\'><text fill=\'rgba(255,255,255,0.06)\' font-size=\'10\' font-family=\'monospace\' x=\'20\' y=\'120\' transform=\'rotate(-30 120 120)\'>FLUXX STORE STATIC SPEC - PROTECTED</text></svg>")'
                         }} />
-                      </>
+                      </div>
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-slate-400 font-mono text-xs select-none">
                         NO SPEC IMAGE AVAILABLE
