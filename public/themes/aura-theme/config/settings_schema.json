@@ -1,0 +1,117 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "AURA Cyber Brutalist",
+    "theme_version": "1.0.0",
+    "theme_author": "Antigravity",
+    "theme_documentation_url": "https://github.com",
+    "theme_support_url": "https://github.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "aura_color_background",
+        "label": "Background Color",
+        "default": "#131313"
+      },
+      {
+        "type": "color",
+        "id": "aura_color_primary",
+        "label": "Primary Accent Color (Cyber Lime)",
+        "default": "#c3f400"
+      },
+      {
+        "type": "color",
+        "id": "aura_color_secondary",
+        "label": "Secondary Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "aura_color_on_background",
+        "label": "Body Text Color",
+        "default": "#e5e2e1"
+      },
+      {
+        "type": "color",
+        "id": "aura_color_surface_container",
+        "label": "Surface Container Low",
+        "default": "#201f1f"
+      },
+      {
+        "type": "color",
+        "id": "aura_color_surface_container_high",
+        "label": "Surface Container High",
+        "default": "#2a2a2a"
+      },
+      {
+        "type": "color",
+        "id": "aura_color_surface_container_highest",
+        "label": "Surface Container Highest",
+        "default": "#353534"
+      },
+      {
+        "type": "color",
+        "id": "aura_color_on_surface_variant",
+        "label": "On-Surface Variant Text",
+        "default": "#c4c9ac"
+      }
+    ]
+  },
+  {
+    "name": "Logo & Brand assets",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "aura_logo",
+        "label": "Logo Image"
+      },
+      {
+        "type": "range",
+        "id": "aura_logo_width",
+        "min": 50,
+        "max": 250,
+        "step": 10,
+        "default": 100,
+        "unit": "px",
+        "label": "Logo Custom Width"
+      },
+      {
+        "type": "image_picker",
+        "id": "aura_favicon",
+        "label": "Favicon Image"
+      }
+    ]
+  },
+  {
+    "name": "Social Media Connections",
+    "settings": [
+      {
+        "type": "text",
+        "id": "aura_social_instagram_link",
+        "label": "Instagram Link",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "aura_social_tiktok_link",
+        "label": "TikTok Link",
+        "default": "https://tiktok.com"
+      },
+      {
+        "type": "text",
+        "id": "aura_social_twitter_link",
+        "label": "Twitter Link",
+        "default": "https://twitter.com"
+      },
+      {
+        "type": "text",
+        "id": "aura_social_discord_link",
+        "label": "Discord Link",
+        "default": "https://discord.gg"
+      }
+    ]
+  }
+]

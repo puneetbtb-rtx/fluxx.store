@@ -1,0 +1,52 @@
+<!-- snippets/breadcrumbs.liquid -->
+{%- unless template == 'index' or template == 'cart' or template == 'list-collections' -%}
+  <nav class="py-4 font-sans text-xs uppercase tracking-wider text-on-surface-variant/70 border-b border-primary/5" role="navigation" aria-label="breadcrumbs">
+    <a href="/" class="hover:text-primary transition-colors">{{ 'general.breadcrumbs.home' | t }}</a>
+    
+    {%- if template contains 'page' -%}
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span class="text-primary font-bold">{{ page.title }}</span>
+      
+    {%- elsif template contains 'product' -%}
+      {%- if collection -%}
+        <span class="mx-2" aria-hidden="true">/</span>
+        {%- if collection.handle -%}
+          <a href="{{ collection.url }}" class="hover:text-primary transition-colors">{{ collection.title }}</a>
+        {%- endif -%}
+      {%- endif -%}
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span class="text-primary font-bold">{{ product.title }}</span>
+      
+    {%- elsif template contains 'collection' and collection.handle -%}
+      <span class="mx-2" aria-hidden="true">/</span>
+      {%- if current_tags -%}
+        {%- capture url -%}/collections/{{ collection.handle }}{%- endcapture -%}
+        {{ collection.title | link_to: url, class: 'hover:text-primary transition-colors' }}
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span class="text-primary font-bold">{{ current_tags | join: " + " }}</span>
+      {%- else -%}
+        <span class="text-primary font-bold">{{ collection.title }}</span>
+      {%- endif -%}
+      
+    {%- elsif template == 'blog' -%}
+      <span class="mx-2" aria-hidden="true">/</span>
+      {%- if current_tags -%}
+        {{ blog.title | link_to: blog.url, class: 'hover:text-primary transition-colors' }}
+        <span class="mx-2" aria-hidden="true">/</span>
+        <span class="text-primary font-bold">{{ current_tags | join: " + " }}</span>
+      {%- else -%}
+        <span class="text-primary font-bold">{{ blog.title }}</span>
+      {%- endif -%}
+      
+    {%- elsif template == 'article' -%}
+      <span class="mx-2" aria-hidden="true">/</span>
+      {{ blog.title | link_to: blog.url, class: 'hover:text-primary transition-colors' }}
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span class="text-primary font-bold">{{ article.title }}</span>
+      
+    {%- else -%}
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span class="text-primary font-bold">{{ page_title }}</span>
+    {%- endif -%}
+  </nav>
+{%- endunless -%}

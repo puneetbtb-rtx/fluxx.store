@@ -1,0 +1,86 @@
+<!-- sections/newsletter.liquid -->
+<section class="py-16 md:py-24 bg-primary text-black border-y-2 border-black/10 reveal-on-scroll">
+  <div class="px-margin-mobile md:px-margin-desktop flex flex-col lg:flex-row items-center gap-12">
+    
+    <!-- Info Side -->
+    <div class="flex-1 text-left w-full">
+      <h2 class="font-display text-4xl sm:text-6xl md:text-7xl uppercase italic leading-none mb-4 font-black">
+        {{ section.settings.aura_title | default: 'Stay <br> Wired.' }}
+      </h2>
+      {%- if section.settings.aura_subheading != blank -%}
+        <p class="font-sans font-bold text-sm sm:text-base tracking-wide uppercase">
+          {{ section.settings.aura_subheading }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- Form Side -->
+    <div class="flex-1 w-full">
+      {%- form 'customer', class: 'flex flex-col gap-6 m-0 w-full' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        
+        <div class="relative w-full">
+          <label class="block font-sans font-bold text-xs uppercase tracking-widest mb-2" for="NewsletterEmail-{{ section.id }}">
+            Electronic Mail
+          </label>
+          <input id="NewsletterEmail-{{ section.id }}"
+                 type="email"
+                 name="contact[email]"
+                 class="w-full bg-transparent border-b-4 border-black text-2xl sm:text-3xl font-display font-black placeholder:text-black/25 focus:outline-none focus:border-white transition-colors py-2 uppercase rounded-none"
+                 value="{{ form.email }}"
+                 placeholder="YOUR@IDENTITY.COM"
+                 aria-label="Email Address"
+                 required>
+        </div>
+
+        {%- if form.posted_successfully? -%}
+          <p class="font-sans font-bold text-xs text-black bg-white px-4 py-2 border border-black uppercase tracking-wider self-start animate-pulse">
+            Connection Initialized. Welcome to the Void.
+          </p>
+        {%- elsif form.errors -%}
+          <p class="font-sans font-bold text-xs text-white bg-hyper-pink px-4 py-2 uppercase tracking-wider self-start">
+            {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+          </p>
+        {%- endif -%}
+
+        <button class="w-full sm:w-auto self-start bg-black text-primary font-sans font-bold text-sm px-12 py-5 uppercase hover:bg-white hover:text-black transition-all neo-brutal-shadow duration-200" 
+                type="submit">
+          {{ section.settings.aura_button_text | default: 'Initialize Connection' }}
+        </button>
+      {%- endform -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter Connection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "aura_title",
+      "label": "Heading",
+      "default": "Stay <br> Wired."
+    },
+    {
+      "type": "text",
+      "id": "aura_subheading",
+      "label": "Subheading",
+      "default": "Don't miss the next drop. 0% fluff, 100% curation."
+    },
+    {
+      "type": "text",
+      "id": "aura_button_text",
+      "label": "Submit Button Label",
+      "default": "Initialize Connection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Connection",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

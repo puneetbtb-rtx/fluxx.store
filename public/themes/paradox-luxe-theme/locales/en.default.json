@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "THE INNER CIRCLE",
+      "text": "You must be of legal age to view our premium collections. Please verify your age.",
+      "verify": "I AM 18+",
+      "exit": "EXIT"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "shop": "Shop",
+      "cart": "Shopping Bag",
+      "404": "Not Found"
+    },
+    "accessibility": {
+      "back_to_top": "Back to Top"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Search collections...",
+      "cart_count": "Cart Item Count"
+    },
+    "announcement": {
+      "countdown_prefix": "LATEST DROP CLOSES IN:"
+    },
+    "newsletter": {
+      "placeholder": "EMAIL ADDRESS",
+      "button": "SUBSCRIBE",
+      "alert_success": "Welcome to the collective."
+    }
+  }
+}

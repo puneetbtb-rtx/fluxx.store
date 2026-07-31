@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Theme Info",
+    "theme_name": "Paradox Luxe",
+    "theme_version": "1.0.0",
+    "theme_author": "Antigravity",
+    "theme_documentation_url": "https://documentation.ourtheme.com",
+    "theme_support_url": "https://support.ourtheme.com"
+  },
+  {
+    "name": "Design Tokens & Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "paradox_color_primary",
+        "label": "Primary Brand Color",
+        "default": "#b60059"
+      },
+      {
+        "type": "color",
+        "id": "paradox_color_secondary",
+        "label": "Secondary Brand Color",
+        "default": "#625e5a"
+      },
+      {
+        "type": "color",
+        "id": "paradox_color_background",
+        "label": "Canvas Background",
+        "default": "#fff8f4"
+      },
+      {
+        "type": "color",
+        "id": "paradox_color_on_surface",
+        "label": "Primary Text",
+        "default": "#1e1b18"
+      },
+      {
+        "type": "checkbox",
+        "id": "paradox_enable_rtl",
+        "label": "Enable Right-to-Left (RTL) Layout",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "paradox_logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "paradox_logo_width",
+        "min": 50,
+        "max": 250,
+        "step": 10,
+        "default": 160,
+        "unit": "px",
+        "label": "Custom logo width"
+      }
+    ]
+  },
+  {
+    "name": "Age Gate Verification",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "paradox_enable_age_verifier",
+        "label": "Enable Age Gate Dialog Modal",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "paradox_age_title",
+        "label": "Age Gate Title Text",
+        "default": "THE INNER CIRCLE"
+      },
+      {
+        "type": "textarea",
+        "id": "paradox_age_text",
+        "label": "Age Gate Text",
+        "default": "You must be of legal age to view our premium collections. Please verify your age."
+      },
+      {
+        "type": "number",
+        "id": "paradox_age_limit",
+        "label": "Minimum age threshold",
+        "default": 18
+      }
+    ]
+  },
+  {
+    "name": "Social Networks links",
+    "settings": [
+      {
+        "type": "text",
+        "id": "paradox_social_instagram_link",
+        "label": "Instagram profile link",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "paradox_social_facebook_link",
+        "label": "Facebook profile link",
+        "default": "https://facebook.com"
+      }
+    ]
+  }
+]

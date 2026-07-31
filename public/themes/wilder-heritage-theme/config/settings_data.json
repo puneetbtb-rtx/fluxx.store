@@ -1,0 +1,42 @@
+{
+  "current": {
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {}
+      },
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "settings": {
+      "wilder_color_primary": "#182519",
+      "wilder_color_secondary": "#934b1b",
+      "wilder_color_background": "#fff8f3",
+      "wilder_color_on_surface": "#1f1b15",
+      "wilder_color_on_surface_variant": "#444842",
+      "wilder_color_surface_container": "#f6ece3",
+      "wilder_color_surface_container_low": "#fbf2e8",
+      "wilder_color_surface_container_high": "#f0e7dd",
+      "wilder_color_surface_container_highest": "#eae1d7",
+      "wilder_color_outline": "#747872",
+      "wilder_color_error": "#ba1a1a",
+      "wilder_enable_rtl": false,
+      "wilder_enable_age_verifier": false,
+      "wilder_age_title": "Age Verification",
+      "wilder_age_text": "You must be of legal age to enter this site. Please verify your age.",
+      "wilder_age_limit": 18,
+      "wilder_logo_width": 150,
+      "wilder_social_instagram_link": "https://instagram.com",
+      "wilder_social_tiktok_link": "https://tiktok.com",
+      "wilder_social_twitter_link": "https://twitter.com",
+      "wilder_social_facebook_link": "https://facebook.com"
+    }
+  },
+  "presets": {}
+}

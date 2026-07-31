@@ -1,0 +1,243 @@
+<!-- sections/main-product.liquid -->
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign featured_image = current_variant.featured_image | default: product.featured_image -%}
+
+<div class="py-20 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto">
+  
+  <!-- Breadcrumbs -->
+  <div class="mb-8">
+    {% render 'breadcrumbs' %}
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+    
+    <!-- Left Column: Gallery -->
+    <div class="space-y-6">
+      <div class="border border-outline/25 aspect-square overflow-hidden bg-surface-container/20 relative">
+        {%- if featured_image != blank -%}
+          <img id="ProductFeaturedImage" 
+               src="{{ featured_image | image_url: width: 1200 }}" 
+               alt="{{ featured_image.alt | escape }}" 
+               class="w-full h-full object-cover">
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'w-full h-full object-cover grayscale opacity-80' }}
+        {%- endif -%}
+      </div>
+      
+      {%- if product.images.size > 1 -%}
+        <div class="grid grid-cols-5 gap-3">
+          {%- for image in product.images -%}
+            <button class="border border-outline/10 hover:border-ochre-accent transition-colors aspect-square overflow-hidden bg-surface-container/10"
+                    onclick="document.getElementById('ProductFeaturedImage').src='{{ image | image_url: width: 1200 }}'">
+              <img src="{{ image | image_url: width: 200 }}" 
+                   alt="{{ image.alt | escape }}" 
+                   class="w-full h-full object-cover">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Right Column: Details -->
+    <div class="flex flex-col justify-start gap-6 text-left">
+      <div>
+        <span class="text-xs uppercase font-sans font-bold text-ochre-accent tracking-widest">{{ product.vendor }}</span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold uppercase italic mt-2 mb-3 text-primary">{{ product.title }}</h1>
+        
+        <div class="flex items-center gap-4">
+          <span class="font-sans text-2xl font-bold text-primary" id="ProductPrice">
+            {{ current_variant.price | money }}
+          </span>
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="font-sans text-lg text-secondary line-through">
+              {{ current_variant.compare_at_price | money }}
+            </span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="h-[1px] w-full bg-primary/10"></div>
+
+      <!-- Feature: Stock Counter Progress Bar -->
+      {%- if section.settings.galerie_show_stock_counter -%}
+        {%- assign threshold = section.settings.galerie_stock_threshold | default: 5 -%}
+        <div class="bg-surface-container p-4 border border-outline/10">
+          <div class="flex justify-between items-center mb-2 font-sans text-xs font-bold uppercase tracking-wider text-primary">
+            <span>Availability Status</span>
+            <span>
+              {%- if current_variant.inventory_management != blank and current_variant.inventory_quantity <= threshold and current_variant.inventory_quantity > 0 -%}
+                Only {{ current_variant.inventory_quantity }} left!
+              {%- elsif current_variant.available -%}
+                Acquirable & Available
+              {%- else -%}
+                Acquired / Sold Out
+              {%- endif -%}
+            </span>
+          </div>
+          <div class="w-full bg-white h-1.5 overflow-hidden border border-outline/15">
+            {%- assign pct = 100 -%}
+            {%- if current_variant.inventory_management != blank and current_variant.inventory_quantity <= threshold -%}
+              {%- assign pct = current_variant.inventory_quantity | times: 100 | divided_by: threshold -%}
+            {%- endif -%}
+            <div class="h-full {% if pct < 40 %}bg-error{% else %}bg-ochre-accent{% endif %} transition-all duration-300" style="width: {% if current_variant.available %}{{ pct }}{% else %}0{% endif %}%;"></div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Feature: Variant options using Color Swatches -->
+      {%- unless product.has_only_default_variant or section.settings.galerie_use_quick_order_list -%}
+        {%- form 'product', product, class: 'flex flex-col gap-6 m-0' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          
+          {%- for option in product.options_with_values -%}
+            {%- assign option_name_down = option.name | downcase -%}
+            
+            <div>
+              <label class="block font-sans font-bold text-xs uppercase tracking-widest text-primary mb-3">
+                {{ option.name }}
+              </label>
+              
+              {%- if option_name_down == 'color' or option_name_down == 'colour' -%}
+                <!-- Swatches selector -->
+                <div class="flex flex-wrap gap-3">
+                  {%- for value in option.values -%}
+                    <button type="button"
+                            class="color-swatch-btn {% if option.selected_value == value %}active{% endif %}"
+                            style="background-color: {{ value | downcase | replace: 'evergreen', '#2d3b2d' | replace: 'ochre', '#B48B41' | replace: 'charcoal', '#121212' | replace: 'canvas', '#F8F7F4' }};"
+                            onclick="location.search = '?variant=' + this.value"
+                            title="{{ value }}">
+                    </button>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+                <!-- Fallback standard option select -->
+                <select class="w-full bg-surface-container text-primary border border-outline/20 font-sans text-xs px-4 py-3 focus:border-ochre-accent focus:ring-0 outline-none uppercase cursor-pointer"
+                        onchange="location.search = '?variant=' + this.value">
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>
+                      {{ value }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+
+          <button type="submit" 
+                  class="w-full bg-charcoal hover:bg-ochre-accent text-white font-sans font-bold text-xs uppercase py-5 tracking-widest transition-colors {% unless current_variant.available %}opacity-50 cursor-not-allowed{% endunless %}"
+                  {% unless current_variant.available %}disabled{% endunless %}>
+            {%- if current_variant.available -%}Acquire Piece{%- else -%}Piece Acquired (Sold Out){%- endif -%}
+          </button>
+        {%- endform -%}
+      {%- endunless -%}
+
+      <!-- Feature: Quick Order List (multi-variant checkout grid) -->
+      {%- if section.settings.galerie_use_quick_order_list and product.variants.size > 1 -%}
+        <div class="border border-outline/20 p-6 bg-surface-container-low">
+          <h3 class="font-sans font-bold text-xs uppercase tracking-widest text-primary mb-4">Quick order list</h3>
+          <form action="/cart/add" method="post" enctype="multipart/form-data" class="space-y-4">
+            
+            {%- for variant in product.variants -%}
+              <div class="flex items-center justify-between border-b border-primary/5 pb-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 border border-outline/10 bg-white overflow-hidden">
+                    <img src="{{ variant.image | default: product.featured_image | image_url: width: 100 }}" class="w-full h-full object-cover">
+                  </div>
+                  <div>
+                    <p class="font-sans font-bold text-xs text-primary uppercase">{{ variant.title }}</p>
+                    <p class="font-sans text-[11px] text-secondary mt-0.5">
+                      {% if variant.available %}Available{% else %}Sold Out{% endif %} - {{ variant.price | money }}
+                    </p>
+                  </div>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                  <label class="sr-only">Qty</label>
+                  <input type="number" 
+                         name="updates[{{ variant.id }}]" 
+                         value="0" 
+                         min="0"
+                         {% unless variant.available %}disabled{% endunless %}
+                         class="w-16 bg-white border border-outline/20 text-center font-sans font-bold text-xs p-2 text-primary focus:border-ochre-accent focus:ring-0">
+                </div>
+              </div>
+            {%- endfor -%}
+
+            <button type="submit" class="w-full bg-charcoal hover:bg-ochre-accent text-white font-sans font-bold text-xs uppercase py-4 tracking-widest transition-colors">
+              Acquire Selected Pieces
+            </button>
+          </form>
+        </div>
+      {%- endif -%}
+
+      <!-- Feature: Quantity Pricing discount table -->
+      {%- if section.settings.galerie_show_qty_pricing -%}
+        <div class="bg-surface-container p-6 border border-outline/10">
+          <h3 class="font-sans font-bold text-xs uppercase tracking-widest text-primary mb-3">Collector Volume Price</h3>
+          <table class="w-full border-collapse font-sans text-xs text-left">
+            <thead>
+              <tr class="border-b border-outline/20">
+                <th class="pb-2 font-bold uppercase tracking-wider text-[10px]">Acquired Quantity</th>
+                <th class="pb-2 font-bold uppercase tracking-wider text-[10px] text-right">Discount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-primary/5">
+                <td class="py-2.5">Acquire 2+ Pieces</td>
+                <td class="py-2.5 text-right text-ochre-accent font-bold">10% OFF</td>
+              </tr>
+              <tr>
+                <td class="py-2.5">Acquire 5+ Pieces</td>
+                <td class="py-2.5 text-right text-ochre-accent font-bold">20% OFF</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      {%- endif -%}
+
+      <div class="h-[1px] w-full bg-primary/10"></div>
+
+      <!-- Description overview -->
+      {%- if product.description != blank -%}
+        <div class="font-sans text-sm sm:text-base text-secondary leading-relaxed space-y-4">
+          <label class="block font-sans font-bold text-xs uppercase tracking-widest text-primary">Curation Overview</label>
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Details",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "galerie_show_stock_counter",
+      "label": "Show Stock Availability progress bar",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "galerie_stock_threshold",
+      "label": "Low Stock Threshold quantity",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "galerie_use_quick_order_list",
+      "label": "Use Quick Order list layout",
+      "info": "Display bulk variants selection table.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "galerie_show_qty_pricing",
+      "label": "Display Quantity Discount Tiers",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

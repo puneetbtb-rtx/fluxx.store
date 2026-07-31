@@ -1,0 +1,116 @@
+<!-- sections/main-cart.liquid -->
+<div class="py-20 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto reveal-on-scroll">
+  
+  <div class="text-left mb-16 border-l-2 border-ochre-accent pl-6">
+    <h1 class="font-display text-4xl sm:text-6xl font-bold uppercase italic text-primary">Your bag</h1>
+    <p class="font-sans text-xs uppercase tracking-widest text-secondary mt-2">SHOPPING BAG COLLECTION</p>
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" class="w-full max-w-5xl mx-auto flex flex-col gap-8">
+      
+      <!-- Cart Table -->
+      <div class="border border-outline/10 overflow-x-auto">
+        <table class="w-full border-collapse text-left font-sans text-sm min-w-[600px]">
+          <thead>
+            <tr class="border-b border-outline/20 bg-surface-container-low/40">
+              <th class="p-6 font-bold uppercase tracking-wider text-xs">Acquired Artpiece</th>
+              <th class="p-6 font-bold uppercase tracking-wider text-xs text-center">Qty</th>
+              <th class="p-6 font-bold uppercase tracking-wider text-xs text-right">Acquisition Value</th>
+            </tr>
+          </thead>
+          
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr class="border-b border-outline/10 hover:bg-surface-container/5 transition-colors">
+                <!-- Info -->
+                <td class="p-6 flex gap-6 items-center">
+                  <div class="w-20 h-20 border border-outline/10 overflow-hidden flex-shrink-0 bg-surface-container/20">
+                    <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.product.title | escape }}" class="w-full h-full object-cover">
+                  </div>
+                  <div>
+                    <a href="{{ item.url }}" class="font-display text-base font-bold uppercase text-primary hover:text-ochre-accent transition-colors block italic">
+                      {{ item.product.title }}
+                    </a>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <p class="text-[10px] text-secondary uppercase mt-1">{{ item.variant.title }}</p>
+                    {%- endunless -%}
+                    <a href="/cart/change?line={{ forloop.index }}&quantity=0" 
+                       class="text-[9px] font-bold text-error uppercase tracking-widest hover:underline mt-2 inline-block">
+                      Release item
+                    </a>
+                  </div>
+                </td>
+
+                <!-- Quantity controls -->
+                <td class="p-6 text-center">
+                  <div class="flex border border-outline/35 max-w-[100px] mx-auto bg-white">
+                    <a href="/cart/change?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}"
+                       class="p-2.5 text-primary hover:text-ochre-accent transition-colors">-</a>
+                    <input type="number" 
+                           name="updates[]" 
+                           value="{{ item.quantity }}" 
+                           min="0" 
+                           class="bg-transparent border-0 text-center font-sans font-bold w-full focus:ring-0 outline-none p-0 text-primary text-xs">
+                    <a href="/cart/change?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}"
+                       class="p-2.5 text-primary hover:text-ochre-accent transition-colors">+</a>
+                  </div>
+                </td>
+
+                <!-- Total price -->
+                <td class="p-6 text-right font-sans text-base font-bold text-primary">
+                  {{ item.final_line_price | money }}
+                </td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Checkout Footer -->
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 border-t border-outline/10 pt-8">
+        <div>
+          <p class="font-sans text-xs text-secondary uppercase tracking-widest">TOTAL ACQUISITION VALUE</p>
+          <span class="font-sans text-3xl font-bold text-primary block mt-1">
+            {{ cart.total_price | money }}
+          </span>
+          <p class="text-[10px] text-secondary uppercase tracking-wider mt-1">Insured white-glove shipping calculated at checkout.</p>
+        </div>
+
+        <div class="flex gap-4 w-full sm:w-auto">
+          <button type="submit" 
+                  name="update" 
+                  class="flex-1 sm:flex-none border border-primary text-primary font-sans font-bold text-xs uppercase px-8 py-4 hover:bg-primary hover:text-white transition-colors rounded-none">
+            Update Bag
+          </button>
+          
+          <button type="submit" 
+                  name="checkout" 
+                  class="flex-grow sm:flex-none bg-primary text-white font-sans font-bold text-xs uppercase px-12 py-4 hover:bg-ochre-accent transition-colors rounded-none">
+            Proceed with Acquisition
+          </button>
+        </div>
+      </div>
+
+    </form>
+  {%- else -%}
+    <!-- Empty bag -->
+    <div class="text-center py-24 border border-dashed border-primary/25 max-w-xl mx-auto">
+      <span class="material-symbols-outlined text-5xl text-secondary mb-4">shopping_bag</span>
+      <h3 class="font-display text-2xl uppercase font-bold text-primary italic mb-2">Your collection is empty</h3>
+      <p class="text-secondary text-xs uppercase tracking-wider mb-8">Begin acquiring pieces by visiting the exhibitions.</p>
+      <a href="/collections/all" 
+         class="inline-block bg-primary text-white font-sans font-bold text-xs uppercase px-10 py-4 hover:bg-ochre-accent transition-colors rounded-none">
+        Exhibitions Store
+      </a>
+    </div>
+  {%- endif -%}
+
+</div>
+
+{% schema %}
+{
+  "name": "Cart Details",
+  "settings": []
+}
+{% endschema %}

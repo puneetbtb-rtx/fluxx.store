@@ -1,0 +1,35 @@
+<!-- snippets/breadcrumbs.liquid -->
+{%- unless template == 'index' or template == 'cart' or template == 'list-collections' -%}
+<nav class="font-sans text-xs font-bold uppercase tracking-widest text-secondary flex items-center gap-2 select-none" role="navigation" aria-label="breadcrumbs">
+  <a class="hover:text-paradox-pink transition-colors" href="/" title="Home">
+    {{ 'general.breadcrumbs.home' | t | default: 'Home' }}
+  </a>
+  
+  <span class="material-symbols-outlined text-[10px] text-secondary/40 font-bold">chevron_right</span>
+
+  {%- if template contains 'page' -%}
+    <span class="text-primary">{{ page.title }}</span>
+  
+  {%- elsif template contains 'product' -%}
+    {%- if collection.url -%}
+      <a class="hover:text-paradox-pink transition-colors" href="{{ collection.url }}">{{ collection.title }}</a>
+      <span class="material-symbols-outlined text-[10px] text-secondary/40 font-bold">chevron_right</span>
+    {%- endif -%}
+    <span class="text-primary">{{ product.title }}</span>
+  
+  {%- elsif template contains 'collection' and collection.handle -%}
+    <span class="text-primary">{{ collection.title }}</span>
+  
+  {%- elsif template == 'blog' -%}
+    <span class="text-primary">{{ blog.title }}</span>
+  
+  {%- elsif template == 'article' -%}
+    <a class="hover:text-paradox-pink transition-colors" href="{{ blog.url }}">{{ blog.title }}</a>
+    <span class="material-symbols-outlined text-[10px] text-secondary/40 font-bold">chevron_right</span>
+    <span class="text-primary">{{ article.title }}</span>
+  
+  {%- else -%}
+    <span class="text-primary">{{ page_title }}</span>
+  {%- endif -%}
+</nav>
+{%- endunless -%}

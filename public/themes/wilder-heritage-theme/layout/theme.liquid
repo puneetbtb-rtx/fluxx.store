@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html class="scroll-smooth {% if settings.wilder_enable_rtl %}rtl{% endif %}" 
+      lang="{{ request.locale.iso_code }}" 
+      {% if settings.wilder_enable_rtl %}dir="rtl"{% else %}dir="ltr"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.wilder_color_primary }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.wilder_favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.wilder_favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  {% render 'meta-tags' %}
+
+  <!-- Fonts: Libre Caslon Text & Hanken Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Framework CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--wilder-color-primary)',
+            secondary: 'var(--wilder-color-secondary)',
+            background: 'var(--wilder-color-background)',
+            'on-surface': 'var(--wilder-color-on-surface)',
+            'on-surface-variant': 'var(--wilder-color-on-surface-variant)',
+            'surface-container': 'var(--wilder-color-surface-container)',
+            'surface-container-low': 'var(--wilder-color-surface-container-low)',
+            'surface-container-high': 'var(--wilder-color-surface-container-high)',
+            'surface-container-highest': 'var(--wilder-color-surface-container-highest)',
+            'outline': 'var(--wilder-color-outline)',
+            'error': 'var(--wilder-color-error)'
+          },
+          fontFamily: {
+            display: ['"Libre Caslon Text"', 'serif'],
+            sans: ['"Hanken Grotesk"', 'sans-serif']
+          },
+          spacing: {
+            gutter: '1.5rem',
+            'margin-mobile': '1rem',
+            'margin-desktop': '4rem',
+            'section-gap': '6rem'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Global Custom Styles -->
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  {{ content_for_header }}
+  
+  <style>
+    :root {
+      --wilder-color-primary: {{ settings.wilder_color_primary | default: '#182519' }};
+      --wilder-color-secondary: {{ settings.wilder_color_secondary | default: '#934b1b' }};
+      --wilder-color-background: {{ settings.wilder_color_background | default: '#fff8f3' }};
+      --wilder-color-on-surface: {{ settings.wilder_color_on_surface | default: '#1f1b15' }};
+      --wilder-color-on-surface-variant: {{ settings.wilder_color_on_surface_variant | default: '#444842' }};
+      --wilder-color-surface-container: {{ settings.wilder_color_surface_container | default: '#f6ece3' }};
+      --wilder-color-surface-container-low: {{ settings.wilder_color_surface_container_low | default: '#fbf2e8' }};
+      --wilder-color-surface-container-high: {{ settings.wilder_color_surface_container_high | default: '#f0e7dd' }};
+      --wilder-color-surface-container-highest: {{ settings.wilder_color_surface_container_highest | default: '#eae1d7' }};
+      --wilder-color-outline: {{ settings.wilder_color_outline | default: '#747872' }};
+      --wilder-color-error: {{ settings.wilder_color_error | default: '#ba1a1a' }};
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface font-sans selection:bg-secondary/20 min-h-screen flex flex-col textured-bg">
+
+  <!-- Age Verifier Feature Modal -->
+  {%- if settings.wilder_enable_age_verifier -%}
+    <div id="AgeVerifierModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-primary/80 backdrop-blur-md transition-opacity duration-300">
+      <div class="bg-background border-2 border-primary max-w-md w-full p-8 text-center mx-4 shadow-2xl">
+        <h3 class="font-display text-2xl font-bold text-primary mb-4">{{ settings.wilder_age_title | default: 'Age Verification' }}</h3>
+        <p class="font-sans text-sm text-on-surface-variant mb-6 leading-relaxed">
+          {{ settings.wilder_age_text | default: 'You must be of legal age to enter this site. Please verify your age.' }}
+        </p>
+        <div class="flex gap-4 justify-center">
+          <button id="AgeVerifyYes" class="bg-primary text-white font-sans font-bold text-xs uppercase px-8 py-3.5 hover:bg-secondary transition-colors">
+            I am {{ settings.wilder_age_limit | default: 18 }}+
+          </button>
+          <button id="AgeVerifyNo" class="border-2 border-primary text-primary font-sans font-bold text-xs uppercase px-8 py-3.5 hover:bg-primary hover:text-white transition-colors">
+            Exit
+          </button>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <main id="MainContent" class="flex-grow focus:outline-none" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  <!-- Back to Top Button -->
+  <button id="BackToTop" class="fixed bottom-6 right-6 z-40 bg-primary text-white p-3 hover:bg-secondary transition-all opacity-0 pointer-events-none translate-y-2 border border-white/10" aria-label="Back to Top">
+    <span class="material-symbols-outlined block text-base font-bold">arrow_upward</span>
+  </button>
+
+  <!-- Core Scripts -->
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

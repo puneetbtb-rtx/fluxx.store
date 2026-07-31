@@ -1,0 +1,105 @@
+<!-- sections/main-collection.liquid -->
+{%- paginate collection.products by section.settings.products_per_page -%}
+<div class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop reveal-on-scroll">
+  
+  <!-- Header -->
+  <div class="text-center mb-16">
+    <span class="text-xs uppercase font-sans font-bold text-primary tracking-widest">COLLECTIONS / {{ collection.title }}</span>
+    <h1 class="font-display text-4xl sm:text-6xl font-black uppercase italic mt-2 mb-4">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <p class="font-sans text-sm sm:text-base text-on-background/70 max-w-xl mx-auto leading-relaxed border-t border-primary/20 pt-4 mt-4">
+        {{ collection.description }}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <!-- Grid of Products -->
+  {%- if collection.products_count > 0 -%}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {%- for product in collection.products -%}
+        <div class="glass-panel p-6 brutalist-border product-card-zoom group hover:bg-primary/5 transition-colors relative flex flex-col justify-between">
+          <a href="{{ product.url }}" class="block">
+            <div class="aspect-square mb-4 overflow-hidden border border-white/10 relative bg-surface-container/20">
+              {%- if product.featured_image != blank -%}
+                <img src="{{ product.featured_image | image_url: width: 600 }}" 
+                     alt="{{ product.title | escape }}" 
+                     class="w-full h-full object-cover">
+              {%- else -%}
+                {{ 'product-3' | placeholder_svg_tag: 'w-full h-full object-cover grayscale opacity-80' }}
+              {%- endif -%}
+
+              <!-- Dynamic badges -->
+              <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+                {%- if product.available == false -%}
+                  <span class="bg-hyper-pink text-white font-sans font-bold text-[9px] tracking-wider px-2.5 py-1 uppercase">SOLD OUT</span>
+                {%- elsif product.compare_at_price > product.price -%}
+                  <span class="bg-primary text-black font-sans font-bold text-[9px] tracking-wider px-2.5 py-1 uppercase">SALE</span>
+                {%- endif -%}
+              </div>
+            </div>
+
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <h3 class="font-sans font-bold text-sm text-white uppercase group-hover:text-primary transition-colors">{{ product.title }}</h3>
+                <p class="font-sans text-xs text-on-background/50 mt-0.5">{{ product.vendor }}</p>
+              </div>
+              <div class="text-right">
+                <span class="text-primary font-sans font-bold text-sm block">{{ product.price | money }}</span>
+                {%- if product.compare_at_price > product.price -%}
+                  <span class="text-on-background/40 line-through text-[10px]">{{ product.compare_at_price | money }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Simple Pagination -->
+    {%- if paginate.pages > 1 -%}
+      <div class="flex justify-center items-center gap-6 mt-16 pt-8 border-t border-primary/10">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" class="p-3 border-2 border-primary hover:bg-primary hover:text-black transition-colors flex items-center justify-center font-sans font-bold text-xs uppercase tracking-wider">
+            <span class="material-symbols-outlined text-sm mr-1">arrow_back</span> PREV
+          </a>
+        {%- endif -%}
+        
+        <span class="font-sans font-bold text-xs text-on-background/70 uppercase">
+          PAGE {{ paginate.current_page }} OF {{ paginate.pages }}
+        </span>
+
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" class="p-3 border-2 border-primary hover:bg-primary hover:text-black transition-colors flex items-center justify-center font-sans font-bold text-xs uppercase tracking-wider">
+            NEXT <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  {%- else -%}
+    <div class="text-center py-24 border-2 border-dashed border-primary/20">
+      <span class="material-symbols-outlined text-5xl text-primary/40 mb-4">shopping_bag</span>
+      <h3 class="font-display text-xl uppercase font-bold">No Products Found</h3>
+      <p class="text-on-background/50 text-sm mt-2">This collection is currently empty.</p>
+    </div>
+  {%- endif -%}
+
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12,
+      "label": "Products Per Page"
+    }
+  ]
+}
+{% endschema %}

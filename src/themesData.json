@@ -1,0 +1,94 @@
+[
+  {
+    "theme_name": "AURA Syndicate",
+    "folder_name": "aura-theme",
+    "price": 599,
+    "rating": 4.95,
+    "reviews": 32,
+    "niche": "Cyberpunk Techwear",
+    "description": "High-octane cyberpunk fashion theme featuring immersive dark modes, neon highlights, and custom schema configurations.",
+    "features": [
+      "Customizable Age Gate popup",
+      "Dynamic background parallax image vertical drifts",
+      "Interactive variant color swatches",
+      "Infinite scroll product collection scrollers",
+      "EU translation maps included for 5 locales"
+    ],
+    "animations": [
+      "Infinite Marquee Text Ticker",
+      "Hero Parallax Vertical Drifts",
+      "Neobrutalist Hover translations",
+      "Brutalist Grid Card Zooms"
+    ],
+    "download_url": "/theme-previews/aura-syndicate.jpg",
+    "best_seller": true
+  },
+  {
+    "theme_name": "Wilder Heritage",
+    "folder_name": "wilder-heritage-theme",
+    "price": 599,
+    "rating": 4.92,
+    "reviews": 18,
+    "niche": "Rustic Heritage Outdoors",
+    "description": "Premium earthy outdoors theme with forest green highlights, timber aesthetics, and smooth product card hover zooms.",
+    "features": [
+      "Responsive swipe scroller collections for mobile",
+      "Quantity volume discount matrix table",
+      "Dynamic countdown drop timers",
+      "Custom sticky header direction hiding",
+      "RTL mirroring layouts fully integrated"
+    ],
+    "animations": [
+      "Auto-Hiding Sticky Navigation",
+      "Earthy Card Hover Zooming",
+      "Timer Drop Pulse",
+      "Kinetic Mobile Swipe Scroller"
+    ],
+    "download_url": "/theme-previews/wilder-heritage.jpg"
+  },
+  {
+    "theme_name": "Galerie Modern",
+    "folder_name": "galerie-modern-theme",
+    "price": 599,
+    "rating": 4.96,
+    "reviews": 24,
+    "niche": "Minimal Fine Art Gallery",
+    "description": "Luxury art curation preset featuring monochromatic canvas white layouts, floating frame descents, and detailed image slider comparators.",
+    "features": [
+      "Signature Floating Frame Descent scale scrolls",
+      "Interactive before/after detail image slider",
+      "Low inventory progress bar stock counter",
+      "Combined listing variant swatches",
+      "Mega menu promotional promo cards"
+    ],
+    "animations": [
+      "Floating Frame Descent Scale Scrolls",
+      "Interactive Before/After Image Sliders",
+      "Monochromatic Mega Menu Reveal"
+    ],
+    "download_url": "/theme-previews/galerie-modern.jpg"
+  },
+  {
+    "theme_name": "Paradox Luxe",
+    "folder_name": "paradox-luxe-theme",
+    "price": 599,
+    "rating": 4.98,
+    "reviews": 29,
+    "niche": "High-End Beachwear",
+    "description": "Sophisticated luxury beachwear preset incorporating warm peach backdrops, hot pink accents, and mobile persistent bottom navigation bars.",
+    "features": [
+      "Mobile bottom navigation panel bar",
+      "Discrete starting-style backdrop transitions",
+      "Low-stock warning bar indicators",
+      "Ajax quick view modal detailing",
+      "Quantity collector pricing grids"
+    ],
+    "animations": [
+      "Starting-Style Backdrop Transitions",
+      "Ajax Quick View Slide-Outs",
+      "Pulsing Stock Alert Bars"
+    ],
+    "download_url": "/theme-previews/paradox-luxe.jpg",
+    "best_seller": true
+  }
+]

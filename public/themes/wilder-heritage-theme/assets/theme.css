@@ -1,0 +1,163 @@
+/* Wilder Heritage Core Style Sheet */
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--wilder-color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--wilder-color-outline);
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wilder-color-primary);
+}
+
+/* Base resets & felt textures */
+body {
+  font-family: "Hanken Grotesk", sans-serif;
+  background-color: var(--wilder-color-background);
+  color: var(--wilder-color-on-surface);
+  overflow-x: hidden;
+}
+
+.textured-bg {
+  background-image: url("https://www.transparenttextures.com/patterns/felt.png");
+  background-repeat: repeat;
+}
+
+/* Organic Image Masks */
+.organic-mask {
+  mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M44.7,-76.4C58.2,-69.2,70,-59.1,78.7,-46.5C87.4,-33.9,93.1,-18.8,91.8,-4.1C90.5,10.6,82.3,24.8,72.4,37.1C62.5,49.4,50.9,59.8,37.8,67.6C24.7,75.4,10.1,80.6,-4.8,88.9C-19.7,97.2,-34.9,108.6,-48.5,106.1C-62.1,103.6,-74.1,87.2,-80.7,70.6C-87.3,54.1,-88.4,37.4,-89.8,21.5C-91.2,5.6,-92.9,-9.5,-87.8,-22.9C-82.7,-36.3,-70.8,-48.1,-57.4,-55.4C-44,-62.7,-29.1,-65.4,-14.8,-73.4C-0.5,-81.4,13.1,-94.7,27.1,-93.6C41.1,-92.5,55.5,-77,44.7,-76.4Z" transform="translate(100 100)" /></svg>');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+/* Before / After Slider Section */
+.before-after-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.before-after-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-cover: cover;
+}
+
+.before-after-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.before-after-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--wilder-color-secondary);
+  cursor: ew-resize;
+  z-index: 20;
+}
+
+.before-after-handle-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background: var(--wilder-color-primary);
+  border: 2px solid var(--wilder-color-background);
+  color: var(--wilder-color-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Quick View Overlay Modal */
+#QuickViewModal {
+  transition: opacity 0.3s ease;
+}
+
+.quickview-dialog {
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#QuickViewModal.active .quickview-dialog {
+  transform: scale(1);
+}
+
+/* Swatches styling */
+.color-swatch-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.color-swatch-btn:hover {
+  transform: scale(1.15);
+}
+
+.color-swatch-btn.active {
+  box-shadow: 0 0 0 2px var(--wilder-color-background), 0 0 0 4px var(--wilder-color-secondary);
+}
+
+/* Right-To-Left Support Styles */
+[dir="rtl"] .before-after-handle-btn span {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .before-after-overlay {
+  left: auto;
+  right: 0;
+}
+
+/* Mega Menu promotions scale hover */
+.mega-menu-promo img {
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.mega-menu-promo:hover img {
+  transform: scale(1.05);
+}
+
+/* Sticky Header scrolling logic */
+header.sticky-hidden {
+  transform: translateY(-100%);
+}
+header.sticky-visible {
+  transform: translateY(0);
+}
+
+/* Infinite Scroll load animations */
+.infinite-scroll-loading {
+  text-align: center;
+  padding: 2rem 0;
+}
+.infinite-scroll-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--wilder-color-surface-container-high);
+  border-top-color: var(--wilder-color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

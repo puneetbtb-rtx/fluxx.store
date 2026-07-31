@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "DER INNERE KREIS",
+      "text": "Sie müssen volljährig sein, um unsere Premium-Kollektionen anzusehen. Bitte bestätigen Sie Ihr Alter.",
+      "verify": "ICH BIN 18+",
+      "exit": "VERLASSEN"
+    },
+    "breadcrumbs": {
+      "home": "Startseite",
+      "shop": "Shop",
+      "cart": "Warenkorb",
+      "404": "Nicht gefunden"
+    },
+    "accessibility": {
+      "back_to_top": "Nach oben"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Suche...",
+      "cart_count": "Warenkorb Anzahl"
+    },
+    "announcement": {
+      "countdown_prefix": "LATEST DROP ENDET IN:"
+    },
+    "newsletter": {
+      "placeholder": "E-MAIL-ADRESSE",
+      "button": "ABONNIEREN",
+      "alert_success": "Willkommen im Kollektiv."
+    }
+  }
+}

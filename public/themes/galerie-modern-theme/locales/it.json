@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "Visione Privata",
+      "text": "Devi avere l'età legale per accedere alla galleria. Si prega di verificare l'età.",
+      "verify": "Verifica",
+      "exit": "Esci"
+    },
+    "breadcrumbs": {
+      "home": "Base",
+      "shop": "Negozio",
+      "cart": "Carrello",
+      "404": "Pagina non trovata"
+    },
+    "accessibility": {
+      "back_to_top": "Torna su"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Cerca...",
+      "cart_count": "Numero articoli nel carrello"
+    },
+    "announcement": {
+      "countdown_prefix": "L'asta chiude in:"
+    },
+    "newsletter": {
+      "placeholder": "IL TUO INDIRIZZO E-MAIL",
+      "button": "ISCRIVITI",
+      "alert_success": "Grazie per esserti iscritto al cerchio."
+    }
+  }
+}

@@ -1,0 +1,77 @@
+<!-- sections/product-recommendations.liquid -->
+<div class="product-recommendations-wrapper reveal-on-scroll"
+     data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=3">
+  
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <section class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop border-t border-outline/10 max-w-[1440px] mx-auto">
+      
+      <div class="text-center mb-12">
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase italic text-primary">
+          {{ section.settings.wilder_heading | default: 'YOU MAY ALSO LIKE' }}
+        </h2>
+        <p class="font-sans text-[10px] uppercase tracking-widest text-secondary mt-1">RECOMMENDED PRODUCTS</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {%- for product in recommendations.products -%}
+          <div class="glass-panel p-6 brutalist-border group hover:bg-primary/5 transition-colors relative flex flex-col justify-between">
+            <a href="{{ product.url }}" class="block">
+              <div class="aspect-square mb-4 overflow-hidden border border-outline/10 relative bg-surface-container/20">
+                <img src="{{ product.featured_image | image_url: width: 600 }}" 
+                     alt="{{ product.title | escape }}" 
+                     class="w-full h-full object-cover">
+              </div>
+
+              <div class="flex justify-between items-start gap-4">
+                <div>
+                  <h3 class="font-display text-base font-bold text-primary hover:text-secondary transition-colors">{{ product.title }}</h3>
+                  <p class="font-sans text-xs text-on-surface-variant/60 mt-0.5">{{ product.vendor }}</p>
+                </div>
+                <span class="text-secondary font-sans font-bold text-sm block">{{ product.price | money }}</span>
+              </div>
+            </a>
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </section>
+  {%- endif -%}
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const handleRecs = () => {
+      const container = document.querySelector('.product-recommendations-wrapper');
+      if (!container) return;
+
+      const url = container.dataset.url;
+      fetch(url)
+        .then(response => response.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const content = doc.querySelector('.product-recommendations-wrapper');
+          if (content && content.innerHTML.trim() !== "") {
+            container.innerHTML = content.innerHTML;
+          }
+        })
+        .catch(e => console.error(e));
+    };
+    handleRecs();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Recommendations",
+  "settings": [
+    {
+      "type": "text",
+      "id": "wilder_heading",
+      "label": "Heading",
+      "default": "YOU MAY ALSO LIKE"
+    }
+  ]
+}
+{% endschema %}

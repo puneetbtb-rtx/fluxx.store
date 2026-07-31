@@ -1,0 +1,30 @@
+{
+  "current": {
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "settings": {
+      "aura_color_background": "#131313",
+      "aura_color_primary": "#c3f400",
+      "aura_color_secondary": "#ffffff",
+      "aura_color_on_background": "#e5e2e1",
+      "aura_color_surface_container": "#201f1f",
+      "aura_color_surface_container_high": "#2a2a2a",
+      "aura_color_surface_container_highest": "#353534",
+      "aura_color_on_surface_variant": "#c4c9ac",
+      "aura_logo_width": 100,
+      "aura_social_instagram_link": "https://instagram.com",
+      "aura_social_tiktok_link": "https://tiktok.com",
+      "aura_social_twitter_link": "https://twitter.com",
+      "aura_social_discord_link": "https://discord.gg"
+    }
+  },
+  "presets": {}
+}

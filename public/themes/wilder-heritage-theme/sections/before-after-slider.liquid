@@ -1,0 +1,106 @@
+<!-- sections/before-after-slider.liquid -->
+<section class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto reveal-on-scroll">
+  
+  <div class="text-center mb-12 max-w-xl mx-auto">
+    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase italic text-primary mb-3">
+      {{ section.settings.wilder_title | default: 'Built to Endure' }}
+    </h2>
+    {%- if section.settings.wilder_subheading != blank -%}
+      <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+        {{ section.settings.wilder_subheading }}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <!-- Draggable Image Slider Container -->
+  <div class="before-after-container border border-outline/20 relative" 
+       style="height: {{ section.settings.wilder_slider_height }}px;">
+    
+    <!-- Background Image: "After" State -->
+    <div class="absolute inset-0 z-0">
+      {%- if section.settings.wilder_img_after != blank -%}
+        <img src="{{ section.settings.wilder_img_after | image_url: width: 1440 }}" 
+             alt="Used patina state comparison" 
+             class="before-after-img object-cover">
+      {%- else -%}
+        <!-- Fallback used state sample -->
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwF_7J0uFlQo2br3SuzQaxLmDT2AfZ7jCr0ne22PsgY38ew2Q6D89nbMwZvAGG2ZcDvS9nTYb918Jz8-O5BQv_AXzyzYXNHWrU_S8ZZ_4mjYjpYFqzUWmT8XBQqFJ9Di6QLTwje9tuDnQ0hxljvWiyf1Gx2pKcYhOn-mGrvrqbtxffMvuVZxLR7-u4nkITe4zjNrZ4szwdBw3emy4dJB4y0AMF-SvNRAGC3QCEyJZf7rURYI0HBEBPlQ" 
+             alt="Patina used backpack detail" 
+             class="before-after-img object-cover">
+      {%- endif -%}
+      <span class="absolute bottom-4 right-4 bg-primary/80 text-white font-sans font-bold text-[10px] tracking-wider px-3 py-1 uppercase z-10">After 5 Years</span>
+    </div>
+
+    <!-- Foreground Overlay Block: "Before" State -->
+    <div class="before-after-overlay z-10 w-1/2">
+      <div class="absolute inset-0" style="width: {{ section.settings.wilder_slider_width }}px; min-width: 100vw;">
+        {%- if section.settings.wilder_img_before != blank -%}
+          <img src="{{ section.settings.wilder_img_before | image_url: width: 1440 }}" 
+               alt="Brand new state comparison" 
+               class="before-after-img object-cover">
+        {%- else -%}
+          <!-- Fallback new state sample -->
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC94C1blWih4g1eWuDGgEWp1iNWco3ZeswS3L_tkJFd1rqYFfEqy7u8mjNMfhNqE9lVE5X4Rmp6UKpfuvpTqn5G7j27BiJgrUSI5PrWWRIFZElp3BHwH2F7K8XSu2Q4aSQsJSCigMyzoUHdRwhpmK2wCxlaQbJ-DzLlSXnvc-DUZd7CQLpQ1Fx6gvmy4j8XEIUsvAoqAc-KvtN9Zph8zEIWX21k9v1fq3NcSwRljhOqXvX0hngdVMtAnw" 
+               alt="New green canvas daypack" 
+               class="before-after-img object-cover">
+        {%- endif -%}
+        <span class="absolute bottom-4 left-4 bg-secondary/90 text-white font-sans font-bold text-[10px] tracking-wider px-3 py-1 uppercase z-10">Brand New</span>
+      </div>
+    </div>
+
+    <!-- Draggable Bar Divider -->
+    <div class="before-after-handle left-1/2">
+      <button class="before-after-handle-btn" aria-label="Drag to compare before and after">
+        <span class="material-symbols-outlined font-bold text-sm">unfold_more_double</span>
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Before / After Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "wilder_title",
+      "label": "Heading",
+      "default": "Built to Endure"
+    },
+    {
+      "type": "textarea",
+      "id": "wilder_subheading",
+      "label": "Description Text",
+      "default": "Compare our dry waxed heritage canvas before and after five years of expedition use. The patina tells the story."
+    },
+    {
+      "type": "image_picker",
+      "id": "wilder_img_before",
+      "label": "Image Before (Left Side)"
+    },
+    {
+      "type": "image_picker",
+      "id": "wilder_img_after",
+      "label": "Image After (Right Side)"
+    },
+    {
+      "type": "range",
+      "id": "wilder_slider_height",
+      "min": 300,
+      "max": 650,
+      "step": 50,
+      "default": 450,
+      "unit": "px",
+      "label": "Slider Image Height"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before / After Slider",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

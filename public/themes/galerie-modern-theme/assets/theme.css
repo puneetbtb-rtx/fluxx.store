@@ -1,0 +1,171 @@
+/* Galerie Modern Editorial Style Sheet */
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--galerie-color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--galerie-color-secondary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--galerie-color-primary);
+}
+
+/* Sharp Corners Reset */
+* {
+  border-radius: 0px !important;
+}
+
+body {
+  font-family: "Hanken Grotesk", sans-serif;
+  background-color: var(--galerie-color-background);
+  color: var(--galerie-color-on-surface);
+  overflow-x: hidden;
+}
+
+/* Editorial Drop Shadows */
+.editorial-shadow {
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Parallax Hero & Floating Frame Animations */
+.parallax-hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-frame {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), width 0.8s ease, height 0.8s ease;
+  z-index: 40;
+}
+
+/* Before / After Slider Section */
+.before-after-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.before-after-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.before-after-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.before-after-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--galerie-color-primary);
+  cursor: ew-resize;
+  z-index: 20;
+}
+
+.before-after-handle-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: var(--galerie-color-primary);
+  border: 1px solid var(--galerie-color-background);
+  color: var(--galerie-color-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Quick View Overlay Modal */
+#QuickViewModal {
+  transition: opacity 0.3s ease;
+}
+
+.quickview-dialog {
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#QuickViewModal.active .quickview-dialog {
+  transform: scale(1);
+}
+
+/* Swatches styling */
+.color-swatch-btn {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px !important; /* Keep swatches rounded */
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.color-swatch-btn:hover {
+  transform: scale(1.15);
+}
+
+.color-swatch-btn.active {
+  box-shadow: 0 0 0 2px var(--galerie-color-background), 0 0 0 3px var(--galerie-color-primary);
+}
+
+/* Right-To-Left Support Styles */
+[dir="rtl"] .before-after-handle-btn span {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .before-after-overlay {
+  left: auto;
+  right: 0;
+}
+
+/* Sticky Header scrolling logic */
+header.sticky-hidden {
+  transform: translateY(-100%);
+}
+header.sticky-visible {
+  transform: translateY(0);
+}
+
+/* Infinite Scroll load animations */
+.infinite-scroll-loading {
+  text-align: center;
+  padding: 2rem 0;
+}
+.infinite-scroll-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--galerie-color-surface-container-high);
+  border-top-color: var(--galerie-color-primary);
+  border-radius: 50% !important; /* Keep spinner circular */
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Hide scrollbar utility */
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+.scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

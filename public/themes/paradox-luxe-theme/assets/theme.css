@@ -1,0 +1,225 @@
+/* assets/theme.css */
+
+/* Core overrides and theme colors */
+:root {
+  --paradox-pink: #FF0080;
+  --color-primary: #b60059;
+  --color-secondary: #625e5a;
+  --color-background: #fff8f4;
+  --color-surface: #fff8f4;
+  --color-on-surface: #1e1b18;
+  --color-outline: #906e76;
+}
+
+/* Base custom styles */
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+}
+
+/* Material symbols adjustments */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Hide default browser scrollbars for carousels */
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+.scroll-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Swatches styling */
+.color-swatch-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  position: relative;
+  transition: transform 0.2s, border-color 0.2s;
+  cursor: pointer;
+  padding: 0;
+}
+.color-swatch-btn.active,
+.color-swatch-btn:hover {
+  transform: scale(1.15);
+  border-color: var(--paradox-pink);
+  box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px var(--paradox-pink);
+}
+
+/* Before / After Slider styling */
+.before-after-container {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(144, 110, 118, 0.2);
+}
+.before-after-img {
+  width: 100vw;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.before-after-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.before-after-handle {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background-color: var(--paradox-pink);
+  cursor: ew-resize;
+  transform: translateX(-50%);
+}
+.before-after-handle-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: white;
+  border: 2px solid var(--paradox-pink);
+  color: var(--paradox-pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+.before-after-handle-btn:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Dialog top layer transition styling */
+dialog {
+  opacity: 0;
+  transform: scale(0.95);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-behavior: allow-discrete;
+}
+dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  transition: display 0.3s allow-discrete, overlay 0.3s allow-discrete, background-color 0.3s ease-out;
+}
+dialog[open]::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+@starting-style {
+  dialog[open]::backdrop {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+
+/* Parallax Hero Drifts */
+.parallax-hero-img {
+  will-change: transform;
+}
+
+/* Entry Scroll Reveals */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal-on-scroll {
+      animation: revealUp auto linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+  }
+}
+
+/* RTL layouts mirror mirroring helpers */
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+html[dir="rtl"] .text-right {
+  text-align: left;
+}
+html[dir="rtl"] .left-margin-desktop {
+  right: 64px;
+  left: auto;
+}
+html[dir="rtl"] .mr-2 {
+  margin-left: 0.5rem;
+  margin-right: 0;
+}
+html[dir="rtl"] .ml-2 {
+  margin-right: 0.5rem;
+  margin-left: 0;
+}
+html[dir="rtl"] .border-r {
+  border-left: 1px solid rgba(144, 110, 118, 0.1);
+  border-right: none;
+}
+html[dir="rtl"] .border-l {
+  border-right: 1px solid rgba(144, 110, 118, 0.1);
+  border-left: none;
+}
+
+/* Infinite scroll loader spinner */
+.infinite-scroll-loading {
+  text-align: center;
+  padding: 2rem 0;
+  width: 100%;
+}
+.infinite-scroll-spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid rgba(255, 0, 128, 0.2);
+  border-top-color: var(--paradox-pink);
+  border-radius: 50%;
+  animation: spinner-rot 0.7s infinite linear;
+}
+@keyframes spinner-rot {
+  to { transform: rotate(360deg); }
+}
+
+/* Quick Order inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Volume tier tags */
+.volume-tier-tag {
+  background-color: rgba(255, 0, 128, 0.08);
+  color: var(--paradox-pink);
+}

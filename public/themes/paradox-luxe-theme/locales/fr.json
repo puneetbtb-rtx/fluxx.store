@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "LE CERCLE INTIME",
+      "text": "Vous devez avoir l'âge légal pour voir nos collections exclusives. Veuillez vérifier votre âge.",
+      "verify": "J'AI 18+",
+      "exit": "QUITTER"
+    },
+    "breadcrumbs": {
+      "home": "Accueil",
+      "shop": "Boutique",
+      "cart": "Panier",
+      "404": "Non trouvé"
+    },
+    "accessibility": {
+      "back_to_top": "Retour en haut"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Rechercher...",
+      "cart_count": "Nombre d'articles"
+    },
+    "announcement": {
+      "countdown_prefix": "L'EXCLUSIVITÉ SE TERMINE DANS:"
+    },
+    "newsletter": {
+      "placeholder": "ADRESSE E-MAIL",
+      "button": "S'ABONNER",
+      "alert_success": "Bienvenue dans le collectif."
+    }
+  }
+}

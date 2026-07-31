@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "paradox_show_stock_counter": true,
+        "paradox_stock_threshold": 5,
+        "paradox_use_quick_order_list": false,
+        "paradox_show_qty_pricing": true
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "paradox_heading": "YOU MAY ALSO LIKE"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

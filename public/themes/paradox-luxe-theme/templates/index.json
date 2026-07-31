@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "title": "PREMIUM SWIM",
+        "tagline": "MIA-024 COLL.",
+        "description": "Where summer becomes a feeling. Designed for sun-drenched escapes and slow seaside afternoons.",
+        "button_text": "SHOP THE COLLECTION"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "SULTRY SUMMER",
+        "tagline": "LATEST DROP",
+        "lifestyle_title": "THE COASTAL SERIES",
+        "link_text": "VIEW ALL"
+      }
+    },
+    "split_manifesto": {
+      "type": "split-manifesto",
+      "settings": {
+        "heading": "THE SPIRIT OF PARADISE IS NOT A PLACE, IT'S THE MOMENT YOU FEEL FREE BENEATH THE SUN."
+      }
+    },
+    "before_after": {
+      "type": "before-after-slider",
+      "settings": {
+        "title": "TEXTILE DETAIL",
+        "subheading": "Compare our premium sustainable recycled nylon fabric weaves before and after stretching."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "THE INNER CIRCLE",
+        "subheading": "Join our collective for early access to limited capsules, editorial stories, and private events in paradise.",
+        "button_text": "SUBSCRIBE"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection",
+    "split_manifesto",
+    "before_after",
+    "newsletter"
+  ]
+}

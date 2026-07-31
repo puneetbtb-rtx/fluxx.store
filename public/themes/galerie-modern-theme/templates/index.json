@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "title": "Beyond the Visible<br><span class=\"italic\">Dimensions</span>",
+        "tagline": "PRIVATE VIEWING",
+        "artist_name": "ELARA VANCE",
+        "artwork_title": "Obsidian Flow, 2024",
+        "badge_text": "LIMITED EDITION"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "The Winter Curation",
+        "subheading": "A dialogue between structural geometry and organic chaos. Explore our latest acquisitions.",
+        "link_text": "VIEW ALL"
+      }
+    },
+    "split_manifesto": {
+      "type": "split-manifesto",
+      "settings": {
+        "tagline": "EDITORIAL",
+        "heading": "Inside the<br><span class=\"italic\">Artist's Mind</span>",
+        "content": "\"I don't paint the objects; I paint the silence that exists between them. My work is a meditation on the architectural clarity of space.\"",
+        "author_name": "JULIAN VANCE",
+        "button_text": "READ THE INTERVIEW"
+      }
+    },
+    "before_after": {
+      "type": "before-after-slider",
+      "settings": {
+        "title": "Textural Depth",
+        "subheading": "Compare the micro-details of the charcoal oil pigment layers and metallic silver leafing under focused studio lighting."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Circle",
+        "subheading": "Receive exclusive invitations to private viewings, early access to new collections, and stories from the global art community.",
+        "button_text": "SUBSCRIBE"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection",
+    "split_manifesto",
+    "before_after",
+    "newsletter"
+  ]
+}

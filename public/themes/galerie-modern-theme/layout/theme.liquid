@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html class="scroll-smooth {% if settings.galerie_enable_rtl %}rtl{% endif %}" 
+      lang="{{ request.locale.iso_code }}" 
+      {% if settings.galerie_enable_rtl %}dir="rtl"{% else %}dir="ltr"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.galerie_color_primary }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.galerie_favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.galerie_favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  {% render 'meta-tags' %}
+
+  <!-- Fonts: Libre Caslon Text & Hanken Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--galerie-color-primary)',
+            secondary: 'var(--galerie-color-secondary)',
+            background: 'var(--galerie-color-background)',
+            'on-surface': 'var(--galerie-color-on-surface)',
+            'on-surface-variant': 'var(--galerie-color-on-surface-variant)',
+            'surface-container': 'var(--galerie-color-surface-container)',
+            'surface-container-low': 'var(--galerie-color-surface-container-low)',
+            'surface-container-high': 'var(--galerie-color-surface-container-high)',
+            'surface-container-highest': 'var(--galerie-color-surface-container-highest)',
+            'outline': 'var(--galerie-color-outline)',
+            'error': 'var(--galerie-color-error)',
+            charcoal: '#121212',
+            'ochre-accent': '#B48B41',
+            'gallery-white': '#F8F7F4'
+          },
+          fontFamily: {
+            display: ['"Libre Caslon Text"', 'serif'],
+            sans: ['"Hanken Grotesk"', 'sans-serif']
+          },
+          spacing: {
+            gutter: '2rem',
+            'margin-mobile': '1.5rem',
+            'margin-desktop': '4rem',
+            'section-gap': '8rem'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Global Custom Styles -->
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  {{ content_for_header }}
+  
+  <style>
+    :root {
+      --galerie-color-primary: {{ settings.galerie_color_primary | default: '#000000' }};
+      --galerie-color-secondary: {{ settings.galerie_color_secondary | default: '#5e5f5c' }};
+      --galerie-color-background: {{ settings.galerie_color_background | default: '#fdf8f8' }};
+      --galerie-color-on-surface: {{ settings.galerie_color_on_surface | default: '#1c1b1b' }};
+      --galerie-color-on-surface-variant: {{ settings.galerie_color_on_surface_variant | default: '#444748' }};
+      --galerie-color-surface-container: {{ settings.galerie_color_surface_container | default: '#f1edec' }};
+      --galerie-color-surface-container-low: {{ settings.galerie_color_surface_container_low | default: '#f7f3f2' }};
+      --galerie-color-surface-container-high: {{ settings.galerie_color_surface_container_high | default: '#ebe7e6' }};
+      --galerie-color-surface-container-highest: {{ settings.galerie_color_surface_container_highest | default: '#e5e2e1' }};
+      --galerie-color-outline: {{ settings.galerie_color_outline | default: '#747878' }};
+      --galerie-color-error: {{ settings.galerie_color_error | default: '#ba1a1a' }};
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-surface font-sans selection:bg-ochre-accent/20 min-h-screen flex flex-col antialiased">
+
+  <!-- Age Verifier Feature Modal -->
+  {%- if settings.galerie_enable_age_verifier -%}
+    <div id="AgeVerifierModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-charcoal/90 backdrop-blur-md transition-opacity duration-300">
+      <div class="bg-gallery-white border border-primary/20 max-w-md w-full p-10 text-center mx-4 shadow-2xl rounded-none">
+        <span class="material-symbols-outlined text-ochre-accent text-3xl mb-4" style="font-variation-settings: 'FILL' 1;">gavel</span>
+        <h3 class="font-display text-2xl font-bold text-primary mb-4 uppercase tracking-wider italic">{{ settings.galerie_age_title | default: 'Age Verification' }}</h3>
+        <p class="font-sans text-xs text-secondary leading-relaxed mb-8 uppercase tracking-widest">
+          {{ settings.galerie_age_text | default: 'You must be of legal age to view the gallery.' }}
+        </p>
+        <div class="flex gap-4 justify-center">
+          <button id="AgeVerifyYes" class="bg-charcoal text-white font-sans font-bold text-xs uppercase px-8 py-4 hover:bg-ochre-accent transition-colors rounded-none">
+            I am {{ settings.galerie_age_limit | default: 18 }}+
+          </button>
+          <button id="AgeVerifyNo" class="border border-charcoal text-charcoal font-sans font-bold text-xs uppercase px-8 py-4 hover:bg-charcoal hover:text-white transition-colors rounded-none">
+            Exit
+          </button>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <main id="MainContent" class="flex-grow focus:outline-none" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  <!-- Back to Top Button -->
+  <button id="BackToTop" class="fixed bottom-8 right-8 z-40 bg-charcoal text-white p-3 hover:bg-ochre-accent transition-all opacity-0 pointer-events-none translate-y-2 border border-white/10 rounded-none shadow-xl" aria-label="Back to Top">
+    <span class="material-symbols-outlined block text-base font-bold">arrow_upward</span>
+  </button>
+
+  <!-- Core Scripts -->
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

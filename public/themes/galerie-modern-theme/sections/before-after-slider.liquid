@@ -1,0 +1,106 @@
+<!-- sections/before-after-slider.liquid -->
+<section class="py-20 md:py-28 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto reveal-on-scroll">
+  
+  <div class="text-left mb-16 max-w-xl border-l border-primary/10 pl-6">
+    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase italic text-primary mb-3">
+      {{ section.settings.galerie_title | default: 'Textural Depth' }}
+    </h2>
+    {%- if section.settings.galerie_subheading != blank -%}
+      <p class="font-sans text-sm text-secondary leading-relaxed">
+        {{ section.settings.galerie_subheading }}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <!-- Draggable Image Slider -->
+  <div class="before-after-container relative" 
+       style="height: {{ section.settings.galerie_slider_height }}px;">
+    
+    <!-- Background Image (Right Side) -->
+    <div class="absolute inset-0 z-0">
+      {%- if section.settings.galerie_img_after != blank -%}
+        <img src="{{ section.settings.galerie_img_after | image_url: width: 1440 }}" 
+             alt="Detail state comparison" 
+             class="before-after-img object-cover">
+      {%- else -%}
+        <!-- Fallback macro texture -->
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8GkpQpluwKeTbWKAsOzGdet3H9dgwlDsU81N7a-lY6JroY4RUpHFgK22oCsoixrqCNv6GmTK4D3d16URkZgxhOKt-DaCu8phcgyyVfiraRjwmbAMGzoqDyE82ouVr9KuyDsJ2HrUSW4U1M-XNhwdYWdLlPKwvCzqBheYA4hD5NdTejROShG5k5JIqEW1EF9PNqT2v8SPNusA-wRcnbQoyzXbzmkBdkRr8PuEbTRjunFk63K6eX2kNYA" 
+             alt="Pigment texture macro" 
+             class="before-after-img object-cover">
+      {%- endif -%}
+      <span class="absolute bottom-4 right-4 bg-primary text-white font-sans font-bold text-[9px] tracking-wider px-3 py-1 uppercase z-10">Restored Pigment</span>
+    </div>
+
+    <!-- Foreground Overlay (Left Side) -->
+    <div class="before-after-overlay z-10 w-1/2">
+      <div class="absolute inset-0" style="width: {{ section.settings.galerie_slider_width }}px; min-width: 100vw;">
+        {%- if section.settings.galerie_img_before != blank -%}
+          <img src="{{ section.settings.galerie_img_before | image_url: width: 1440 }}" 
+               alt="Initial state comparison" 
+               class="before-after-img object-cover">
+        {%- else -%}
+          <!-- Fallback raw texture -->
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8MYJDvr_Fp8B7JAfwbeHH8ng19TsdRTtkuaPb9KNqf7JqdqoXNHzNX3NTR0c_6DS55nD9qbGMH4zShorJs0-oYER6TsWkD9TEKj91s-5S7T3qgT5VZjF-2K21y5AddtXg7MD1EVGISeaE25eVDYJAy5w7bTZSkQwYf9llhHuWKS6uJaJYca4H8XpMwM6uFoYuhERtZYkPoIvOFVwYN25a3UgZCT7IVZrqepcPml8prYHgYHifpyPqrQ" 
+               alt="Raw obsidian flow canvas" 
+               class="before-after-img object-cover">
+      {%- endif -%}
+        <span class="absolute bottom-4 left-4 bg-ochre-accent text-white font-sans font-bold text-[9px] tracking-wider px-3 py-1 uppercase z-10">Initial Texture</span>
+      </div>
+    </div>
+
+    <!-- Draggable Divider Bar -->
+    <div class="before-after-handle left-1/2">
+      <button class="before-after-handle-btn" aria-label="Drag to compare canvas details">
+        <span class="material-symbols-outlined font-bold text-sm">unfold_more_double</span>
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Before / After Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "galerie_title",
+      "label": "Heading",
+      "default": "Textural Depth"
+    },
+    {
+      "type": "textarea",
+      "id": "galerie_subheading",
+      "label": "Description Text",
+      "default": "Compare the micro-details of the charcoal oil pigment layers and metallic silver leafing under focused studio lighting."
+    },
+    {
+      "type": "image_picker",
+      "id": "galerie_img_before",
+      "label": "Image Before (Left Side)"
+    },
+    {
+      "type": "image_picker",
+      "id": "galerie_img_after",
+      "label": "Image After (Right Side)"
+    },
+    {
+      "type": "range",
+      "id": "galerie_slider_height",
+      "min": 300,
+      "max": 650,
+      "step": 50,
+      "default": 450,
+      "unit": "px",
+      "label": "Slider Image Height"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before / After Slider",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

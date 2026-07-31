@@ -1,0 +1,261 @@
+<!-- sections/header.liquid -->
+{%- liquid
+  assign main_menu = section.settings.paradox_header_menu
+  assign menu_links = linklists[main_menu].links
+  assign mega_menu_trigger = section.settings.paradox_mega_menu_trigger | downcase
+-%}
+
+<header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md flex items-center justify-between px-margin-mobile md:px-margin-desktop h-20 shadow-sm border-b-2 border-on-surface/10 transition-transform duration-300">
+  
+  <!-- Left Side: Logo & Main Links -->
+  <div class="flex items-center gap-12">
+    <a class="font-display text-2xl tracking-tighter text-on-surface hover:text-paradox-pink transition-colors uppercase" href="{{ routes.root_url }}">
+      {%- if settings.paradox_logo != blank -%}
+        <img src="{{ settings.paradox_logo | image_url: width: settings.paradox_logo_width }}" 
+             alt="{{ shop.name | escape }}" 
+             style="max-width: {{ settings.paradox_logo_width }}px" 
+             class="h-auto">
+      {%- else -%}
+        PARADOX LUXE
+      {%- endif -%}
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="hidden md:flex gap-8 h-full items-center">
+      {%- for link in menu_links -%}
+        {%- assign link_title_down = link.title | downcase -%}
+        
+        {%- if link_title_down == mega_menu_trigger -%}
+          <!-- Mega Menu Trigger Item -->
+          <div class="group relative py-7 h-full flex items-center">
+            <button class="font-sans font-bold text-xs uppercase tracking-widest text-secondary hover:text-paradox-pink transition-colors flex items-center gap-1">
+              {{ link.title }} <span class="material-symbols-outlined text-[14px]">expand_more</span>
+            </button>
+            
+            <!-- Mega Menu Content Panel -->
+            <div class="absolute top-full left-0 w-[460px] bg-surface-container-low border border-outline/15 p-8 grid grid-cols-2 gap-8 shadow-xl z-50 text-left">
+              <div>
+                <p class="font-sans font-bold text-xs uppercase tracking-widest text-primary border-b-2 border-paradox-pink/20 pb-2 mb-4">
+                  {{ section.settings.paradox_mega_title_1 | default: 'By Style' }}
+                </p>
+                <ul class="space-y-3">
+                  {%- if link.links.size > 0 -%}
+                    {%- for sub_link in link.links -%}
+                      <li>
+                        <a class="font-sans text-sm text-secondary hover:text-paradox-pink transition-colors" href="{{ sub_link.url }}">
+                          {{ sub_link.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  {%- else -%}
+                    <!-- Fallback swimsuit links -->
+                    <li><a class="font-sans text-sm text-secondary hover:text-paradox-pink transition-colors" href="/collections/bikinis">Bikinis Collection</a></li>
+                    <li><a class="font-sans text-sm text-secondary hover:text-paradox-pink transition-colors" href="/collections/one-pieces">One-Pieces</a></li>
+                    <li><a class="font-sans text-sm text-secondary hover:text-paradox-pink transition-colors" href="/collections/resort-wear">Resort Wear</a></li>
+                    <li><a class="font-sans text-sm text-secondary hover:text-paradox-pink transition-colors" href="/collections/accessories">Accessories</a></li>
+                  {%- endif -%}
+                </ul>
+              </div>
+              
+              <div>
+                <p class="font-sans font-bold text-xs uppercase tracking-widest text-primary border-b-2 border-paradox-pink/20 pb-2 mb-4">
+                  {{ section.settings.paradox_mega_title_2 | default: 'Campaigns' }}
+                </p>
+                <ul class="space-y-3 font-sans text-sm text-secondary">
+                  <li><a class="hover:text-paradox-pink transition-colors" href="/collections/sultry-summer">Sultry Summer '24</a></li>
+                  <li><a class="hover:text-paradox-pink transition-colors" href="/collections/new-arrivals">New Swim Arrivals</a></li>
+                  <li><a class="hover:text-paradox-pink transition-colors" href="/pages/our-story">The Philosophy</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        {%- else -%}
+          <!-- Normal Link -->
+          <a class="font-sans font-bold text-xs uppercase tracking-widest text-secondary hover:text-paradox-pink transition-colors {% if link.active %}text-primary border-b-2 border-paradox-pink pb-1{% endif %}" 
+             href="{{ link.url }}">
+            {{ link.title }}
+          </a>
+        {%- endif -%}
+      {%- else -%}
+        <!-- Fallback menu links -->
+        <a class="font-sans font-bold text-xs text-primary border-b-2 border-paradox-pink pb-1" href="/collections/all">Shop</a>
+        <a class="font-sans font-bold text-xs text-secondary hover:text-paradox-pink transition-colors" href="/collections/all">Collections</a>
+        <a class="font-sans font-bold text-xs text-secondary hover:text-paradox-pink transition-colors" href="/pages/our-story">Our Story</a>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <!-- Right Side Icons -->
+  <div class="flex items-center gap-6">
+    
+    <!-- Search Form toggle input -->
+    <div class="relative flex items-center">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="m-0 flex items-center">
+        <input type="text"
+               name="q"
+               value="{{ search.terms | escape }}"
+               placeholder="Search collections..."
+               class="hidden md:block w-36 lg:w-48 bg-transparent border-0 border-b-2 border-on-surface/15 text-xs font-sans font-bold focus:border-paradox-pink focus:ring-0 px-2 py-1 placeholder:text-secondary/40 outline-none uppercase">
+        <button type="submit" aria-label="Search" class="p-2 text-primary hover:text-paradox-pink transition-colors">
+          <span class="material-symbols-outlined block">search</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- User Account profile -->
+    {%- if shop.customer_accounts_enabled -%}
+      <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" 
+         aria-label="Account Profile" 
+         class="p-2 text-primary hover:text-paradox-pink transition-colors">
+        <span class="material-symbols-outlined block">person</span>
+      </a>
+    {%- endif -%}
+
+    <!-- Shopping bag details -->
+    <a href="{{ routes.cart_url }}" 
+       aria-label="Shopping Bag" 
+       class="p-2 text-primary hover:text-paradox-pink transition-colors relative">
+      <span class="material-symbols-outlined block">shopping_bag</span>
+      {%- if cart.item_count > 0 -%}
+        <span class="absolute top-1 right-1 w-4 h-4 bg-paradox-pink text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+          {{ cart.item_count }}
+        </span>
+      {%- endif -%}
+    </a>
+
+    <!-- Burger toggle for Mobile nav drawer -->
+    <button class="md:hidden p-2 text-primary hover:text-paradox-pink" id="MobileBurgerBtn" aria-label="Menu">
+      <span class="material-symbols-outlined block">menu</span>
+    </button>
+  </div>
+
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div id="MobileNavDrawer" class="fixed inset-0 bg-black/40 z-[100] hidden transition-opacity duration-300 backdrop-blur-sm">
+  <div class="bg-surface h-full w-80 shadow-2xl p-6 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between text-left">
+    <div>
+      <div class="flex justify-between items-center mb-12">
+        <span class="font-display text-2xl tracking-tighter uppercase text-primary">PARADOX LUXE</span>
+        <button class="text-primary hover:text-paradox-pink" id="CloseMobileNav">
+          <span class="material-symbols-outlined block">close</span>
+        </button>
+      </div>
+      
+      <nav class="flex flex-col gap-6 border-b border-outline/10 pb-6">
+        {%- for link in menu_links -%}
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase tracking-wider" href="{{ link.url }}">
+            {{ link.title }}
+          </a>
+        {%- else -%}
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase tracking-wider" href="/collections/all">Shop</a>
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase tracking-wider" href="/collections/all">Collections</a>
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase tracking-wider" href="/pages/our-story">Our Story</a>
+        {%- endfor -%}
+      </nav>
+    </div>
+
+    <div class="space-y-6">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="flex items-center gap-2 font-sans font-bold text-xs uppercase text-secondary hover:text-primary">
+          <span class="material-symbols-outlined text-base">person</span> 
+          {% if customer %}My Account{% else %}Login / Register{% endif %}
+        </a>
+      {%- endif -%}
+      
+      <div class="flex gap-4">
+        {%- if settings.paradox_social_instagram_link != blank -%}
+          <a href="{{ settings.paradox_social_instagram_link }}" target="_blank" class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-lg">camera_alt</span></a>
+        {%- endif -%}
+        {%- if settings.paradox_social_facebook_link != blank -%}
+          <a href="{{ settings.paradox_social_facebook_link }}" target="_blank" class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-lg">qr_code_2</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Bottom Navigation Bar (Mobile only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 md:hidden flex justify-around items-center h-20 pb-safe bg-surface shadow-[0_-4px_8px_0px_rgba(0,0,0,0.1)] border-t border-outline/10">
+  <a class="flex flex-col items-center justify-center text-secondary hover:text-paradox-pink transition-colors px-4 py-2" href="/collections/all">
+    <span class="material-symbols-outlined">storefront</span>
+    <span class="font-sans text-[10px] font-bold uppercase mt-1">Shop</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-secondary hover:text-paradox-pink transition-colors px-4 py-2" href="/pages/wishlist">
+    <span class="material-symbols-outlined">favorite</span>
+    <span class="font-sans text-[10px] font-bold uppercase mt-1">Wishlist</span>
+  </a>
+  <a class="flex flex-col items-center justify-center text-secondary hover:text-paradox-pink transition-colors px-4 py-2 relative" href="/cart">
+    <span class="material-symbols-outlined">shopping_cart</span>
+    <span class="font-sans text-[10px] font-bold uppercase mt-1">Bag</span>
+    {%- if cart.item_count > 0 -%}
+      <span class="absolute top-1.5 right-6 w-1.5 h-1.5 bg-paradox-pink rounded-full"></span>
+    {%- endif -%}
+  </a>
+  <a class="flex flex-col items-center justify-center text-secondary hover:text-paradox-pink transition-colors px-4 py-2" href="/account">
+    <span class="material-symbols-outlined">person</span>
+    <span class="font-sans text-[10px] font-bold uppercase mt-1">Account</span>
+  </a>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const burger = document.getElementById('MobileBurgerBtn');
+    const drawer = document.getElementById('MobileNavDrawer');
+    const closeDrawer = document.getElementById('CloseMobileNav');
+    const drawerContent = drawer ? drawer.querySelector('div') : null;
+
+    if (burger && drawer && drawerContent) {
+      const open = () => {
+        drawer.classList.remove('hidden');
+        setTimeout(() => {
+          drawer.classList.add('opacity-100');
+          drawerContent.classList.remove('-translate-x-full');
+        }, 10);
+      };
+      const close = () => {
+        drawerContent.classList.add('-translate-x-full');
+        drawer.classList.remove('opacity-100');
+        setTimeout(() => drawer.classList.add('hidden'), 300);
+      };
+      
+      burger.addEventListener('click', open);
+      if (closeDrawer) closeDrawer.addEventListener('click', close);
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) close();
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Header Navigation",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "paradox_header_menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "paradox_mega_menu_trigger",
+      "label": "Mega Menu Trigger Title",
+      "default": "collections"
+    },
+    {
+      "type": "text",
+      "id": "paradox_mega_title_1",
+      "label": "Mega Menu Column 1 Title",
+      "default": "By Style"
+    },
+    {
+      "type": "text",
+      "id": "paradox_mega_title_2",
+      "label": "Mega Menu Column 2 Title",
+      "default": "Campaigns"
+    }
+  ]
+}
+{% endschema %}

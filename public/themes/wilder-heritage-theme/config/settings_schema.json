@@ -1,0 +1,175 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Wilder Heritage Premium",
+    "theme_version": "1.0.0",
+    "theme_author": "Antigravity",
+    "theme_documentation_url": "https://github.com",
+    "theme_support_url": "https://github.com"
+  },
+  {
+    "name": "Color Scheme",
+    "settings": [
+      {
+        "type": "color",
+        "id": "wilder_color_primary",
+        "label": "Primary Tone (Forest Green)",
+        "default": "#182519"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_secondary",
+        "label": "Secondary Accent (Rust Orange)",
+        "default": "#934b1b"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_background",
+        "label": "Canvas Background (Oatmeal)",
+        "default": "#fff8f3"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_on_surface",
+        "label": "Base Ink text color",
+        "default": "#1f1b15"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_on_surface_variant",
+        "label": "Muted Description text",
+        "default": "#444842"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_surface_container",
+        "label": "Surface Container Low",
+        "default": "#f6ece3"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_surface_container_low",
+        "label": "Surface Container Lowest",
+        "default": "#fbf2e8"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_surface_container_high",
+        "label": "Surface Container High",
+        "default": "#f0e7dd"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_surface_container_highest",
+        "label": "Surface Container Highest",
+        "default": "#eae1d7"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_outline",
+        "label": "Outlines and Borders",
+        "default": "#747872"
+      },
+      {
+        "type": "color",
+        "id": "wilder_color_error",
+        "label": "Error/Low Stock indicator",
+        "default": "#ba1a1a"
+      }
+    ]
+  },
+  {
+    "name": "Localization & Direction",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "wilder_enable_rtl",
+        "label": "Enable Right-to-Left (RTL) Layout",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Age Verifier Pop-Up",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "wilder_enable_age_verifier",
+        "label": "Enable Age Verifier",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "wilder_age_title",
+        "label": "Title Heading",
+        "default": "Age Verification"
+      },
+      {
+        "type": "textarea",
+        "id": "wilder_age_text",
+        "label": "Verification Message",
+        "default": "You must be of legal age to enter this site. Please verify your age."
+      },
+      {
+        "type": "number",
+        "id": "wilder_age_limit",
+        "label": "Age Restriction Limit",
+        "default": 18
+      }
+    ]
+  },
+  {
+    "name": "Brand assets",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "wilder_logo",
+        "label": "Logo Image"
+      },
+      {
+        "type": "range",
+        "id": "wilder_logo_width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "default": 150,
+        "unit": "px",
+        "label": "Custom Logo Width"
+      },
+      {
+        "type": "image_picker",
+        "id": "wilder_favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Social Connect Links",
+    "settings": [
+      {
+        "type": "text",
+        "id": "wilder_social_instagram_link",
+        "label": "Instagram link",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "wilder_social_tiktok_link",
+        "label": "TikTok link",
+        "default": "https://tiktok.com"
+      },
+      {
+        "type": "text",
+        "id": "wilder_social_twitter_link",
+        "label": "Twitter link",
+        "default": "https://twitter.com"
+      },
+      {
+        "type": "text",
+        "id": "wilder_social_facebook_link",
+        "label": "Facebook link",
+        "default": "https://facebook.com"
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "general": {
+    "404": {
+      "title": "404 Page Disconnected",
+      "subtext": "Coordinate mismatch or timed out connection."
+    },
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "error": "Error"
+    },
+    "search": {
+      "search": "Search Archive",
+      "submit": "Initialize Search"
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Navigation Menu",
+      "search": "Show Search Input"
+    },
+    "footer": {
+      "status": "Server Status: Active Node 4"
+    }
+  }
+}

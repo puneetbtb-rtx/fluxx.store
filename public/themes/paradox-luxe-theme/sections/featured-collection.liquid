@@ -1,0 +1,210 @@
+<!-- sections/featured-collection.liquid -->
+{%- liquid
+  assign collection = collections[section.settings.paradox_collection]
+  assign limit = section.settings.paradox_product_limit | default: 6
+-%}
+
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto reveal-on-scroll">
+  
+  <!-- Header row -->
+  <div class="flex justify-between items-end mb-16">
+    <div class="text-left">
+      <span class="text-paradox-pink font-sans font-bold text-xs uppercase tracking-widest block mb-2">
+        {{ section.settings.paradox_tagline | default: 'LATEST DROP' }}
+      </span>
+      <h2 class="font-display text-5xl uppercase tracking-wider text-primary">
+        {{ section.settings.paradox_title | default: collection.title | default: 'SULTRY SUMMER' }}
+      </h2>
+    </div>
+    
+    <a class="font-sans font-bold text-xs uppercase tracking-widest text-primary border-b-2 border-primary pb-1 group flex items-center gap-1.5 hover:text-paradox-pink hover:border-paradox-pink transition-colors" 
+       href="{{ collection.url | default: '#' }}">
+      {{ section.settings.paradox_link_text | default: 'VIEW ALL' }}
+      <span class="material-symbols-outlined text-[14px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+    </a>
+  </div>
+
+  <!-- Responsive 12-column grid layout -->
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+    
+    <!-- Left Column: Featured Lifestyle Card (4 cols) -->
+    <div class="md:col-span-4 h-[550px] sm:h-[600px] relative group overflow-hidden border border-outline/10 bg-surface-container">
+      {%- if section.settings.paradox_lifestyle_img != blank -%}
+        <img src="{{ section.settings.paradox_lifestyle_img | image_url: width: 800 }}" 
+             alt="{{ section.settings.paradox_lifestyle_title | escape }}" 
+             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+      {%- else -%}
+        <!-- Default lifestyle image from design -->
+        <img src="https://lh3.googleusercontent.com/aida/AP1WRLvsJ2tZ1aVEIzbdcxbwXWor8XqIsen5j9mT2MJZwqJu2B1idYXzi_GUJ9UDe2vXilAjtnQV-jkmfXVXPGyxFRCQ9U7zH2NXLINzXDfKtQIrVrIe-qBrdRcrezsJIAcH9dP3WOSgFGuCFN80nE0z-PtBJZqosYl3ydo_fG7Q1oHsrTWUgYLSTyVn6sfifddJ4ZEi4jOLSL1XPphqmBlLkGc5MXi8oq4ORHLjcHSkHHHfWfDMURB1mDceos6L" 
+             alt="High-fashion coastal model" 
+             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+      {%- endif -%}
+      <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+      
+      <div class="absolute bottom-8 left-8 text-white text-left z-10">
+        <p class="font-sans font-bold text-[10px] tracking-widest uppercase mb-1.5">EDITORIAL</p>
+        <h3 class="font-display text-3xl uppercase leading-none tracking-wider">
+          {{ section.settings.paradox_lifestyle_title | default: 'THE COASTAL SERIES' }}
+        </h3>
+      </div>
+    </div>
+
+    <!-- Right Column: Product Cards Grid (8 cols) -->
+    <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: limit -%}
+          {%- assign current_variant = product.selected_or_first_available_variant -%}
+          
+          <div class="group relative flex flex-col justify-between text-left">
+            <div>
+              <div class="relative aspect-[3/4] bg-surface-container overflow-hidden border border-outline/10 mb-4">
+                
+                {%- if product.featured_image != blank -%}
+                  <img src="{{ product.featured_image | image_url: width: 600 }}" 
+                       alt="{{ product.title | escape }}" 
+                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover grayscale opacity-80' }}
+                {%- endif -%}
+
+                <!-- Badges overlay -->
+                <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+                  {%- if product.available == false -%}
+                    <span class="bg-secondary text-white font-sans font-bold text-[9px] tracking-wider px-2 py-0.5 uppercase">SOLD OUT</span>
+                  {%- elsif current_variant.inventory_quantity <= 3 and current_variant.inventory_management != blank -%}
+                    <span class="bg-paradox-pink text-white font-sans font-bold text-[9px] tracking-wider px-2 py-0.5 uppercase">ONLY {{ current_variant.inventory_quantity }} LEFT</span>
+                  {%- elsif product.compare_at_price > product.price -%}
+                    <span class="bg-paradox-pink text-white font-sans font-bold text-[9px] tracking-wider px-2 py-0.5 uppercase">OFFER</span>
+                  {%- endif -%}
+                </div>
+
+                <!-- Hover Quick View / Add overlay -->
+                <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 flex items-end justify-center pb-6 transition-opacity duration-300">
+                  <button class="quick-view-btn bg-white hover:bg-paradox-pink hover:text-white text-primary px-6 py-2.5 font-sans font-bold text-[10px] uppercase tracking-widest shadow-md transition-colors"
+                          data-product-handle="{{ product.handle }}">
+                    QUICK VIEW
+                  </button>
+                </div>
+              </div>
+
+              <!-- Product Metadata details -->
+              <div class="flex justify-between items-start gap-3">
+                <div>
+                  <h4 class="font-sans font-bold text-sm text-primary uppercase tracking-wide group-hover:text-paradox-pink transition-colors">
+                    <a href="{{ product.url }}">{{ product.title }}</a>
+                  </h4>
+                  <p class="font-sans text-xs text-secondary mt-0.5">{{ product.price | money }}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Swatches & Options -->
+            <div class="mt-4 flex justify-between items-center">
+              {%- for option in product.options_with_values -%}
+                {%- assign option_name_down = option.name | downcase -%}
+                {%- if option_name_down == 'color' or option_name_down == 'colour' -%}
+                  <div class="flex gap-1.5">
+                    {%- for value in option.values -%}
+                      {%- assign variant_img_url = "" -%}
+                      {%- for variant in product.variants -%}
+                        {%- if variant.options contains value and variant.image != blank -%}
+                          {%- assign variant_img_url = variant.image | image_url: width: 600 -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                      <button class="color-swatch-btn {% if option.selected_value == value %}active{% endif %}" 
+                              style="background-color: {{ value | downcase | replace: 'evergreen', '#2d3b2d' | replace: 'ochre', '#B48B41' | replace: 'charcoal', '#121212' | replace: 'canvas', '#F8F7F4' }};"
+                              data-variant-image="{{ variant_img_url }}"
+                              aria-label="Color {{ value }}">
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Fallback cards -->
+        {%- for i in (1..3) -%}
+          <div class="group relative flex flex-col justify-between text-left">
+            <div>
+              <div class="relative aspect-[3/4] bg-surface-container overflow-hidden border border-outline/10 mb-4">
+                {{ 'product-' | append: i | placeholder_svg_tag: 'w-full h-full object-cover grayscale opacity-80' }}
+              </div>
+              <h4 class="font-sans font-bold text-sm text-primary uppercase">COASTAL SIREN SET</h4>
+              <p class="font-sans text-xs text-secondary mt-0.5">$185.00</p>
+            </div>
+            <div class="mt-4 flex gap-1">
+              <button class="color-swatch-btn" style="background-color: #FF0080;"></button>
+              <button class="color-swatch-btn active" style="background-color: #121212;"></button>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Featured Grid Drop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "paradox_tagline",
+      "label": "Tagline label",
+      "default": "LATEST DROP"
+    },
+    {
+      "type": "text",
+      "id": "paradox_title",
+      "label": "Heading",
+      "default": "SULTRY SUMMER"
+    },
+    {
+      "type": "collection",
+      "id": "paradox_collection",
+      "label": "Featured Collection"
+    },
+    {
+      "type": "range",
+      "id": "paradox_product_limit",
+      "min": 3,
+      "max": 12,
+      "step": 3,
+      "default": 6,
+      "label": "Max products to display"
+    },
+    {
+      "type": "text",
+      "id": "paradox_link_text",
+      "label": "CTA Link label",
+      "default": "VIEW ALL"
+    },
+    {
+      "type": "header",
+      "content": "Editorial Lifestyle Card"
+    },
+    {
+      "type": "image_picker",
+      "id": "paradox_lifestyle_img",
+      "label": "Lifestyle Image"
+    },
+    {
+      "type": "text",
+      "id": "paradox_lifestyle_title",
+      "label": "Lifestyle Card Title",
+      "default": "THE COASTAL SERIES"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Grid Drop",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

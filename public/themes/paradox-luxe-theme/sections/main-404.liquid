@@ -1,0 +1,31 @@
+<!-- sections/main-404.liquid -->
+<div class="py-32 px-margin-mobile md:px-margin-desktop text-center max-w-xl mx-auto reveal-on-scroll pt-40">
+  
+  <div class="w-16 h-16 border border-paradox-pink flex items-center justify-center mx-auto mb-6 bg-paradox-pink/5 rounded-full">
+    <span class="material-symbols-outlined text-paradox-pink text-3xl">error</span>
+  </div>
+
+  <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wider text-primary">
+    {{ 'general.404.title' | t | default: 'STYLE NOT FOUND' }}
+  </h1>
+  <p class="font-sans font-bold text-xs uppercase tracking-widest text-secondary mt-4">
+    {{ 'general.404.subtext' | t | default: '404 ERROR' }}
+  </p>
+
+  <p class="font-sans text-sm text-secondary leading-relaxed mt-4 mb-10">
+    The swimsuit design or capsule collection archive you searched for is no longer active in our drop.
+  </p>
+
+  <a href="{{ routes.root_url }}" 
+     class="inline-block bg-primary text-white font-sans font-bold text-xs uppercase px-12 py-4 hover:bg-paradox-pink transition-colors rounded-none">
+    Back to Main Show
+  </a>
+
+</div>
+
+{% schema %}
+{
+  "name": "404 Error Screen",
+  "settings": []
+}
+{% endschema %}

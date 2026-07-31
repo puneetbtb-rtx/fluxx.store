@@ -1,0 +1,42 @@
+{
+  "current": {
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {}
+      },
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "settings": {
+      "galerie_color_primary": "#000000",
+      "galerie_color_secondary": "#5e5f5c",
+      "galerie_color_background": "#fdf8f8",
+      "galerie_color_on_surface": "#1c1b1b",
+      "galerie_color_on_surface_variant": "#444748",
+      "galerie_color_surface_container": "#f1edec",
+      "galerie_color_surface_container_low": "#f7f3f2",
+      "galerie_color_surface_container_high": "#ebe7e6",
+      "galerie_color_surface_container_highest": "#e5e2e1",
+      "galerie_color_outline": "#747878",
+      "galerie_color_error": "#ba1a1a",
+      "galerie_enable_rtl": false,
+      "galerie_enable_age_verifier": false,
+      "galerie_age_title": "Private Viewing",
+      "galerie_age_text": "You must be of legal age to view this gallery. Please verify your age.",
+      "galerie_age_limit": 18,
+      "galerie_logo_width": 140,
+      "galerie_social_instagram_link": "https://instagram.com",
+      "galerie_social_tiktok_link": "https://tiktok.com",
+      "galerie_social_twitter_link": "https://twitter.com",
+      "galerie_social_facebook_link": "https://facebook.com"
+    }
+  },
+  "presets": {}
+}

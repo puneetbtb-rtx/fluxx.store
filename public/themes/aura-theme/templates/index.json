@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "title": "CURATED FOR THE REBELLIOUS",
+        "subheading": "Breaking the cycle of seasonal waste. AURA merges archival streetwear aesthetics with futuristic digital utility. High-fashion grit for the digital-native generation.",
+        "button_text": "ENTER THE VOID",
+        "spring_summer_label": "SPRING/SUMMER 2024"
+      }
+    },
+    "marquee": {
+      "type": "marquee-ticker",
+      "settings": {
+        "ticker_text": "NEW DROP LIVE NOW // NEW DROP LIVE NOW // NEW DROP LIVE NOW // NEW DROP LIVE NOW // NEW DROP LIVE NOW //"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "DROPS_004",
+        "link_text": "VIEW ALL ARCHIVE"
+      }
+    },
+    "split_manifesto": {
+      "type": "split-manifesto",
+      "settings": {
+        "tagline": "MANIFESTO_001",
+        "heading": "RADICAL TRANSPARENCY",
+        "content": "We don't believe in seasons. We believe in permanence. Every AURA piece is crafted in small batches using 100% recycled technical fabrics and ethical labor. No excess, no compromise.",
+        "button_text": "OUR IMPACT REPORT",
+        "tag_1": "Recycled Nylon",
+        "tag_2": "Zero-Waste Patterning",
+        "tag_3": "Fair Wages Only"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials-syndicate",
+      "settings": {
+        "heading": "THE SYNDICATE",
+        "subheading": "JOIN THE CONVERSATION ON DISCORD"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Stay Wired.",
+        "subheading": "Don't miss the next drop. 0% fluff, 100% curation.",
+        "button_text": "Initialize Connection"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "featured_collection",
+    "split_manifesto",
+    "testimonials",
+    "newsletter"
+  ]
+}

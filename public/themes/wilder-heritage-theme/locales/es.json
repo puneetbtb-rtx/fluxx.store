@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "Verificación de edad",
+      "text": "Debe tener la edad legal para ingresar a este sitio. Por favor verifique su edad.",
+      "verify": "Verificar",
+      "exit": "Salir"
+    },
+    "breadcrumbs": {
+      "home": "Inicio",
+      "shop": "Tienda",
+      "cart": "Carrito",
+      "404": "Error 404"
+    },
+    "accessibility": {
+      "back_to_top": "Volver arriba"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Buscar",
+      "cart_count": "Cantidad de artículos en el carrito"
+    },
+    "announcement": {
+      "countdown_prefix": "Siguiente drop en:"
+    },
+    "newsletter": {
+      "placeholder": "Tu dirección de correo electrónico",
+      "button": "Suscribirse",
+      "alert_success": "Gracias por unirte al club."
+    }
+  }
+}

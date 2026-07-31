@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "Private Besichtigung",
+      "text": "Sie müssen das gesetzliche Mindestalter erreicht haben, um die Galerie zu betreten. Bitte bestätigen Sie Ihr Alter.",
+      "verify": "Bestätigen",
+      "exit": "Verlassen"
+    },
+    "breadcrumbs": {
+      "home": "Startseite",
+      "shop": "Shop",
+      "cart": "Warenkorb",
+      "404": "Seite nicht gefunden"
+    },
+    "accessibility": {
+      "back_to_top": "Nach oben"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Suche...",
+      "cart_count": "Warenkorb Artikelanzahl"
+    },
+    "announcement": {
+      "countdown_prefix": "Auktion endet in:"
+    },
+    "newsletter": {
+      "placeholder": "IHRE E-MAIL-ADRESSE",
+      "button": "ABONNIEREN",
+      "alert_success": "Vielen Dank für Ihre Anmeldung zum Kreis."
+    }
+  }
+}

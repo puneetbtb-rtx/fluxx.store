@@ -1,0 +1,118 @@
+<!-- sections/hero.liquid -->
+<header class="relative min-h-[75vh] md:min-h-screen flex flex-col justify-end pt-32 pb-16 md:pb-24 px-margin-mobile md:px-margin-desktop overflow-hidden">
+  
+  <!-- Hero Background Image with Parallax & Grayscale -->
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    {%- if section.settings.aura_bg_image != blank -%}
+      <img src="{{ section.settings.aura_bg_image | image_url: width: 2048 }}" 
+           alt="{{ section.settings.aura_bg_image.alt | escape }}" 
+           class="hero-parallax-img w-full h-full object-cover grayscale opacity-60 transition-transform duration-700">
+    {%- else -%}
+      <!-- Default image placeholder matching design -->
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuByn4hG4wRuvDeVI4Pdsp0_YnXIx2No2chhmjx6996xexa70iV4rW94fdCmx3KpgU-IKsGrMEhRN0ztjHtFWZSXyIns6ZR6ygg3QC80GgU3qC4o6-KkJ0niHaNeD8WzbLXWMsci5uCnfPX-uLz7HkqgBS0UK65x_7NBaY88ZN2AxEdNSmT0ldfIhTPrxPZFPBR_37sGKidOPcOCIsIVi3Zsn5KO26GxvyU3j9e12OtqbdbffBr59p8m-wtWRMJ8YULTlJbtKQ18HQ" 
+           alt="High-fashion editorial streetwear photography" 
+           class="hero-parallax-img w-full h-full object-cover grayscale opacity-60 transition-transform duration-700">
+    {%- endif -%}
+    <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+  </div>
+
+  <!-- Absolute Floating Graphic Image (Right-Side 'Zine' element) -->
+  {%- if section.settings.aura_floating_image != blank -%}
+    <div class="absolute top-24 right-margin-desktop w-1/3 hidden md:block z-10 transition-transform duration-500 hover:rotate-1">
+      <img src="{{ section.settings.aura_floating_image | image_url: width: 800 }}" 
+           alt="{{ section.settings.aura_floating_image.alt | escape }}"
+           class="w-full border-2 border-secondary neo-brutal-shadow object-cover h-[500px]">
+    </div>
+  {%- else -%}
+    <!-- Default zine asset fallback -->
+    <div class="absolute top-24 right-margin-desktop w-[350px] hidden lg:block z-10 transition-transform duration-500 hover:rotate-1">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuByn4hG4wRuvDeVI4Pdsp0_YnXIx2No2chhmjx6996xexa70iV4rW94fdCmx3KpgU-IKsGrMEhRN0ztjHtFWZSXyIns6ZR6ygg3QC80GgU3qC4o6-KkJ0niHaNeD8WzbLXWMsci5uCnfPX-uLz7HkqgBS0UK65x_7NBaY88ZN2AxEdNSmT0ldfIhTPrxPZFPBR_37sGKidOPcOCIsIVi3Zsn5KO26GxvyU3j9e12OtqbdbffBr59p8m-wtWRMJ8YULTlJbtKQ18HQ" 
+           alt="AURA floating preview editorial"
+           class="w-full border-2 border-secondary neo-brutal-shadow object-cover h-[450px]">
+    </div>
+  {%- endif -%}
+
+  <!-- Hero Content -->
+  <div class="relative z-10 max-w-5xl reveal-on-scroll">
+    {%- if section.settings.aura_spring_summer_label != blank -%}
+      <div class="inline-block bg-primary text-black font-sans font-bold text-xs px-4 py-1.5 mb-6 uppercase tracking-widest">
+        {{ section.settings.aura_spring_summer_label }}
+      </div>
+    {%- endif -%}
+
+    <h1 class="font-display text-4xl sm:text-6xl md:text-[90px] leading-[0.95] italic font-black uppercase mb-8">
+      {{ section.settings.aura_title | replace: '[highlight]', '<span class="text-primary not-italic">' | replace: '[/highlight]', '</span>' }}
+    </h1>
+
+    <div class="flex flex-col md:flex-row gap-8 md:items-end">
+      {%- if section.settings.aura_subheading != blank -%}
+        <p class="font-sans text-base sm:text-lg max-w-xl text-on-background/70 border-l-4 border-primary pl-6 leading-relaxed">
+          {{ section.settings.aura_subheading }}
+        </p>
+      {%- endif -%}
+
+      {%- if section.settings.aura_button_text != blank -%}
+        <div class="mt-4 md:mt-0 flex-shrink-0">
+          <a href="{{ section.settings.aura_button_link | default: '#' }}" 
+             class="inline-block bg-primary text-black font-sans font-bold text-sm px-12 py-5 uppercase hover:translate-x-1 hover:-translate-y-1 transition-transform duration-200 neon-shadow-lime">
+            {{ section.settings.aura_button_text }}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "aura_spring_summer_label",
+      "label": "Tagline / Season Label",
+      "default": "Spring/Summer 2024"
+    },
+    {
+      "type": "text",
+      "id": "aura_title",
+      "label": "Heading Title",
+      "info": "Use [highlight]text[/highlight] to apply the primary accent color to words.",
+      "default": "CURATED FOR THE [highlight]REBELLIOUS[/highlight]"
+    },
+    {
+      "type": "textarea",
+      "id": "aura_subheading",
+      "label": "Subheading Description",
+      "default": "Breaking the cycle of seasonal waste. AURA merges archival streetwear aesthetics with futuristic digital utility. High-fashion grit for the digital-native generation."
+    },
+    {
+      "type": "text",
+      "id": "aura_button_text",
+      "label": "Button Label",
+      "default": "ENTER THE VOID"
+    },
+    {
+      "type": "url",
+      "id": "aura_button_link",
+      "label": "Button Destination"
+    },
+    {
+      "type": "image_picker",
+      "id": "aura_bg_image",
+      "label": "Background Hero Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "aura_floating_image",
+      "label": "Floating Graphic Image (Zine Style)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

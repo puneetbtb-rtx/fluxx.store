@@ -1,0 +1,107 @@
+<!-- sections/before-after-slider.liquid -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto reveal-on-scroll">
+  
+  <div class="text-center mb-16 max-w-xl mx-auto">
+    <span class="text-paradox-pink font-sans font-bold text-xs uppercase tracking-widest block mb-2">FABRIC RESTORATION</span>
+    <h2 class="font-display text-4xl uppercase tracking-wider text-primary">
+      {{ section.settings.paradox_title | default: 'TEXTILE DETAIL' }}
+    </h2>
+    {%- if section.settings.paradox_subheading != blank -%}
+      <p class="font-sans text-xs sm:text-sm text-secondary uppercase tracking-wider mt-4 leading-relaxed">
+        {{ section.settings.paradox_subheading }}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <!-- Draggable Image Slider -->
+  <div class="before-after-container relative" 
+       style="height: {{ section.settings.paradox_slider_height }}px;">
+    
+    <!-- Background Image (Right Side) -->
+    <div class="absolute inset-0 z-0">
+      {%- if section.settings.paradox_img_after != blank -%}
+        <img src="{{ section.settings.paradox_img_after | image_url: width: 1440 }}" 
+             alt="Detail state comparison" 
+             class="before-after-img object-cover">
+      {%- else -%}
+        <!-- Fallback macro texture -->
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8GkpQpluwKeTbWKAsOzGdet3H9dgwlDsU81N7a-lY6JroY4RUpHFgK22oCsoixrqCNv6GmTK4D3d16URkZgxhOKt-DaCu8phcgyyVfiraRjwmbAMGzoqDyE82ouVr9KuyDsJ2HrUSW4U1M-XNhwdYWdLlPKwvCzqBheYA4hD5NdTejROShG5k5JIqEW1EF9PNqT2v8SPNusA-wRcnbQoyzXbzmkBdkRr8PuEbTRjunFk63K6eX2kNYA" 
+             alt="Swimwear fabric macro" 
+             class="before-after-img object-cover">
+      {%- endif -%}
+      <span class="absolute bottom-4 right-4 bg-primary text-white font-sans font-bold text-[9px] tracking-wider px-3 py-1 uppercase z-10">Stretched Fabric Weave</span>
+    </div>
+
+    <!-- Foreground Overlay (Left Side) -->
+    <div class="before-after-overlay z-10 w-1/2">
+      <div class="absolute inset-0" style="width: {{ section.settings.paradox_slider_width }}px; min-width: 100vw;">
+        {%- if section.settings.paradox_img_before != blank -%}
+          <img src="{{ section.settings.paradox_img_before | image_url: width: 1440 }}" 
+               alt="Initial state comparison" 
+               class="before-after-img object-cover">
+        {%- else -%}
+          <!-- Fallback raw texture -->
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBca9v8m_yKPipGzyvknu47M43yuh_fQs-uz2q-Kkig_VYkYTDl_IbC7w4r8wLsyYNLKo-i1GIyY9oOU1l8ody-inT65z82GHNhv56R0nNi1C1U48rzqK_N6kwAb9_w0X39p6cipM2H1IpRXH89wV3ARINkNdJCCp4DGKwrLhnoMXlyJT4B4vBy2fvA84XTMxsOvrTLR8jpNNF7vE-dDMLgJ39HK71zy57gXVj4BbMK7sPpmHioP7qabg" 
+               alt="Unstretched fabric raw weave" 
+               class="before-after-img object-cover">
+      {%- endif -%}
+        <span class="absolute bottom-4 left-4 bg-paradox-pink text-white font-sans font-bold text-[9px] tracking-wider px-3 py-1 uppercase z-10">Unstretched Weave</span>
+      </div>
+    </div>
+
+    <!-- Draggable Divider Bar -->
+    <div class="before-after-handle left-1/2">
+      <button class="before-after-handle-btn" aria-label="Drag to compare fabric textures">
+        <span class="material-symbols-outlined font-bold text-sm">unfold_more_double</span>
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Before / After Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "paradox_title",
+      "label": "Heading Title",
+      "default": "TEXTILE DETAIL"
+    },
+    {
+      "type": "textarea",
+      "id": "paradox_subheading",
+      "label": "Description Text",
+      "default": "Compare our premium sustainable recycled nylon fabric weaves before and after stretching."
+    },
+    {
+      "type": "image_picker",
+      "id": "paradox_img_before",
+      "label": "Image Before (Left Side)"
+    },
+    {
+      "type": "image_picker",
+      "id": "paradox_img_after",
+      "label": "Image After (Right Side)"
+    },
+    {
+      "type": "range",
+      "id": "paradox_slider_height",
+      "min": 300,
+      "max": 650,
+      "step": 50,
+      "default": 450,
+      "unit": "px",
+      "label": "Slider Image Height"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before / After Slider",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

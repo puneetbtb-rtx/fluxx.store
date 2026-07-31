@@ -1,0 +1,239 @@
+<!-- sections/header.liquid -->
+{%- liquid
+  assign main_menu = section.settings.galerie_header_menu
+  assign menu_links = linklists[main_menu].links
+  assign mega_menu_trigger = section.settings.galerie_mega_menu_trigger | downcase
+-%}
+
+<header class="bg-background/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline/10 transition-transform duration-300">
+  <nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto h-20">
+    
+    <div class="flex items-center gap-12">
+      <!-- Brand Logo -->
+      <a class="font-display text-2xl font-bold text-primary hover:opacity-80 transition-opacity tracking-tighter uppercase" href="{{ routes.root_url }}">
+        {%- if settings.galerie_logo != blank -%}
+          <img src="{{ settings.galerie_logo | image_url: width: settings.galerie_logo_width }}" 
+               alt="{{ shop.name | escape }}" 
+               style="max-width: {{ settings.galerie_logo_width }}px" 
+               class="h-auto">
+        {%- else -%}
+          GALERIE MODERN
+        {%- endif -%}
+      </a>
+
+      <!-- Desktop Navigation Links & Mega Menu -->
+      <div class="hidden md:flex items-center gap-8 h-full">
+        {%- for link in menu_links -%}
+          {%- assign link_title_down = link.title | downcase -%}
+          
+          {%- if link_title_down == mega_menu_trigger -%}
+            <!-- Mega Menu Trigger Item -->
+            <div class="group relative py-7 h-full flex items-center">
+              <button class="font-sans font-bold text-xs uppercase tracking-widest text-secondary hover:text-primary transition-colors flex items-center gap-1">
+                {{ link.title }} <span class="material-symbols-outlined text-[14px]">expand_more</span>
+              </button>
+              
+              <!-- Mega Menu Content Panel -->
+              <div class="absolute top-full left-0 w-[420px] bg-gallery-white border border-outline/15 p-8 grid grid-cols-2 gap-8 shadow-xl z-50 text-left">
+                <div>
+                  <p class="font-sans font-bold text-xs uppercase tracking-widest text-primary border-b border-outline/15 pb-2 mb-4">
+                    {{ section.settings.galerie_mega_title_1 | default: 'By Medium' }}
+                  </p>
+                  <ul class="space-y-3">
+                    {%- if link.links.size > 0 -%}
+                      {%- for sub_link in link.links -%}
+                        <li>
+                          <a class="font-sans text-sm text-secondary hover:text-ochre-accent transition-colors" href="{{ sub_link.url }}">
+                            {{ sub_link.title }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    {%- else -%}
+                      <!-- Fallback catalog links -->
+                      <li><a class="font-sans text-sm text-secondary hover:text-ochre-accent transition-colors" href="/collections/oil">Contemporary Oil</a></li>
+                      <li><a class="font-sans text-sm text-secondary hover:text-ochre-accent transition-colors" href="/collections/sculpture">Sculptural Form</a></li>
+                      <li><a class="font-sans text-sm text-secondary hover:text-ochre-accent transition-colors" href="/collections/digital">Digital Canvas</a></li>
+                      <li><a class="font-sans text-sm text-secondary hover:text-ochre-accent transition-colors" href="/collections/photography">Photography</a></li>
+                    {%- endif -%}
+                  </ul>
+                </div>
+                
+                <div>
+                  <p class="font-sans font-bold text-xs uppercase tracking-widest text-primary border-b border-outline/15 pb-2 mb-4">
+                    {{ section.settings.galerie_mega_title_2 | default: 'Featured' }}
+                  </p>
+                  <ul class="space-y-3">
+                    <li><a class="font-sans text-sm text-secondary hover:text-ochre-accent transition-colors" href="/collections/new">New Talent</a></li>
+                    <li><a class="font-sans text-sm text-secondary hover:text-ochre-accent transition-colors" href="/collections/masterworks">Masterworks</a></li>
+                    <li><a class="font-sans text-sm text-secondary hover:text-ochre-accent transition-colors" href="/collections/auctions">Current Auction</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          {%- else -%}
+            <!-- Normal Links -->
+            <a class="font-sans font-bold text-xs uppercase tracking-widest text-secondary hover:text-primary transition-colors {% if link.active %}text-primary border-b border-primary pb-1{% endif %}" 
+               href="{{ link.url }}">
+              {{ link.title }}
+            </a>
+          {%- endif -%}
+        {%- else -%}
+          <!-- Fallback Links -->
+          <a class="font-sans font-bold text-xs text-primary border-b border-primary pb-1" href="/collections/all">Store</a>
+          <a class="font-sans font-bold text-xs text-secondary hover:text-primary transition-colors" href="/pages/artists">Artists</a>
+          <a class="font-sans font-bold text-xs text-secondary hover:text-primary transition-colors" href="/pages/exhibitions">Exhibitions</a>
+          <a class="font-sans font-bold text-xs text-secondary hover:text-primary transition-colors" href="/pages/story">Our Story</a>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <!-- Right Side icons -->
+    <div class="flex items-center gap-6">
+      
+      <!-- Search Form Toggle -->
+      <div class="relative flex items-center">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="m-0 flex items-center">
+          <input type="text"
+                 name="q"
+                 value="{{ search.terms | escape }}"
+                 placeholder="Search archives..."
+                 class="hidden md:block w-36 lg:w-48 bg-transparent border-0 border-b border-primary/20 text-xs font-sans font-bold focus:border-ochre-accent focus:ring-0 px-2 py-1 placeholder:text-secondary/40 outline-none uppercase">
+          <button type="submit" aria-label="Search" class="p-2 text-primary hover:opacity-75 transition-opacity">
+            <span class="material-symbols-outlined block">search</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Account Menu Link -->
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" 
+           aria-label="Account Menu" 
+           class="p-2 text-primary hover:opacity-75 transition-opacity">
+          <span class="material-symbols-outlined block">person</span>
+        </a>
+      {%- endif -%}
+
+      <!-- Cart Shopping Bag -->
+      <a href="{{ routes.cart_url }}" 
+         aria-label="Cart" 
+         class="p-2 text-primary hover:opacity-75 transition-opacity relative">
+        <span class="material-symbols-outlined block">shopping_bag</span>
+        {%- if cart.item_count > 0 -%}
+          <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-ochre-accent rounded-full"></span>
+        {%- endif -%}
+      </a>
+
+      <!-- Mobile navigation burger toggle -->
+      <button class="md:hidden p-2 text-primary hover:opacity-70" id="MobileBurgerBtn" aria-label="Menu">
+        <span class="material-symbols-outlined block">menu</span>
+      </button>
+    </div>
+
+  </nav>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div id="MobileNavDrawer" class="fixed inset-0 bg-black/40 z-[100] hidden transition-opacity duration-300 backdrop-blur-sm">
+  <div class="bg-gallery-white h-full w-80 shadow-2xl p-6 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between text-left">
+    <div>
+      <div class="flex justify-between items-center mb-12">
+        <span class="font-display text-2xl font-bold tracking-tighter uppercase text-primary">GALERIE</span>
+        <button class="text-primary hover:text-ochre-accent" id="CloseMobileNav">
+          <span class="material-symbols-outlined block">close</span>
+        </button>
+      </div>
+      
+      <nav class="flex flex-col gap-6 border-b border-outline/10 pb-6">
+        {%- for link in menu_links -%}
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase tracking-wider" href="{{ link.url }}">
+            {{ link.title }}
+          </a>
+        {%- else -%}
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase tracking-wider" href="/collections/all">Store</a>
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase tracking-wider" href="/pages/artists">Artists</a>
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase tracking-wider" href="/pages/exhibitions">Exhibitions</a>
+        {%- endfor -%}
+      </nav>
+    </div>
+
+    <div class="space-y-6">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="flex items-center gap-2 font-sans font-bold text-xs uppercase text-secondary hover:text-primary">
+          <span class="material-symbols-outlined text-base">person</span> 
+          {% if customer %}My Profile{% else %}Sign In / Register{% endif %}
+        </a>
+      {%- endif -%}
+      
+      <div class="flex gap-4">
+        {%- if settings.galerie_social_instagram_link != blank -%}
+          <a href="{{ settings.galerie_social_instagram_link }}" target="_blank" class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-lg">camera_alt</span></a>
+        {%- endif -%}
+        {%- if settings.galerie_social_facebook_link != blank -%}
+          <a href="{{ settings.galerie_social_facebook_link }}" target="_blank" class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-lg">qr_code_2</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const burger = document.getElementById('MobileBurgerBtn');
+    const drawer = document.getElementById('MobileNavDrawer');
+    const closeDrawer = document.getElementById('CloseMobileNav');
+    const drawerContent = drawer ? drawer.querySelector('div') : null;
+
+    if (burger && drawer && drawerContent) {
+      const open = () => {
+        drawer.classList.remove('hidden');
+        setTimeout(() => {
+          drawer.classList.add('opacity-100');
+          drawerContent.classList.remove('-translate-x-full');
+        }, 10);
+      };
+      const close = () => {
+        drawerContent.classList.add('-translate-x-full');
+        drawer.classList.remove('opacity-100');
+        setTimeout(() => drawer.classList.add('hidden'), 300);
+      };
+      
+      burger.addEventListener('click', open);
+      if (closeDrawer) closeDrawer.addEventListener('click', close);
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) close();
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Header Navigation",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "galerie_header_menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "galerie_mega_menu_trigger",
+      "label": "Mega Menu Trigger Item Title",
+      "default": "exhibitions"
+    },
+    {
+      "type": "text",
+      "id": "galerie_mega_title_1",
+      "label": "Mega Menu Column 1 Title",
+      "default": "By Medium"
+    },
+    {
+      "type": "text",
+      "id": "galerie_mega_title_2",
+      "label": "Mega Menu Column 2 Title",
+      "default": "Featured"
+    }
+  ]
+}
+{% endschema %}

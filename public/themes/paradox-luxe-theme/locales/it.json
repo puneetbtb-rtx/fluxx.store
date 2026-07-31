@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "IL CERCHIO INTERNO",
+      "text": "Devi avere l'età legale per accedere alla collezione premium. Si prega di verificare l'età.",
+      "verify": "HO 18+ ANNI",
+      "exit": "ESCI"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "shop": "Negozio",
+      "cart": "Carrello",
+      "404": "Non trovato"
+    },
+    "accessibility": {
+      "back_to_top": "Torna su"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Cerca...",
+      "cart_count": "Articoli nel carrello"
+    },
+    "announcement": {
+      "countdown_prefix": "L'ASTA TERMINA IN:"
+    },
+    "newsletter": {
+      "placeholder": "INDIRIZZO E-MAIL",
+      "button": "ISCRIVITI",
+      "alert_success": "Benvenuto nel collettivo."
+    }
+  }
+}

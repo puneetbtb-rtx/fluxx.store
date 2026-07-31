@@ -1,0 +1,111 @@
+<!-- sections/footer.liquid -->
+<footer class="bg-gallery-white border-t border-outline/15 text-primary">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-20 max-w-[1440px] mx-auto text-left">
+    
+    <!-- Info Column -->
+    <div>
+      <a class="font-display text-2xl font-bold mb-6 block tracking-tighter uppercase" href="{{ routes.root_url }}">
+        {{ section.settings.galerie_footer_title | default: shop.name }}
+      </a>
+      {%- if section.settings.galerie_footer_desc -%}
+        <p class="font-sans text-sm text-secondary pr-8 leading-relaxed">
+          {{ section.settings.galerie_footer_desc }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <!-- Directory Column -->
+    <div>
+      <h5 class="font-sans font-bold text-xs uppercase tracking-widest text-primary mb-6">Directory</h5>
+      <ul class="space-y-3 font-sans text-sm text-secondary">
+        {%- for link in linklists[section.settings.galerie_menu_1].links -%}
+          <li><a class="hover:text-ochre-accent transition-colors" href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a class="hover:text-ochre-accent transition-colors" href="/collections/all">Exhibitions</a></li>
+          <li><a class="hover:text-ochre-accent transition-colors" href="/collections/all">Artists</a></li>
+          <li><a class="hover:text-ochre-accent transition-colors" href="/collections/all">Store</a></li>
+          <li><a class="hover:text-ochre-accent transition-colors" href="/collections/all">Archive</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <!-- Assistance Column -->
+    <div>
+      <h5 class="font-sans font-bold text-xs uppercase tracking-widest text-primary mb-6">Assistance</h5>
+      <ul class="space-y-3 font-sans text-sm text-secondary">
+        {%- for link in linklists[section.settings.galerie_menu_2].links -%}
+          <li><a class="hover:text-ochre-accent transition-colors" href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a class="hover:text-ochre-accent transition-colors" href="#">Shipping & Returns</a></li>
+          <li><a class="hover:text-ochre-accent transition-colors" href="#">Privacy Policy</a></li>
+          <li><a class="hover:text-ochre-accent transition-colors" href="#">Terms of Service</a></li>
+          <li><a class="hover:text-ochre-accent transition-colors" href="#">Contact</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <!-- Connect Column -->
+    <div class="space-y-6">
+      <div>
+        <h5 class="font-sans font-bold text-xs uppercase tracking-widest text-primary mb-6">Connect</h5>
+        <div class="flex gap-4">
+          {%- if settings.galerie_social_instagram_link != blank -%}
+            <a class="w-10 h-10 flex items-center justify-center border border-outline/25 hover:bg-charcoal hover:text-white transition-all rounded-full" 
+               href="{{ settings.galerie_social_instagram_link }}" target="_blank" aria-label="Instagram">
+              <span class="material-symbols-outlined text-sm">camera_alt</span>
+            </a>
+          {%- endif -%}
+          {%- if settings.galerie_social_facebook_link != blank -%}
+            <a class="w-10 h-10 flex items-center justify-center border border-outline/25 hover:bg-charcoal hover:text-white transition-all rounded-full" 
+               href="{{ settings.galerie_social_facebook_link }}" target="_blank" aria-label="Facebook">
+              <span class="material-symbols-outlined text-sm">qr_code_2</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+      
+      <p class="font-sans text-xs text-secondary leading-relaxed uppercase tracking-wider">
+        London, UK &mdash; Est. 1994
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Subfooter copyright -->
+  <div class="border-t border-outline/10 py-10 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto text-center">
+    <p class="font-sans font-bold text-[10px] text-secondary tracking-widest uppercase">
+      &copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'GALERIE MODERN' }}. All rights reserved.
+    </p>
+  </div>
+
+</footer>
+
+{% schema %}
+{
+  "name": "Footer Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "galerie_footer_title",
+      "label": "Footer Title",
+      "default": "GALERIE MODERN"
+    },
+    {
+      "type": "textarea",
+      "id": "galerie_footer_desc",
+      "label": "Footer Description text",
+      "default": "Curating the finest contemporary works from established and emerging artists worldwide."
+    },
+    {
+      "type": "link_list",
+      "id": "galerie_menu_1",
+      "label": "Menu 1 (Directory)"
+    },
+    {
+      "type": "link_list",
+      "id": "galerie_menu_2",
+      "label": "Menu 2 (Assistance)"
+    }
+  ]
+}
+{% endschema %}

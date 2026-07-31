@@ -1,0 +1,96 @@
+<!-- sections/newsletter.liquid -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto text-center reveal-on-scroll">
+  <div class="max-w-3xl mx-auto py-16 md:py-20 border-t border-b border-outline/20">
+    
+    <span class="material-symbols-outlined text-[48px] text-ochre-accent mb-6" style="font-variation-settings: 'FILL' 1;">mail</span>
+    
+    <h2 class="font-display text-4xl sm:text-5xl font-bold text-primary mb-4 uppercase tracking-wider italic">
+      {{ section.settings.galerie_title | default: 'Join the Circle' }}
+    </h2>
+    
+    {%- if section.settings.galerie_subheading != blank -%}
+      <p class="font-sans text-sm sm:text-base text-secondary mb-12 px-4 leading-relaxed max-w-xl mx-auto uppercase tracking-wider">
+        {{ section.settings.galerie_subheading }}
+      </p>
+    {%- endif -%}
+
+    <!-- Shopify Newsletter Form -->
+    {%- form 'customer', class: 'flex flex-col sm:flex-row gap-4 max-w-xl mx-auto px-4' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      
+      <input type="email"
+             name="contact[email]"
+             class="flex-grow bg-transparent border-b border-outline focus:border-primary focus:ring-0 py-3 font-sans text-xs text-primary uppercase tracking-widest px-2"
+             value="{{ form.email }}"
+             placeholder="YOUR EMAIL ADDRESS"
+             aria-label="Email Address"
+             required>
+             
+      <button class="bg-charcoal hover:bg-ochre-accent text-white px-10 py-4 font-sans font-bold text-xs uppercase tracking-widest shrink-0 transition-colors rounded-none" 
+              type="submit">
+        {{ section.settings.galerie_button_text | default: 'SUBSCRIBE' }}
+      </button>
+
+      {%- if form.posted_successfully? -%}
+        <p class="w-full text-center font-sans font-bold text-xs text-ochre-accent mt-4 uppercase">
+          {{ 'sections.newsletter.alert_success' | t }}
+        </p>
+      {%- elsif form.errors -%}
+        <p class="w-full text-center font-sans font-bold text-xs text-error mt-4">
+          {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+        </p>
+      {%- endif -%}
+    {%- endform -%}
+
+    {%- if section.settings.galerie_show_tagline -%}
+      <p class="mt-8 font-sans font-bold text-[10px] text-secondary uppercase tracking-[0.2em]">
+        {{ section.settings.galerie_tagline_text | default: 'NO SPAM. ONLY ART. UNSUBSCRIBE ANYTIME.' }}
+      </p>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter Join Circle",
+  "settings": [
+    {
+      "type": "text",
+      "id": "galerie_title",
+      "label": "Heading",
+      "default": "Join the Circle"
+    },
+    {
+      "type": "textarea",
+      "id": "galerie_subheading",
+      "label": "Description Text",
+      "default": "Receive exclusive invitations to private viewings, early access to new collections, and stories from the global art community."
+    },
+    {
+      "type": "text",
+      "id": "galerie_button_text",
+      "label": "Button Label",
+      "default": "SUBSCRIBE"
+    },
+    {
+      "type": "checkbox",
+      "id": "galerie_show_tagline",
+      "label": "Show Disclaimer Tag",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "galerie_tagline_text",
+      "label": "Disclaimer Tag text",
+      "default": "NO SPAM. ONLY ART. UNSUBSCRIBE ANYTIME."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Join Circle",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

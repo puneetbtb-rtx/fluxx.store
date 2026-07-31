@@ -1,0 +1,27 @@
+<!-- sections/main-404.liquid -->
+<div class="py-24 md:py-32 px-margin-mobile md:px-margin-desktop text-center max-w-xl mx-auto reveal-on-scroll">
+  
+  <div class="w-16 h-16 brutalist-border border-primary flex items-center justify-center mx-auto mb-6 bg-primary/10">
+    <span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+  </div>
+
+  <h1 class="font-display text-5xl sm:text-7xl font-black uppercase italic text-primary">404_ERR</h1>
+  <p class="font-sans font-bold text-xs uppercase tracking-widest text-white mt-4">PAGE DISCONNECTED</p>
+
+  <p class="font-sans text-sm text-on-background/60 leading-relaxed mt-4 mb-10">
+    The node coordinates you entered do not match any active directory files. The connection has timed out.
+  </p>
+
+  <a href="{{ routes.root_url }}" 
+     class="inline-block bg-primary text-black font-sans font-bold text-xs uppercase px-12 py-4 hover:translate-x-1 hover:-translate-y-1 transition-transform neon-shadow-lime">
+    RETURN TO CORE NODE
+  </a>
+
+</div>
+
+{% schema %}
+{
+  "name": "404 Error Screen",
+  "settings": []
+}
+{% endschema %}

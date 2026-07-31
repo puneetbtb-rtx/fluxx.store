@@ -1,0 +1,133 @@
+<!-- sections/main-product.liquid -->
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign featured_image = current_variant.featured_image | default: product.featured_image -%}
+
+<div class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop reveal-on-scroll">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    
+    <!-- Image Gallery -->
+    <div class="space-y-6">
+      <div class="brutalist-border border-primary/40 bg-surface-container/20 aspect-square overflow-hidden relative">
+        {%- if featured_image != blank -%}
+          <img id="ProductFeaturedImage" 
+               src="{{ featured_image | image_url: width: 1000 }}" 
+               alt="{{ featured_image.alt | escape }}" 
+               class="w-full h-full object-cover">
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover grayscale opacity-80' }}
+        {%- endif -%}
+      </div>
+      
+      {%- if product.images.size > 1 -%}
+        <div class="grid grid-cols-4 gap-4">
+          {%- for image in product.images -%}
+            <button class="brutalist-border border-white/10 hover:border-primary transition-colors aspect-square overflow-hidden bg-surface-container/25"
+                    onclick="document.getElementById('ProductFeaturedImage').src='{{ image | image_url: width: 1000 }}'">
+              <img src="{{ image | image_url: width: 250 }}" 
+                   alt="{{ image.alt | escape }}" 
+                   class="w-full h-full object-cover">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Product Meta/Details -->
+    <div class="flex flex-col justify-center gap-6">
+      <div>
+        <span class="text-xs uppercase font-sans font-bold text-primary tracking-widest">{{ product.vendor }}</span>
+        <h1 class="font-display text-4xl sm:text-5xl font-black uppercase italic mt-1 mb-2">{{ product.title }}</h1>
+        <div class="flex items-center gap-4">
+          <span class="font-display text-2xl font-black text-primary" id="ProductPrice">
+            {{ current_variant.price | money }}
+          </span>
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="font-display text-lg text-on-background/40 line-through">
+              {{ current_variant.compare_at_price | money }}
+            </span>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="h-0.5 w-full bg-primary/20"></div>
+
+      <!-- Add to Cart Form -->
+      {%- form 'product', product, class: 'flex flex-col gap-6' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+        <!-- Variant Options Picker -->
+        {%- unless product.has_only_default_variant -%}
+          <div class="space-y-4">
+            {%- for option in product.options_with_values -%}
+              <div>
+                <label class="block font-sans font-bold text-xs uppercase tracking-widest mb-2" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+                  {{ option.name }}
+                </label>
+                <select id="Option-{{ section.id }}-{{ forloop.index0 }}" 
+                        class="w-full bg-surface-container text-white border-2 border-primary/30 font-sans text-sm px-4 py-3 focus:border-primary focus:ring-0 outline-none rounded-none uppercase cursor-pointer"
+                        onchange="location.search = '?variant=' + this.value">
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>
+                      {{ value }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+
+        <!-- Quantity Picker -->
+        <div>
+          <label class="block font-sans font-bold text-xs uppercase tracking-widest mb-2" for="Quantity-{{ section.id }}">
+            Quantity
+          </label>
+          <div class="flex brutalist-border border-primary/30 max-w-[120px] bg-surface-container">
+            <button type="button" 
+                    class="p-3 text-white hover:text-primary transition-colors"
+                    onclick="const q=document.getElementById('Quantity-{{ section.id }}'); if(q.value>1) q.value--">-</button>
+            <input type="number" 
+                   id="Quantity-{{ section.id }}" 
+                   name="quantity" 
+                   value="1" 
+                   min="1" 
+                   class="bg-transparent border-0 text-center font-sans font-bold w-full focus:ring-0 outline-none p-0 text-white">
+            <button type="button" 
+                    class="p-3 text-white hover:text-primary transition-colors"
+                    onclick="const q=document.getElementById('Quantity-{{ section.id }}'); q.value++">+</button>
+          </div>
+        </div>
+
+        <!-- Add Button -->
+        <button type="submit" 
+                name="add"
+                class="w-full bg-primary text-black font-sans font-bold text-sm py-5 uppercase hover:translate-x-1 hover:-translate-y-1 transition-transform duration-200 neon-shadow-lime {% unless current_variant.available %}opacity-50 cursor-not-allowed{% endunless %}"
+                {% unless current_variant.available %}disabled{% endunless %}>
+          {%- if current_variant.available -%}
+            ADD TO VOID
+          {%- else -%}
+            SOLD OUT
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+
+      <div class="h-0.5 w-full bg-primary/20"></div>
+
+      <!-- Description Content -->
+      {%- if product.description != blank -%}
+        <div class="font-sans text-sm sm:text-base text-on-background/70 leading-relaxed space-y-4">
+          <label class="block font-sans font-bold text-xs uppercase tracking-widest text-white">OVERVIEW</label>
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Details",
+  "settings": []
+}
+{% endschema %}

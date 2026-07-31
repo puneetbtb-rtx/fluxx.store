@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "Altersüberprüfung",
+      "text": "Sie müssen das gesetzliche Mindestalter erreicht haben, um diese Website zu betreten. Bitte bestätigen Sie Ihr Alter.",
+      "verify": "Bestätigen",
+      "exit": "Verlassen"
+    },
+    "breadcrumbs": {
+      "home": "Startseite",
+      "shop": "Shop",
+      "cart": "Warenkorb",
+      "404": "Fehler 404"
+    },
+    "accessibility": {
+      "back_to_top": "Nach oben"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Suche",
+      "cart_count": "Warenkorb Artikelanzahl"
+    },
+    "announcement": {
+      "countdown_prefix": "Nächster Drop in:"
+    },
+    "newsletter": {
+      "placeholder": "Ihre E-Mail-Adresse",
+      "button": "Abonnieren",
+      "alert_success": "Vielen Dank für Ihre Anmeldung zum Club."
+    }
+  }
+}

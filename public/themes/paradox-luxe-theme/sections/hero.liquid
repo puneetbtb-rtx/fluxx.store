@@ -1,0 +1,97 @@
+<!-- sections/hero.liquid -->
+<header class="relative w-full h-[90vh] overflow-hidden flex items-center justify-center pt-20">
+  
+  <!-- Parallax Background image container -->
+  <div class="absolute inset-0 z-0">
+    {%- if section.settings.paradox_hero_bg != blank -%}
+      <img src="{{ section.settings.paradox_hero_bg | image_url: width: 2048 }}" 
+           alt="{{ section.settings.paradox_title | escape }}" 
+           class="parallax-hero-img w-full h-full object-cover opacity-90 transition-transform duration-700">
+    {%- else -%}
+      <!-- Default poolside poolside cinematic image -->
+      <img src="https://lh3.googleusercontent.com/aida/AP1WRLveMwSxgAkpqJ_cPCbCnExOmk8YFNQrWKNrjQsAm4Hs4XecqNIydWPGNUpoTaOFhT1gwDeP6VhkxsSTsWLNeNdegaw8v6UAiLMpFM_AY5u-OORGht-Rcbcd45NTwp8s_a4aVRhBVYdW-bHgiE80iFmGu3rgZ4WvbUWIPGDdCyUnTs7YjsjCDVbYIWRJQJwTHboZjjgkP1YFQIbu-R34I8ARg6-ag6x2ArsGTSXljKrDroymUPNaX101t8t-" 
+           alt="Poolside scene under warm sun" 
+           class="parallax-hero-img w-full h-full object-cover opacity-90">
+    {%- endif -%}
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black/45"></div>
+  </div>
+
+  <!-- Hero Content Details -->
+  <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop flex flex-col items-center">
+    <h1 class="font-display text-6xl sm:text-8xl md:text-9xl text-white mb-2 leading-none uppercase tracking-tight">
+      {{ section.settings.paradox_title | default: 'PREMIUM SWIM' }}
+    </h1>
+    
+    {%- if section.settings.paradox_description != blank -%}
+      <p class="font-sans text-sm sm:text-base md:text-lg text-white max-w-xl mb-8 opacity-90 leading-relaxed uppercase tracking-wider">
+        {{ section.settings.paradox_description }}
+      </p>
+    {%- endif -%}
+
+    {%- if section.settings.paradox_button_text != blank -%}
+      <a href="{{ section.settings.paradox_button_url | default: '#' }}" 
+         class="inline-block bg-paradox-pink hover:invert text-white px-10 py-5 font-sans font-bold text-xs uppercase tracking-widest transition-all rounded-none">
+        {{ section.settings.paradox_button_text }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <!-- Bottom-left collection indicator label -->
+  <div class="absolute bottom-10 left-margin-desktop hidden md:block select-none z-10">
+    <div class="flex items-center gap-4 text-white opacity-60">
+      <span class="w-12 h-[1px] bg-white"></span>
+      <span class="font-sans font-bold text-[10px] tracking-widest uppercase">
+        {{ section.settings.paradox_tagline | default: 'MIA-024 COLL.' }}
+      </span>
+    </div>
+  </div>
+
+</header>
+
+{% schema %}
+{
+  "name": "Cinematic Parallax Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "paradox_title",
+      "label": "Heading Title",
+      "default": "PREMIUM SWIM"
+    },
+    {
+      "type": "text",
+      "id": "paradox_tagline",
+      "label": "Tagline label",
+      "default": "MIA-024 COLL."
+    },
+    {
+      "type": "textarea",
+      "id": "paradox_description",
+      "label": "Description text",
+      "default": "Where summer becomes a feeling. Designed for sun-drenched escapes and slow seaside afternoons."
+    },
+    {
+      "type": "text",
+      "id": "paradox_button_text",
+      "label": "Button Label",
+      "default": "SHOP THE COLLECTION"
+    },
+    {
+      "type": "url",
+      "id": "paradox_button_url",
+      "label": "Button Link URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "paradox_hero_bg",
+      "label": "Hero Background Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cinematic Parallax Hero",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

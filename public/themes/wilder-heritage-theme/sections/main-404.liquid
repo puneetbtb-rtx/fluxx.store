@@ -1,0 +1,31 @@
+<!-- sections/main-404.liquid -->
+<div class="py-24 md:py-32 px-margin-mobile md:px-margin-desktop text-center max-w-xl mx-auto reveal-on-scroll">
+  
+  <div class="w-16 h-16 border border-primary flex items-center justify-center mx-auto mb-6 bg-primary/5">
+    <span class="material-symbols-outlined text-primary text-3xl">error</span>
+  </div>
+
+  <h1 class="font-display text-4xl sm:text-6xl font-bold uppercase italic text-primary">
+    {{ 'general.404.title' | t }}
+  </h1>
+  <p class="font-sans font-bold text-xs uppercase tracking-widest text-secondary mt-4">
+    {{ 'general.404.subtext' | t }}
+  </p>
+
+  <p class="font-sans text-sm text-on-surface-variant leading-relaxed mt-4 mb-10">
+    The trail coordinate you selected seems to have vanished in the fog. Return to the safety of basecamp.
+  </p>
+
+  <a href="{{ routes.root_url }}" 
+     class="inline-block bg-primary text-white font-sans font-bold text-xs uppercase px-12 py-4 hover:bg-secondary transition-colors rounded-none">
+    Back to Basecamp
+  </a>
+
+</div>
+
+{% schema %}
+{
+  "name": "404 Error Screen",
+  "settings": []
+}
+{% endschema %}

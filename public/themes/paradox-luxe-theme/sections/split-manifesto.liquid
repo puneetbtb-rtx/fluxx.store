@@ -1,0 +1,52 @@
+<!-- sections/split-manifesto.liquid -->
+<section class="relative w-full h-[550px] sm:h-[600px] flex items-center justify-center overflow-hidden my-16 md:my-24 reveal-on-scroll">
+  
+  <!-- Water ripples background with dynamic backdrop blur -->
+  <div class="absolute inset-0 z-0">
+    {%- if section.settings.paradox_bg != blank -%}
+      <img src="{{ section.settings.paradox_bg | image_url: width: 1600 }}" 
+           alt="Paradise ripples background" 
+           class="w-full h-full object-cover">
+    {%- else -%}
+      <!-- Default water ripples aesthetic from template -->
+      <img src="https://lh3.googleusercontent.com/aida/AP1WRLsiU6KsdpuZ19VYOzPJuguBMhDTdP18rpcV0MaQxyiQd4WFRxKYoMJNsLO2-12C8eIitEs6Dhd8Yf0F4ZHbRfhaeDWAriGKfZaZBYoQYi0cg6De6TaL5BbkC6Z7neoVHiLnOSVZ5gO837L5veM3DxNJFgD3ayzGmnlT0KnVwYv9TqkeNSlbqARyoSmt02dKNnW8dlsZs8YhXKwVt5ZeE8wcXTVVcI9Rd-e-6qqKyqs5Xj2fG5ukueIpzNch" 
+           alt="Sunlit turquoise water ripples" 
+           class="w-full h-full object-cover opacity-80">
+    {%- endif -%}
+    <div class="absolute inset-0 bg-surface/35 backdrop-blur-[1.5px]"></div>
+  </div>
+
+  <!-- The high-impact manifesto text -->
+  <div class="relative z-10 max-w-[1000px] text-center px-margin-mobile">
+    <h2 class="font-display text-4xl sm:text-6xl md:text-7xl leading-[1.1] text-primary uppercase tracking-wider drop-shadow-sm px-4">
+      {{ section.settings.paradox_heading | default: "THE SPIRIT OF PARADISE IS NOT A PLACE, IT'S THE MOMENT YOU FEEL FREE BENEATH THE SUN." }}
+    </h2>
+    <div class="w-16 h-1.5 bg-paradox-pink mx-auto mt-8"></div>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Brand Manifesto Banner",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "paradox_heading",
+      "label": "Manifesto Quote Text",
+      "default": "THE SPIRIT OF PARADISE IS NOT A PLACE, IT'S THE MOMENT YOU FEEL FREE BENEATH THE SUN."
+    },
+    {
+      "type": "image_picker",
+      "id": "paradox_bg",
+      "label": "Background Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Manifesto Banner",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

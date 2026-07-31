@@ -1,0 +1,81 @@
+<!-- sections/newsletter.liquid -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto border-y border-on-surface/10 flex flex-col md:flex-row items-center justify-between gap-12 reveal-on-scroll">
+  
+  <div class="md:w-1/2 text-left">
+    <h2 class="font-display text-5xl uppercase tracking-wider text-primary mb-4 leading-none">
+      {{ section.settings.paradox_title | default: 'THE INNER CIRCLE' }}
+    </h2>
+    {%- if section.settings.paradox_subheading != blank -%}
+      <p class="font-sans text-sm sm:text-base text-secondary leading-relaxed max-w-lg">
+        {{ section.settings.paradox_subheading }}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <div class="md:w-5/12 w-full text-left">
+    <!-- Shopify Newsletter Form -->
+    {%- form 'customer', class: 'flex flex-col sm:flex-row gap-4 w-full' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      
+      <input type="email"
+             name="contact[email]"
+             class="flex-grow bg-transparent border-0 border-b-2 border-on-surface focus:border-paradox-pink focus:ring-0 py-4 font-sans text-xs text-primary uppercase tracking-widest px-2"
+             value="{{ form.email }}"
+             placeholder="EMAIL ADDRESS"
+             aria-label="Email Address"
+             required>
+             
+      <button class="bg-paradox-pink hover:invert text-white px-10 py-4 font-sans font-bold text-xs uppercase tracking-widest shrink-0 transition-all rounded-none" 
+              type="submit">
+        {{ section.settings.paradox_button_text | default: 'SUBSCRIBE' }}
+      </button>
+
+      {%- if form.posted_successfully? -%}
+        <p class="w-full text-left font-sans font-bold text-xs text-paradox-pink mt-4 uppercase">
+          Welcome to the collective.
+        </p>
+      {%- elsif form.errors -%}
+        <p class="w-full text-left font-sans font-bold text-xs text-error mt-4">
+          {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+        </p>
+      {%- endif -%}
+    {%- endform -%}
+
+    <p class="text-[10px] text-secondary mt-4 font-sans font-bold uppercase tracking-widest">
+      By signing up you agree to our Privacy Policy and Terms.
+    </p>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter Inner Circle",
+  "settings": [
+    {
+      "type": "text",
+      "id": "paradox_title",
+      "label": "Heading Title",
+      "default": "THE INNER CIRCLE"
+    },
+    {
+      "type": "textarea",
+      "id": "paradox_subheading",
+      "label": "Description Text",
+      "default": "Join our collective for early access to limited capsules, editorial stories, and private events in paradise."
+    },
+    {
+      "type": "text",
+      "id": "paradox_button_text",
+      "label": "Button Label",
+      "default": "SUBSCRIBE"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Inner Circle",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "EL CÍRCULO INTERNO",
+      "text": "Debes tener la edad legal para ver nuestras colecciones exclusivas. Por favor verifique su edad.",
+      "verify": "SOY 18+",
+      "exit": "SALIR"
+    },
+    "breadcrumbs": {
+      "home": "Inicio",
+      "shop": "Tienda",
+      "cart": "Carrito",
+      "404": "No encontrado"
+    },
+    "accessibility": {
+      "back_to_top": "Volver arriba"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Buscar...",
+      "cart_count": "Artículos"
+    },
+    "announcement": {
+      "countdown_prefix": "EL EXCLUSIVO CIERRA EN:"
+    },
+    "newsletter": {
+      "placeholder": "DIRECCIÓN DE CORREO",
+      "button": "SUSCRIBIRSE",
+      "alert_success": "Bienvenido al colectivo."
+    }
+  }
+}

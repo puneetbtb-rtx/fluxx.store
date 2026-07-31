@@ -1,0 +1,21 @@
+[
+  {
+    "skill_name": "Meta Ads Skills",
+    "folder_name": "meta-skills",
+    "price": 599,
+    "rating": 4.95,
+    "reviews": 12,
+    "category": "marketing",
+    "description": "Five agentic AI skills that run a Meta Ads workflow end-to-end directly in your Claude Code / Terminal sandbox environment.",
+    "features": [
+      "/spy <brand or page URL> - Pulls active ads from Meta Ad Library - hooks, offers, CTAs, and longevity.",
+      "/bulkcreative <brief> - Feeds on your brand voice documents and generates 20 on-brand ad copy variations across proven angles.",
+      "/adscore <ad copy> - Grades hooks, copies, offers, CTAs, emotions, and visual fit before you spend budget (0-100 score with recommendations).",
+      "/gapfinder <3-5 competitors> - Extracts all competitors' ads, ranks hooks by longevity, and surfaces untapped angles.",
+      "/audit <ads export> - Analyzes audience overlap, frequency, and fatigue, outputting a health score and list of fixes."
+    ],
+    "download_url": "/skills/meta-skills.zip",
+    "what_it_does": "A premium suite of agentic terminal skills that automates ad tracking, angle discovery, copywriting, pre-launch scoring, and health audits for your paid marketing operations.",
+    "image_url": "/skills/meta-skills.jpg"
+  }
+]

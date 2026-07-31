@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "Age Verification",
+      "text": "You must be of legal age to enter this site. Please verify your age.",
+      "verify": "Verify",
+      "exit": "Exit"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "shop": "Shop",
+      "cart": "Shopping Bag",
+      "404": "Error 404"
+    },
+    "accessibility": {
+      "back_to_top": "Back to Top"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Search Archive",
+      "cart_count": "Cart Item Count"
+    },
+    "announcement": {
+      "countdown_prefix": "Next Drop In:"
+    },
+    "newsletter": {
+      "placeholder": "Your email address",
+      "button": "Subscribe",
+      "alert_success": "Thank you for joining the club."
+    }
+  }
+}

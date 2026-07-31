@@ -1,0 +1,254 @@
+<!-- sections/header.liquid -->
+{%- liquid
+  assign main_menu = section.settings.wilder_header_menu
+  assign menu_links = linklists[main_menu].links
+  assign mega_menu_trigger = section.settings.wilder_mega_menu_trigger | downcase
+-%}
+
+<header class="bg-background/95 backdrop-blur-md sticky top-0 z-50 border-b border-outline/15 transition-transform duration-300">
+  <nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto h-20">
+    
+    <!-- Brand Logo -->
+    <a class="font-display text-2xl md:text-3xl font-bold text-primary hover:opacity-85 transition-opacity" href="{{ routes.root_url }}">
+      {%- if settings.wilder_logo != blank -%}
+        <img src="{{ settings.wilder_logo | image_url: width: settings.wilder_logo_width }}" 
+             alt="{{ shop.name | escape }}" 
+             style="max-width: {{ settings.wilder_logo_width }}px" 
+             class="h-auto">
+      {%- else -%}
+        {{ shop.name }}
+      {%- endif -%}
+    </a>
+
+    <!-- Navigation Links & Mega Menu -->
+    <div class="hidden md:flex items-center gap-8 h-full">
+      {%- for link in menu_links -%}
+        {%- assign link_title_down = link.title | downcase -%}
+        
+        {%- if link_title_down == mega_menu_trigger -%}
+          <!-- Mega Menu Trigger Item -->
+          <div class="group relative py-7 h-full flex items-center">
+            <button class="font-sans font-bold text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+              {{ link.title }} <span class="material-symbols-outlined text-[16px] pointer-events-none">expand_more</span>
+            </button>
+            
+            <!-- Mega Menu Content Panel -->
+            <div class="absolute top-full left-1/2 -translate-x-1/2 w-[640px] bg-surface-container-high border border-outline/10 p-6 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-xl grid grid-cols-2 gap-8 z-50">
+              <div>
+                <p class="font-sans font-bold text-xs uppercase tracking-widest text-secondary mb-4 border-b border-outline/15 pb-2">
+                  {{ section.settings.wilder_mega_title | default: 'Quick Categories' }}
+                </p>
+                <ul class="space-y-3 text-left">
+                  {%- if link.links.size > 0 -%}
+                    {%- for sub_link in link.links -%}
+                      <li>
+                        <a class="font-sans text-sm text-on-surface-variant hover:text-secondary transition-colors" href="{{ sub_link.url }}">
+                          {{ sub_link.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  {%- else -%}
+                    <!-- Fallback category links -->
+                    <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/collections/expedition">Mountain Expedition</a></li>
+                    <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/collections/basecamp">Basecamp Living</a></li>
+                    <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/collections/trail">Trail Blazers</a></li>
+                    <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/collections/foraging">Forest Foraging</a></li>
+                  {%- endif -%}
+                </ul>
+              </div>
+              
+              <!-- Promo Banner Inside Mega Menu -->
+              <div class="mega-menu-promo rounded-lg overflow-hidden relative group/promo border border-outline/10">
+                {%- if section.settings.wilder_promo_img != blank -%}
+                  <img src="{{ section.settings.wilder_promo_img | image_url: width: 400 }}" 
+                       alt="Promo banner image" 
+                       class="w-full h-full object-cover">
+                {%- else -%}
+                  <img class="w-full h-48 object-cover" 
+                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuA695qGIIdipz9An0qgTkcpZQH0T76zBsRUiwv0jPzj9_FeEJBft46VUFBGH7_T2cy63lPeBrV_fHgGKJj2tza3e2Si22u8whLj4xE78H0dNgVuUWS3EG1mtRkTTvMkBQcvgqkIfji6QXy19KO_9vCAHhaAHd1bfw7xj2PBXWBU88v4HpjPYTnBqvGNpmrWLZB4r1B9yiM4Ro9u7fvczTOrC1vEOUOYkY6n07d3tNs-tXA8Qo0Sz0o7Cw" 
+                       alt="Promo default banner">
+                {%- endif -%}
+                <div class="absolute inset-0 bg-primary/10 flex items-end p-4 z-10">
+                  <a href="{{ section.settings.wilder_promo_link | default: '#' }}" class="font-sans font-bold text-[10px] tracking-wider text-white bg-primary/85 px-3 py-1.5 uppercase hover:bg-secondary transition-colors">
+                    {{ section.settings.wilder_promo_badge | default: 'View Archive' }}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- else -%}
+          <!-- Normal Menu Links -->
+          <a class="font-sans font-bold text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors {% if link.active %}text-secondary border-b-2 border-secondary pb-1{% endif %}" 
+             href="{{ link.url }}">
+            {{ link.title }}
+          </a>
+        {%- endif -%}
+      {%- else -%}
+        <!-- Link fallback displays -->
+        <a class="font-sans font-bold text-xs text-secondary border-b-2 border-secondary pb-1" href="/collections/all">Shop</a>
+        <a class="font-sans font-bold text-xs text-on-surface-variant hover:text-primary transition-colors" href="/pages/heritage">Heritage</a>
+        <a class="font-sans font-bold text-xs text-on-surface-variant hover:text-primary transition-colors" href="/pages/craftsmanship">Craftsmanship</a>
+      {%- endfor -%}
+    </div>
+
+    <!-- Right Side Tools icons (Search, Account, Cart) -->
+    <div class="flex items-center gap-4">
+      
+      <!-- Search Form / Button Toggle -->
+      <div class="relative flex items-center">
+        <form action="{{ routes.search_url }}" method="get" role="search" class="m-0 flex items-center">
+          <input type="text"
+                 name="q"
+                 value="{{ search.terms | escape }}"
+                 placeholder="SEARCH"
+                 class="hidden md:block w-36 lg:w-48 bg-transparent border-0 border-b border-primary/20 text-xs font-sans font-bold focus:border-secondary focus:ring-0 px-2 py-1 placeholder:text-on-surface-variant/40 outline-none uppercase">
+          <button type="submit" aria-label="Search" class="p-2 hover:bg-surface-container rounded-full text-on-surface-variant transition-all">
+            <span class="material-symbols-outlined block">search</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Account Menu Feature -->
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" 
+           aria-label="Account Menu" 
+           class="p-2 hover:bg-surface-container rounded-full text-on-surface-variant transition-all">
+          <span class="material-symbols-outlined block">person</span>
+        </a>
+      {%- endif -%}
+
+      <!-- Cart Shopping Bag icon -->
+      <a href="{{ routes.cart_url }}" 
+         aria-label="Cart" 
+         class="p-2 hover:bg-surface-container rounded-full text-on-surface-variant transition-all relative">
+        <span class="material-symbols-outlined block">shopping_bag</span>
+        {%- if cart.item_count > 0 -%}
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-secondary rounded-full"></span>
+        {%- endif -%}
+      </a>
+
+      <!-- Mobile navigation burger toggle -->
+      <button class="md:hidden p-2 text-on-surface-variant hover:text-primary" id="MobileBurgerBtn" aria-label="Menu">
+        <span class="material-symbols-outlined block">menu</span>
+      </button>
+    </div>
+
+  </nav>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div id="MobileNavDrawer" class="fixed inset-0 bg-black/50 z-[100] hidden transition-opacity duration-300 backdrop-blur-sm">
+  <div class="bg-surface-container-low h-full w-80 shadow-2xl p-6 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between text-left">
+    <div>
+      <div class="flex justify-between items-center mb-10">
+        <span class="font-display text-2xl font-bold tracking-tight uppercase text-primary">{{ shop.name }}</span>
+        <button class="text-primary hover:text-secondary" id="CloseMobileNav">
+          <span class="material-symbols-outlined block">close</span>
+        </button>
+      </div>
+      
+      <nav class="flex flex-col gap-5 border-b border-outline/10 pb-6">
+        {%- for link in menu_links -%}
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase" href="{{ link.url }}">
+            {{ link.title }}
+          </a>
+        {%- else -%}
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase" href="/collections/all">Shop</a>
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase" href="/pages/heritage">Heritage</a>
+          <a class="flex items-center gap-4 py-1.5 text-on-surface font-sans text-sm font-bold uppercase" href="/pages/craftsmanship">Craftsmanship</a>
+        {%- endfor -%}
+      </nav>
+    </div>
+
+    <div class="space-y-6">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="flex items-center gap-2 font-sans font-bold text-xs uppercase text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-base">person</span> 
+          {% if customer %}My Profile{% else %}Sign In / Register{% endif %}
+        </a>
+      {%- endif -%}
+      
+      <div class="flex gap-4">
+        {%- if settings.wilder_social_instagram_link != blank -%}
+          <a href="{{ settings.wilder_social_instagram_link }}" target="_blank" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-lg">camera_alt</span></a>
+        {%- endif -%}
+        {%- if settings.wilder_social_facebook_link != blank -%}
+          <a href="{{ settings.wilder_social_facebook_link }}" target="_blank" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-lg">qr_code_2</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const burger = document.getElementById('MobileBurgerBtn');
+    const drawer = document.getElementById('MobileNavDrawer');
+    const closeDrawer = document.getElementById('CloseMobileNav');
+    const drawerContent = drawer ? drawer.querySelector('div') : null;
+
+    if (burger && drawer && drawerContent) {
+      const open = () => {
+        drawer.classList.remove('hidden');
+        setTimeout(() => {
+          drawer.classList.add('opacity-100');
+          drawerContent.classList.remove('-translate-x-full');
+        }, 10);
+      };
+      const close = () => {
+        drawerContent.classList.add('-translate-x-full');
+        drawer.classList.remove('opacity-100');
+        setTimeout(() => drawer.classList.add('hidden'), 300);
+      };
+      
+      burger.addEventListener('click', open);
+      if (closeDrawer) closeDrawer.addEventListener('click', close);
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) close();
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Header Navigation",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "wilder_header_menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "wilder_mega_menu_trigger",
+      "label": "Mega Menu Trigger Item Title",
+      "info": "Case-insensitive menu option title to inject dropdown into (e.g. Collections or Shop).",
+      "default": "collections"
+    },
+    {
+      "type": "text",
+      "id": "wilder_mega_title",
+      "label": "Mega Menu Column Title",
+      "default": "By Activity"
+    },
+    {
+      "type": "image_picker",
+      "id": "wilder_promo_img",
+      "label": "Mega Menu Promo Image"
+    },
+    {
+      "type": "text",
+      "id": "wilder_promo_badge",
+      "label": "Mega Menu Promo Button text",
+      "default": "View Archive"
+    },
+    {
+      "type": "url",
+      "id": "wilder_promo_link",
+      "label": "Mega Menu Promo Button Link"
+    }
+  ]
+}
+{% endschema %}

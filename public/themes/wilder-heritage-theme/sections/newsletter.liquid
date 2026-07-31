@@ -1,0 +1,94 @@
+<!-- sections/newsletter.liquid -->
+<section class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto text-center reveal-on-scroll">
+  <div class="max-w-3xl mx-auto border-t border-b border-outline/20 py-16 md:py-20">
+    
+    <h2 class="font-display text-3xl sm:text-5xl font-bold text-primary mb-4">
+      {{ section.settings.wilder_title | default: 'The Field Guide' }}
+    </h2>
+    
+    {%- if section.settings.wilder_subheading != blank -%}
+      <p class="font-sans text-sm sm:text-base text-on-surface-variant mb-10 px-4 leading-relaxed">
+        {{ section.settings.wilder_subheading }}
+      </p>
+    {%- endif -%}
+
+    <!-- Shopify Newsletter Form -->
+    {%- form 'customer', class: 'flex flex-col sm:flex-row gap-4 max-w-xl mx-auto px-4' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      
+      <input type="email"
+             name="contact[email]"
+             class="flex-grow bg-surface-container-low border border-outline focus:border-secondary focus:ring-0 px-6 py-4 font-sans text-sm text-primary rounded-none"
+             value="{{ form.email }}"
+             placeholder="Your email address"
+             aria-label="Email Address"
+             required>
+             
+      <button class="bg-primary hover:bg-secondary text-white px-8 py-4 font-sans font-bold text-xs uppercase tracking-wider shrink-0 transition-colors rounded-none" 
+              type="submit">
+        {{ section.settings.wilder_button_text | default: 'Subscribe' }}
+      </button>
+
+      {%- if form.posted_successfully? -%}
+        <p class="w-full text-center font-sans font-bold text-xs text-secondary mt-4 uppercase">
+          {{ 'sections.newsletter.alert_success' | t }}
+        </p>
+      {%- elsif form.errors -%}
+        <p class="w-full text-center font-sans font-bold text-xs text-error mt-4">
+          {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+        </p>
+      {%- endif -%}
+    {%- endform -%}
+
+    {%- if section.settings.wilder_show_families_tag -%}
+      <p class="mt-6 font-sans font-bold text-[10px] text-outline uppercase tracking-widest">
+        {{ section.settings.wilder_families_text | default: 'Join 15,000+ Wilder families' }}
+      </p>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter Field Guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "wilder_title",
+      "label": "Heading",
+      "default": "The Field Guide"
+    },
+    {
+      "type": "textarea",
+      "id": "wilder_subheading",
+      "label": "Description Text",
+      "default": "Subscribe for expedition notes, early drop access, and stories from the wild."
+    },
+    {
+      "type": "text",
+      "id": "wilder_button_text",
+      "label": "Button Label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "checkbox",
+      "id": "wilder_show_families_tag",
+      "label": "Show Subscriber Count Label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "wilder_families_text",
+      "label": "Subscriber Count Label text",
+      "default": "Join 15,000+ Wilder families"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Field Guide",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

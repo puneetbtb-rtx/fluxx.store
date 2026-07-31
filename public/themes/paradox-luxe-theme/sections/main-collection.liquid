@@ -1,0 +1,166 @@
+<!-- sections/main-collection.liquid -->
+{%- paginate collection.products by section.settings.products_per_page -%}
+<div class="py-24 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto reveal-on-scroll">
+  
+  <!-- Header -->
+  <div class="text-left mb-16 border-l-4 border-paradox-pink pl-6">
+    <span class="text-[10px] uppercase font-sans font-bold text-secondary tracking-widest">COLLECTION / {{ collection.title }}</span>
+    <h1 class="font-display text-5xl sm:text-7xl uppercase tracking-wide mt-2 text-primary">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <p class="font-sans text-sm text-secondary max-w-2xl mt-4 leading-relaxed">
+        {{ collection.description }}
+      </p>
+    {%- endif -%}
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+    
+    <!-- Sidebar Swatch Filters -->
+    <div class="lg:col-span-1 border-r border-outline/10 pr-6 text-left">
+      <h3 class="font-sans font-bold text-xs uppercase tracking-widest text-primary mb-6">Filter by Style</h3>
+      
+      {%- for filter in collection.filters -%}
+        <div class="border-b border-outline/10 pb-6 mb-6">
+          <p class="font-sans font-bold text-xs uppercase tracking-wider text-secondary mb-4">{{ filter.label }}</p>
+          
+          {%- if filter.label == 'Color' or filter.label == 'Colour' -%}
+            <!-- Color Swatches Filter -->
+            <div class="flex flex-wrap gap-2">
+              {%- for filter_value in filter.values -%}
+                <a href="{% if filter_value.active %}{{ filter_value.url_to_remove }}{% else %}{{ filter_value.url_to_add }}{% endif %}" 
+                   class="color-swatch-btn {% if filter_value.active %}active{% endif %}" 
+                   style="background-color: {{ filter_value.label | downcase | replace: 'evergreen', '#2d3b2d' | replace: 'ochre', '#B48B41' | replace: 'charcoal', '#121212' | replace: 'canvas', '#F8F7F4' }};"
+                   title="{{ filter_value.label }} ({{ filter_value.count }})">
+                </a>
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <!-- Standard Filters -->
+            <ul class="space-y-2">
+              {%- for filter_value in filter.values -%}
+                <li class="flex items-center gap-2">
+                  <a href="{% if filter_value.active %}{{ filter_value.url_to_remove }}{% else %}{{ filter_value.url_to_add }}{% endif %}" 
+                     class="flex items-center gap-2 text-xs font-sans text-secondary hover:text-paradox-pink transition-colors">
+                    <span class="w-3.5 h-3.5 border border-outline flex items-center justify-center {% if filter_value.active %}bg-paradox-pink border-paradox-pink text-white{% endif %} text-[9px] font-bold">
+                      {% if filter_value.active %}✓{% endif %}
+                    </span>
+                    {{ filter_value.label }} ({{ filter_value.count }})
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Products Grid (Infinite Scroll) -->
+    <div class="lg:col-span-3">
+      {%- if collection.products_count > 0 -%}
+        <div class="infinite-scroll-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {%- for product in collection.products -%}
+            {%- assign current_variant = product.selected_or_first_available_variant -%}
+            
+            <div class="group cursor-pointer flex flex-col justify-between text-left">
+              <div class="relative aspect-[3/4] bg-surface-container mb-4 overflow-hidden border border-outline/10">
+                
+                {%- if product.featured_image != blank -%}
+                  <img src="{{ product.featured_image | image_url: width: 600 }}" 
+                       alt="{{ product.title | escape }}" 
+                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover grayscale opacity-80' }}
+                {%- endif -%}
+
+                <!-- Badges overlay -->
+                <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+                  {%- if product.available == false -%}
+                    <span class="bg-secondary text-white font-sans font-bold text-[9px] tracking-wider px-2 py-0.5 uppercase">SOLD OUT</span>
+                  {%- elsif current_variant.inventory_quantity <= 3 and current_variant.inventory_management != blank -%}
+                    <span class="bg-paradox-pink text-white font-sans font-bold text-[9px] tracking-wider px-2 py-0.5 uppercase">ONLY {{ current_variant.inventory_quantity }} LEFT</span>
+                  {%- elsif product.compare_at_price > product.price -%}
+                    <span class="bg-paradox-pink text-white font-sans font-bold text-[9px] tracking-wider px-2 py-0.5 uppercase">OFFER</span>
+                  {%- endif -%}
+                </div>
+
+                <!-- Hover Quick View overlay -->
+                <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 flex items-end justify-center pb-6 transition-opacity duration-300">
+                  <button class="quick-view-btn bg-white hover:bg-paradox-pink hover:text-white text-primary px-6 py-2.5 font-sans font-bold text-[10px] uppercase tracking-widest shadow-md transition-colors"
+                          data-product-handle="{{ product.handle }}">
+                    QUICK VIEW
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="font-sans font-bold text-sm text-primary uppercase tracking-wide group-hover:text-paradox-pink transition-colors">
+                  <a href="{{ product.url }}">{{ product.title }}</a>
+                </h4>
+                <p class="font-sans text-xs text-secondary mt-0.5">{{ product.price | money }}</p>
+              </div>
+
+              <!-- Color Swatches & Combined Listings -->
+              <div class="mt-4 flex justify-between items-center">
+                {%- for option in product.options_with_values -%}
+                  {%- assign option_name_down = option.name | downcase -%}
+                  {%- if option_name_down == 'color' or option_name_down == 'colour' -%}
+                    <div class="flex gap-1.5">
+                      {%- for value in option.values -%}
+                        {%- assign variant_img_url = "" -%}
+                        {%- for variant in product.variants -%}
+                          {%- if variant.options contains value and variant.image != blank -%}
+                            {%- assign variant_img_url = variant.image | image_url: width: 600 -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                        <button class="color-swatch-btn {% if option.selected_value == value %}active{% endif %}" 
+                                style="background-color: {{ value | downcase | replace: 'evergreen', '#2d3b2d' | replace: 'ochre', '#B48B41' | replace: 'charcoal', '#121212' | replace: 'canvas', '#F8F7F4' }};"
+                                data-variant-image="{{ variant_img_url }}"
+                                aria-label="Color {{ value }}">
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <!-- Infinite Scroll Trigger -->
+        {%- if paginate.next -%}
+          <div id="InfiniteScrollTrigger" class="infinite-scroll-loading hidden" data-next-page-url="{{ paginate.next.url }}">
+            <span class="infinite-scroll-spinner"></span>
+            <p class="font-sans text-xs text-secondary uppercase tracking-widest mt-2">Loading next styles...</p>
+          </div>
+        {%- endif -%}
+
+      {%- else -%}
+        <div class="text-center py-24 border border-outline/10">
+          <span class="material-symbols-outlined text-4xl text-secondary mb-4">storefront</span>
+          <h3 class="font-display text-xl uppercase font-bold text-primary tracking-wider">No Styles Found</h3>
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection Archive",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12,
+      "label": "Products Per Page"
+    }
+  ]
+}
+{% endschema %}

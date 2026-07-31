@@ -1,0 +1,87 @@
+<!-- sections/footer.liquid -->
+<footer class="w-full relative flex flex-col py-16 px-margin-mobile md:px-margin-desktop gap-12 bg-background border-t-2 border-primary/20 reveal-on-scroll">
+  
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+    <!-- Brand Title -->
+    <a href="{{ routes.root_url }}" class="font-display text-4xl sm:text-5xl font-black text-primary uppercase italic tracking-tighter hover:opacity-85 transition-opacity">
+      {{ section.settings.aura_footer_title | default: shop.name }}
+    </a>
+
+    <!-- Social / Secondary Link Lists -->
+    <div class="flex flex-wrap gap-x-12 gap-y-4">
+      {%- if settings.aura_social_instagram_link != blank -%}
+        <a class="font-sans font-bold text-xs uppercase tracking-wider text-on-background/70 hover:italic hover:text-primary hover:tracking-widest transition-all" 
+           href="{{ settings.aura_social_instagram_link }}" target="_blank">INSTAGRAM</a>
+      {%- endif -%}
+      {%- if settings.aura_social_tiktok_link != blank -%}
+        <a class="font-sans font-bold text-xs uppercase tracking-wider text-on-background/70 hover:italic hover:text-primary hover:tracking-widest transition-all" 
+           href="{{ settings.aura_social_tiktok_link }}" target="_blank">TIKTOK</a>
+      {%- endif -%}
+      {%- if settings.aura_social_twitter_link != blank -%}
+        <a class="font-sans font-bold text-xs uppercase tracking-wider text-on-background/70 hover:italic hover:text-primary hover:tracking-widest transition-all" 
+           href="{{ settings.aura_social_twitter_link }}" target="_blank">TWITTER</a>
+      {%- endif -%}
+      {%- if settings.aura_social_discord_link != blank -%}
+        <a class="font-sans font-bold text-xs uppercase tracking-wider text-on-background/70 hover:italic hover:text-primary hover:tracking-widest transition-all" 
+           href="{{ settings.aura_social_discord_link }}" target="_blank">DISCORD</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="h-0.5 w-full bg-primary/20"></div>
+
+  <!-- Bottom copyrights / Status badges -->
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+    <p class="font-sans text-xs text-on-background/60">
+      &copy; {{ 'now' | date: '%Y' }} {{ shop.name }} STUDIOS. ALL RIGHTS RESERVED.
+    </p>
+
+    <!-- Pulsing server status node badge -->
+    {%- if section.settings.aura_show_status -%}
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 bg-primary rounded-full animate-pulse"></span>
+        <span class="font-sans font-bold text-[10px] text-white uppercase tracking-widest">
+          {{ section.settings.aura_status_text | default: 'Server Status: Online_Node_4' }}
+        </span>
+      </div>
+    {%- endif -%}
+
+    <div class="flex gap-6">
+      {%- for policy in shop.policies -%}
+        <a href="{{ policy.url }}" class="font-sans font-bold text-[10px] text-on-background/60 uppercase tracking-widest hover:text-primary transition-colors">
+          {{ policy.title }}
+        </a>
+      {%- else -%}
+        <a class="font-sans font-bold text-[10px] text-on-background/60 uppercase tracking-widest hover:text-primary transition-colors" href="#">TERMS</a>
+        <a class="font-sans font-bold text-[10px] text-on-background/60 uppercase tracking-widest hover:text-primary transition-colors" href="#">PRIVACY</a>
+      {%- endfor -%}
+    </div>
+  </div>
+
+</footer>
+
+{% schema %}
+{
+  "name": "Footer Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "aura_footer_title",
+      "label": "Footer Logo/Text",
+      "default": "AURA"
+    },
+    {
+      "type": "checkbox",
+      "id": "aura_show_status",
+      "label": "Show Server Status Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "aura_status_text",
+      "label": "Status Badge Text",
+      "default": "Server Status: Online_Node_4"
+    }
+  ]
+}
+{% endschema %}

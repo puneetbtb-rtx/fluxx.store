@@ -1,0 +1,33 @@
+{
+  "general": {
+    "age_verification": {
+      "title": "Visualización Privada",
+      "text": "Debe tener la edad legal para acceder a la galería. Por favor verifique su edad.",
+      "verify": "Verificar",
+      "exit": "Salir"
+    },
+    "breadcrumbs": {
+      "home": "Base",
+      "shop": "Tienda",
+      "cart": "Carrito",
+      "404": "Página no encontrada"
+    },
+    "accessibility": {
+      "back_to_top": "Volver arriba"
+    }
+  },
+  "sections": {
+    "header": {
+      "search": "Buscar...",
+      "cart_count": "Cantidad de artículos en el carrito"
+    },
+    "announcement": {
+      "countdown_prefix": "La subasta cierra en:"
+    },
+    "newsletter": {
+      "placeholder": "TU CORREO ELECTRÓNICO",
+      "button": "SUSCRIBIRSE",
+      "alert_success": "Gracias por unirte al círculo."
+    }
+  }
+}

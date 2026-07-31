@@ -1,0 +1,119 @@
+<!-- sections/footer.liquid -->
+<footer class="flex flex-col w-full px-margin-mobile md:px-margin-desktop py-16 bg-inverse-surface text-on-primary-fixed">
+  
+  <div class="max-w-[1440px] w-full mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-20 text-left">
+    
+    <!-- Info Block -->
+    <div>
+      <h2 class="font-display text-3xl uppercase text-surface-container-lowest mb-6">
+        {{ section.settings.paradox_footer_title | default: 'PARADOX LUXE' }}
+      </h2>
+      {%- if section.settings.paradox_footer_desc != blank -%}
+        <p class="opacity-60 font-sans text-sm leading-relaxed mb-8 pr-4 text-white">
+          {{ section.settings.paradox_footer_desc }}
+        </p>
+      {%- endif -%}
+      <div class="flex gap-4">
+        {%- if settings.paradox_social_instagram_link != blank -%}
+          <a class="w-10 h-10 flex items-center justify-center border border-white/20 hover:bg-paradox-pink hover:text-white transition-all rounded-full" 
+             href="{{ settings.paradox_social_instagram_link }}" target="_blank" aria-label="Instagram">
+            <span class="material-symbols-outlined text-sm text-white">camera_alt</span>
+          </a>
+        {%- endif -%}
+        {%- if settings.paradox_social_facebook_link != blank -%}
+          <a class="w-10 h-10 flex items-center justify-center border border-white/20 hover:bg-paradox-pink hover:text-white transition-all rounded-full" 
+             href="{{ settings.paradox_social_facebook_link }}" target="_blank" aria-label="Facebook">
+            <span class="material-symbols-outlined text-sm text-white">qr_code_2</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Directory Column -->
+    <div>
+      <h4 class="font-sans font-bold text-xs uppercase tracking-widest text-white mb-6">SHOP COLLECTIONS</h4>
+      <ul class="space-y-4 font-sans text-sm opacity-60 text-white">
+        {%- for link in linklists[section.settings.paradox_menu_1].links -%}
+          <li><a class="hover:text-paradox-pink transition-colors" href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a class="hover:text-paradox-pink transition-colors" href="/collections/all">New Arrivals</a></li>
+          <li><a class="hover:text-paradox-pink transition-colors" href="/collections/all">Bestsellers</a></li>
+          <li><a class="hover:text-paradox-pink transition-colors" href="/collections/all">Resort '24</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <!-- Assistance Column -->
+    <div>
+      <h4 class="font-sans font-bold text-xs uppercase tracking-widest text-white mb-6">ASSISTANCE</h4>
+      <ul class="space-y-4 font-sans text-sm opacity-60 text-white">
+        {%- for link in linklists[section.settings.paradox_menu_2].links -%}
+          <li><a class="hover:text-paradox-pink transition-colors" href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a class="hover:text-paradox-pink transition-colors" href="#">Shipping Details</a></li>
+          <li><a class="hover:text-paradox-pink transition-colors" href="#">Returns & Care</a></li>
+          <li><a class="hover:text-paradox-pink transition-colors" href="#">Our Story</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <!-- Contact details -->
+    <div class="space-y-6 text-white">
+      <h4 class="font-sans font-bold text-xs uppercase tracking-widest text-white mb-6">OFFICE</h4>
+      <p class="font-sans text-sm opacity-60 leading-relaxed">
+        Miami Beach, FL &mdash; Est. 2024
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Large Repeating Watermark Text Banner -->
+  <div class="relative overflow-hidden h-32 flex items-center justify-center border-t border-white/5 my-4">
+    <span class="font-display text-7xl sm:text-9xl text-surface-container-lowest opacity-5 whitespace-nowrap absolute select-none tracking-widest uppercase">
+      PARADOX LUXE PARADOX LUXE PARADOX LUXE
+    </span>
+  </div>
+
+  <!-- Subfooter -->
+  <div class="flex flex-col sm:flex-row justify-between items-center pt-8 border-t border-white/10 mt-auto text-white">
+    <p class="font-sans font-bold text-[10px] opacity-40 uppercase tracking-widest">
+      &copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'PARADOX LUXE' }}. ALL RIGHTS RESERVED.
+    </p>
+    <div class="flex gap-4 mt-4 sm:mt-0 opacity-40 text-[10px] font-sans font-bold uppercase tracking-wider">
+      <a href="#" class="hover:underline">PRIVACY</a>
+      <a href="#" class="hover:underline">TERMS</a>
+      <a href="#" class="hover:underline">COOKIES</a>
+    </div>
+  </div>
+
+</footer>
+
+{% schema %}
+{
+  "name": "Footer Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "paradox_footer_title",
+      "label": "Footer Title",
+      "default": "PARADOX LUXE"
+    },
+    {
+      "type": "textarea",
+      "id": "paradox_footer_desc",
+      "label": "Footer Description",
+      "default": "An intentional exploration of coastal living. We craft pieces that bridge the gap between high-fashion editorial and effortless beach utility."
+    },
+    {
+      "type": "link_list",
+      "id": "paradox_menu_1",
+      "label": "Menu 1 (Collections)"
+    },
+    {
+      "type": "link_list",
+      "id": "paradox_menu_2",
+      "label": "Menu 2 (Assistance)"
+    }
+  ]
+}
+{% endschema %}

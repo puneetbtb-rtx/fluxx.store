@@ -1,0 +1,61 @@
+<!-- sections/announcement-bar.liquid -->
+{%- if section.settings.galerie_show_announcement -%}
+  <div class="bg-charcoal text-gallery-white py-3 px-margin-mobile overflow-hidden flex flex-col sm:flex-row items-center justify-center gap-4 border-b border-white/5 sticky top-0 z-[60]">
+    <div class="font-sans font-bold text-xs uppercase tracking-[0.2em] text-ochre-accent">
+      {{ section.settings.galerie_announcement_text | default: 'Auction Closes In:' }}
+    </div>
+    
+    <!-- Countdown Timer Feature -->
+    {%- if section.settings.galerie_show_timer -%}
+      <div class="countdown-timer-wrapper font-display text-lg font-bold flex gap-1.5 tabular-nums text-white" id="countdown">
+        <span class="hours-val">{{ section.settings.galerie_timer_hours | default: '04' }}</span>:
+        <span class="minutes-val">{{ section.settings.galerie_timer_minutes | default: '12' }}</span>:
+        <span class="seconds-val">{{ section.settings.galerie_timer_seconds | default: '47' }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "galerie_show_announcement",
+      "label": "Show Announcement Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "galerie_announcement_text",
+      "label": "Text",
+      "default": "Auction Closes In:"
+    },
+    {
+      "type": "checkbox",
+      "id": "galerie_show_timer",
+      "label": "Enable Countdown Timer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "galerie_timer_hours",
+      "label": "Default Timer Hours",
+      "default": "04"
+    },
+    {
+      "type": "text",
+      "id": "galerie_timer_minutes",
+      "label": "Default Timer Minutes",
+      "default": "12"
+    },
+    {
+      "type": "text",
+      "id": "galerie_timer_seconds",
+      "label": "Default Timer Seconds",
+      "default": "47"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,125 @@
+<!-- sections/split-manifesto.liquid -->
+<section class="bg-charcoal text-gallery-white py-24 px-margin-mobile md:px-margin-desktop overflow-hidden relative">
+  <div class="absolute top-0 right-0 w-80 h-80 bg-ochre-accent/15 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+  
+  <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10">
+    
+    <!-- Image block: Grayscale -->
+    <div class="relative {% if section.settings.galerie_layout_align == 'right' %}lg:order-last{% endif %} flex justify-center">
+      <div class="relative w-full max-w-lg border border-white/10 p-6 bg-white/5 backdrop-blur-md">
+        <div class="aspect-square w-full overflow-hidden bg-charcoal">
+          {%- if section.settings.galerie_image != blank -%}
+            <img src="{{ section.settings.galerie_image | image_url: width: 800 }}" 
+                 alt="{{ section.settings.galerie_image.alt | escape }}" 
+                 class="w-full h-full object-cover grayscale brightness-90 contrast-110 transition-transform duration-700 hover:scale-105">
+          {%- else -%}
+            <!-- Default artist in studio picture -->
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAADqm1blh_5d1IsGS9J6GHZMoVW1Rmtd92OFmYdbSo0CM9Gjfpx-EDUoohxAor_NleARruRrXnALLahdKMsFPGA6J2FPEz7K5Y_qhwdrgcmgBnlwSi3RqiqWqbCp3eclvSQ0emVpIMHFHT-UAoSJ3HT_Ylr1OVhSHEj_uSW68M9sLwHugu_AhXGm1CLznSPQ0Nd0GtiM7Ta-ejLkD2Ro8SyOEpJ6-Og026vMu_npQtm4738wagShyKyQ" 
+                 alt="Artist in his studio" 
+                 class="w-full h-full object-cover grayscale brightness-95">
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Details block -->
+    <div class="text-left reveal-on-scroll">
+      {%- if section.settings.galerie_tagline != blank -%}
+        <span class="font-sans font-bold text-xs text-ochre-accent mb-6 block tracking-[0.3em] uppercase">
+          {{ section.settings.galerie_tagline }}
+        </span>
+      {%- endif -%}
+
+      <h2 class="font-display text-4xl sm:text-6xl font-bold text-white mb-8 leading-tight uppercase md:normal-case">
+        {{ section.settings.galerie_heading }}
+      </h2>
+
+      {%- if section.settings.galerie_content != blank -%}
+        <blockquote class="font-display text-xl sm:text-2xl text-gallery-white/80 italic mb-8 border-l border-ochre-accent pl-6 leading-relaxed">
+          {{ section.settings.galerie_content }}
+        </blockquote>
+      {%- endif -%}
+
+      {%- if section.settings.galerie_author_name != blank -%}
+        <div class="flex items-center gap-4 mb-10">
+          <div class="h-[1px] w-12 bg-ochre-accent"></div>
+          <span class="font-sans font-bold text-xs text-white tracking-[0.2em] uppercase">
+            {{ section.settings.galerie_author_name }}
+          </span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.galerie_button_text != blank -%}
+        <a href="{{ section.settings.galerie_button_url | default: '#' }}" 
+           class="inline-block border border-gallery-white text-gallery-white font-sans font-bold text-xs uppercase tracking-widest px-12 py-5 hover:bg-gallery-white hover:text-charcoal transition-all rounded-none w-full sm:w-auto text-center">
+          {{ section.settings.galerie_button_text }}
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Split Editorial Manifesto",
+  "settings": [
+    {
+      "type": "select",
+      "id": "galerie_layout_align",
+      "label": "Image Placement",
+      "options": [
+        { "value": "left", "label": "Left Side" },
+        { "value": "right", "label": "Right Side" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "galerie_tagline",
+      "label": "Tagline",
+      "default": "EDITORIAL"
+    },
+    {
+      "type": "text",
+      "id": "galerie_heading",
+      "label": "Heading",
+      "default": "Inside the<br><span class=\"italic\">Artist's Mind</span>"
+    },
+    {
+      "type": "textarea",
+      "id": "galerie_content",
+      "label": "Blockquote Content",
+      "default": "\"I don't paint the objects; I paint the silence that exists between them. My work is a meditation on the architectural clarity of space.\""
+    },
+    {
+      "type": "text",
+      "id": "galerie_author_name",
+      "label": "Author/Artist Name",
+      "default": "JULIAN VANCE"
+    },
+    {
+      "type": "text",
+      "id": "galerie_button_text",
+      "label": "Button Label",
+      "default": "READ THE INTERVIEW"
+    },
+    {
+      "type": "url",
+      "id": "galerie_button_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "galerie_image",
+      "label": "Manifesto Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Split Editorial Manifesto",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

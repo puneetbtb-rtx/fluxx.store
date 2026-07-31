@@ -1,0 +1,126 @@
+<!-- sections/split-manifesto.liquid -->
+<section class="bg-surface-container-highest py-16 md:py-24 overflow-hidden textured-bg border-y border-outline/10">
+  <div class="px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+    
+    <!-- Image with organic shape mask overlays -->
+    <div class="relative flex justify-center {% if section.settings.wilder_layout_align == 'right' %}lg:order-last{% endif %}">
+      <div class="relative w-full max-w-md">
+        
+        <div class="organic-mask w-full aspect-square overflow-hidden bg-primary rotate-12 relative z-20">
+          {%- if section.settings.wilder_image != blank -%}
+            <img src="{{ section.settings.wilder_image | image_url: width: 800 }}" 
+                 alt="{{ section.settings.wilder_image.alt | escape }}" 
+                 class="w-full h-full object-cover -rotate-12 scale-125">
+          {%- else -%}
+            <!-- Fallback hands stitching picture -->
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwF_7J0uFlQo2br3SuzQaxLmDT2AfZ7jCr0ne22PsgY38ew2Q6D89nbMwZvAGG2ZcDvS9nTYb918Jz8-O5BQv_AXzyzYXNHWrU_S8ZZ_4mjYjpYFqzUWmT8XBQqFJ9Di6QLTwje9tuDnQ0hxljvWiyf1Gx2pKcYhOn-mGrvrqbtxffMvuVZxLR7-u4nkITe4zjNrZ4szwdBw3emy4dJB4y0AMF-SvNRAGC3QCEyJZf7rURYI0HBEBPlQ" 
+                 alt="Hands stitching leather detail" 
+                 class="w-full h-full object-cover -rotate-12 scale-125">
+          {%- endif -%}
+        </div>
+
+        <div class="organic-mask w-full aspect-square overflow-hidden bg-secondary -rotate-6 absolute -top-8 -right-8 z-10 opacity-25"></div>
+        <div class="absolute -bottom-8 -left-8 w-44 h-44 bg-primary-container organic-mask opacity-15"></div>
+      </div>
+    </div>
+
+    <!-- Text details -->
+    <div class="text-center lg:text-left reveal-on-scroll">
+      {%- if section.settings.wilder_tagline != blank -%}
+        <span class="font-sans font-bold text-xs text-secondary uppercase tracking-[0.2em] mb-4 block">
+          {{ section.settings.wilder_tagline }}
+        </span>
+      {%- endif -%}
+
+      <h2 class="font-display text-3xl sm:text-5xl font-bold text-primary mb-6 leading-tight">
+        {{ section.settings.wilder_heading }}
+      </h2>
+
+      {%- if section.settings.wilder_content != blank -%}
+        <blockquote class="font-display text-lg sm:text-xl text-primary/70 italic mb-8 relative inline-block">
+          <span class="absolute -top-6 -left-6 text-6xl text-secondary/20 font-serif">“</span>
+          {{ section.settings.wilder_content }}
+          <span class="absolute -bottom-10 -right-6 text-6xl text-secondary/20 font-serif">”</span>
+        </blockquote>
+      {%- endif -%}
+
+      {%- if section.settings.wilder_desc_text != blank -%}
+        <p class="font-sans text-sm sm:text-base text-on-surface-variant max-w-lg mb-8 mx-auto lg:mx-0 leading-relaxed">
+          {{ section.settings.wilder_desc_text }}
+        </p>
+      {%- endif -%}
+
+      {%- if section.settings.wilder_button_text != blank -%}
+        <a href="{{ section.settings.wilder_button_url | default: '#' }}" 
+           class="inline-block bg-primary text-white font-sans font-bold text-xs uppercase tracking-widest px-12 py-5 hover:bg-secondary transition-colors rounded-none">
+          {{ section.settings.wilder_button_text }}
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Split Philosophy Banner",
+  "settings": [
+    {
+      "type": "select",
+      "id": "wilder_layout_align",
+      "label": "Image Placement",
+      "options": [
+        { "value": "left", "label": "Left Side" },
+        { "value": "right", "label": "Right Side" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "wilder_tagline",
+      "label": "Tagline",
+      "default": "Our Heritage"
+    },
+    {
+      "type": "text",
+      "id": "wilder_heading",
+      "label": "Heading",
+      "default": "Crafted with intention, designed for discovery."
+    },
+    {
+      "type": "textarea",
+      "id": "wilder_content",
+      "label": "Blockquote Quote",
+      "default": "We don't build gear for just one season. We build it to carry the memories of every climb, every creek-cross, and every backyard campout—until it's ready for the next generation."
+    },
+    {
+      "type": "textarea",
+      "id": "wilder_desc_text",
+      "label": "Description body text",
+      "default": "Founded in the shadow of the mountains, Wilder Heritage combines traditional alpine techniques with modern sustainability. Every buckle, stitch, and seam is tested against the elements."
+    },
+    {
+      "type": "text",
+      "id": "wilder_button_text",
+      "label": "Button Label",
+      "default": "Discover Our Craft"
+    },
+    {
+      "type": "url",
+      "id": "wilder_button_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "wilder_image",
+      "label": "Featured Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Split Philosophy Banner",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+<!-- sections/main-404.liquid -->
+<div class="py-24 md:py-32 px-margin-mobile md:px-margin-desktop text-center max-w-xl mx-auto reveal-on-scroll">
+  
+  <div class="w-16 h-16 border border-primary flex items-center justify-center mx-auto mb-6 bg-primary/5">
+    <span class="material-symbols-outlined text-primary text-3xl">gavel</span>
+  </div>
+
+  <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase italic text-primary">
+    {{ 'general.404.title' | t }}
+  </h1>
+  <p class="font-sans font-bold text-xs uppercase tracking-widest text-ochre-accent mt-4">
+    {{ 'general.404.subtext' | t }}
+  </p>
+
+  <p class="font-sans text-sm text-secondary leading-relaxed mt-4 mb-10">
+    The piece or catalog archive you searched for does not exist in our curation. Please return to base collections.
+  </p>
+
+  <a href="{{ routes.root_url }}" 
+     class="inline-block bg-primary text-white font-sans font-bold text-xs uppercase px-12 py-4 hover:bg-ochre-accent transition-colors rounded-none">
+    Back to Main Gallery
+  </a>
+
+</div>
+
+{% schema %}
+{
+  "name": "404 Error Screen",
+  "settings": []
+}
+{% endschema %}

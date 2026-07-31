@@ -1,0 +1,137 @@
+<!-- sections/footer.liquid -->
+<footer class="bg-surface-container-highest mt-20 border-t border-outline/10">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-16 max-w-[1440px] mx-auto text-left">
+    
+    <!-- Column 1: Info -->
+    <div class="md:col-span-1">
+      <a class="font-display text-2xl font-bold text-primary mb-6 block" href="{{ routes.root_url }}">
+        {{ section.settings.wilder_footer_title | default: shop.name }}
+      </a>
+      {%- if section.settings.wilder_footer_desc != blank -%}
+        <p class="font-sans text-sm text-on-surface-variant mb-6 pr-8 leading-relaxed">
+          {{ section.settings.wilder_footer_desc }}
+        </p>
+      {%- endif -%}
+      
+      <!-- Social icons -->
+      <div class="flex gap-4">
+        {%- if settings.wilder_social_instagram_link != blank -%}
+          <a class="w-10 h-10 flex items-center justify-center border border-outline/20 hover:bg-primary hover:text-white transition-all rounded-full" 
+             href="{{ settings.wilder_social_instagram_link }}" target="_blank" aria-label="Instagram">
+            <span class="material-symbols-outlined text-sm">camera_alt</span>
+          </a>
+        {%- endif -%}
+        {%- if settings.wilder_social_facebook_link != blank -%}
+          <a class="w-10 h-10 flex items-center justify-center border border-outline/20 hover:bg-primary hover:text-white transition-all rounded-full" 
+             href="{{ settings.wilder_social_facebook_link }}" target="_blank" aria-label="Facebook">
+            <span class="material-symbols-outlined text-sm">qr_code_2</span>
+          </a>
+        {%- endif -%}
+        {%- if settings.wilder_social_twitter_link != blank -%}
+          <a class="w-10 h-10 flex items-center justify-center border border-outline/20 hover:bg-primary hover:text-white transition-all rounded-full" 
+             href="{{ settings.wilder_social_twitter_link }}" target="_blank" aria-label="Twitter">
+            <span class="material-symbols-outlined text-sm">alternate_email</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Column 2: Shop Menu -->
+    <div>
+      <h4 class="font-sans font-bold text-xs uppercase tracking-widest text-primary mb-6">Shop Menu</h4>
+      <ul class="space-y-3">
+        {%- for link in linklists[section.settings.wilder_menu_1].links -%}
+          <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="/collections/all">Backpacks</a></li>
+          <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="/collections/all">Accessories</a></li>
+          <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="/collections/all">Outerwear</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <!-- Column 3: Information Menu -->
+    <div>
+      <h4 class="font-sans font-bold text-xs uppercase tracking-widest text-primary mb-6">Information</h4>
+      <ul class="space-y-3">
+        {%- for link in linklists[section.settings.wilder_menu_2].links -%}
+          <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- else -%}
+          <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">Sustainability</a></li>
+          <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">Wholesale</a></li>
+          <li><a class="font-sans text-sm text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#">Contact</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <!-- Column 4: Contact -->
+    <div>
+      <h4 class="font-sans font-bold text-xs uppercase tracking-widest text-primary mb-6">Connect</h4>
+      <p class="font-sans text-sm text-on-surface-variant mb-4 leading-relaxed">
+        {{ section.settings.wilder_contact_text | default: 'Questions about sizing or materials?' }}
+      </p>
+      <a class="font-sans font-bold text-sm text-secondary underline hover:text-primary transition-colors block" 
+         href="mailto:{{ section.settings.wilder_contact_email | default: 'hello@wilderheritage.com' }}">
+        {{ section.settings.wilder_contact_email | default: 'hello@wilderheritage.com' }}
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Copyright subfooter -->
+  <div class="border-t border-outline/10 py-8 px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+    <p class="font-sans font-bold text-[10px] text-outline-variant uppercase tracking-widest">
+      &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. Built for the next generation of explorers.
+    </p>
+    
+    <div class="flex gap-4 grayscale opacity-45 font-sans font-bold text-[9px] tracking-widest">
+      <span>VISA</span>
+      <span>MASTERCARD</span>
+      <span>AMEX</span>
+      <span>PAYPAL</span>
+    </div>
+  </div>
+
+</footer>
+
+{% schema %}
+{
+  "name": "Footer Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "wilder_footer_title",
+      "label": "Footer Title",
+      "default": "Wilder Heritage"
+    },
+    {
+      "type": "textarea",
+      "id": "wilder_footer_desc",
+      "label": "Footer Description text",
+      "default": "High-quality equipment designed for the next generation of explorers."
+    },
+    {
+      "type": "link_list",
+      "id": "wilder_menu_1",
+      "label": "Menu 1 (Shop)"
+    },
+    {
+      "type": "link_list",
+      "id": "wilder_menu_2",
+      "label": "Menu 2 (Information)"
+    },
+    {
+      "type": "text",
+      "id": "wilder_contact_text",
+      "label": "Contact Label",
+      "default": "Questions about sizing or materials?"
+    },
+    {
+      "type": "text",
+      "id": "wilder_contact_email",
+      "label": "Contact Email Address",
+      "default": "hello@wilderheritage.com"
+    }
+  ]
+}
+{% endschema %}

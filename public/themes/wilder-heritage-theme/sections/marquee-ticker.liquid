@@ -1,0 +1,56 @@
+<!-- sections/marquee-ticker.liquid -->
+<div class="relative w-full overflow-hidden py-3 select-none border-y-2 border-black" 
+     style="background-color: {{ section.settings.aura_bg_color }}; color: {{ section.settings.aura_text_color }};">
+  <div class="animate-scroll whitespace-nowrap" 
+       style="animation-duration: {{ section.settings.aura_scroll_speed }}s;">
+    <span class="font-sans font-bold text-sm mx-8 italic uppercase tracking-wider">
+      {{ section.settings.aura_ticker_text }}
+    </span>
+    <!-- Repeat to make scroll infinite -->
+    <span class="font-sans font-bold text-sm mx-8 italic uppercase tracking-wider">
+      {{ section.settings.aura_ticker_text }}
+    </span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Scrolling Ticker",
+  "settings": [
+    {
+      "type": "text",
+      "id": "aura_ticker_text",
+      "label": "Ticker Text Content",
+      "default": "NEW DROP LIVE NOW // NEW DROP LIVE NOW // NEW DROP LIVE NOW // NEW DROP LIVE NOW // NEW DROP LIVE NOW //"
+    },
+    {
+      "type": "color",
+      "id": "aura_bg_color",
+      "label": "Background Color",
+      "default": "#c3f400"
+    },
+    {
+      "type": "color",
+      "id": "aura_text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "aura_scroll_speed",
+      "min": 5,
+      "max": 60,
+      "step": 5,
+      "default": 25,
+      "unit": "s",
+      "label": "Scroll Animation Duration (Seconds)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scrolling Ticker",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

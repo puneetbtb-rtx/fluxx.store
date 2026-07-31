@@ -1,0 +1,175 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Galerie Modern Premium",
+    "theme_version": "1.0.0",
+    "theme_author": "Antigravity",
+    "theme_documentation_url": "https://github.com",
+    "theme_support_url": "https://github.com"
+  },
+  {
+    "name": "Gallery Color Palette",
+    "settings": [
+      {
+        "type": "color",
+        "id": "galerie_color_primary",
+        "label": "Primary (Black)",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_secondary",
+        "label": "Secondary (Muted Gray)",
+        "default": "#5e5f5c"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_background",
+        "label": "Canvas (Gallery White)",
+        "default": "#fdf8f8"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_on_surface",
+        "label": "Base Ink Text",
+        "default": "#1c1b1b"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_on_surface_variant",
+        "label": "Muted Text",
+        "default": "#444748"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_surface_container",
+        "label": "Surface Container",
+        "default": "#f1edec"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_surface_container_low",
+        "label": "Surface Container Low",
+        "default": "#f7f3f2"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_surface_container_high",
+        "label": "Surface Container High",
+        "default": "#ebe7e6"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_surface_container_highest",
+        "label": "Surface Container Highest",
+        "default": "#e5e2e1"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_outline",
+        "label": "Structural Borders",
+        "default": "#747878"
+      },
+      {
+        "type": "color",
+        "id": "galerie_color_error",
+        "label": "Sold Out Warning",
+        "default": "#ba1a1a"
+      }
+    ]
+  },
+  {
+    "name": "Localization & Direction",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "galerie_enable_rtl",
+        "label": "Enable Right-to-Left (RTL) Layout",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Age Verifier Pop-Up",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "galerie_enable_age_verifier",
+        "label": "Enable Age Verifier",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "galerie_age_title",
+        "label": "Title Heading",
+        "default": "Private Viewing"
+      },
+      {
+        "type": "textarea",
+        "id": "galerie_age_text",
+        "label": "Verification Message",
+        "default": "You must be of legal age to view this gallery. Please verify your age."
+      },
+      {
+        "type": "number",
+        "id": "galerie_age_limit",
+        "label": "Age Restriction Limit",
+        "default": 18
+      }
+    ]
+  },
+  {
+    "name": "Brand assets",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "galerie_logo",
+        "label": "Logo Image"
+      },
+      {
+        "type": "range",
+        "id": "galerie_logo_width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "default": 140,
+        "unit": "px",
+        "label": "Custom Logo Width"
+      },
+      {
+        "type": "image_picker",
+        "id": "galerie_favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Social Connect Links",
+    "settings": [
+      {
+        "type": "text",
+        "id": "galerie_social_instagram_link",
+        "label": "Instagram link",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "galerie_social_tiktok_link",
+        "label": "TikTok link",
+        "default": "https://tiktok.com"
+      },
+      {
+        "type": "text",
+        "id": "galerie_social_twitter_link",
+        "label": "Twitter link",
+        "default": "https://twitter.com"
+      },
+      {
+        "type": "text",
+        "id": "galerie_social_facebook_link",
+        "label": "Facebook link",
+        "default": "https://facebook.com"
+      }
+    ]
+  }
+]

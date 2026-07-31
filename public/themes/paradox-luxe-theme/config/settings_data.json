@@ -1,0 +1,33 @@
+{
+  "current": {
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {}
+      },
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    },
+    "settings": {
+      "paradox_color_primary": "#b60059",
+      "paradox_color_secondary": "#625e5a",
+      "paradox_color_background": "#fff8f4",
+      "paradox_color_on_surface": "#1e1b18",
+      "paradox_enable_rtl": false,
+      "paradox_enable_age_verifier": false,
+      "paradox_age_title": "THE INNER CIRCLE",
+      "paradox_age_text": "You must be of legal age to view our premium collections. Please verify your age.",
+      "paradox_age_limit": 18,
+      "paradox_logo_width": 160,
+      "paradox_social_instagram_link": "https://instagram.com",
+      "paradox_social_facebook_link": "https://facebook.com"
+    }
+  },
+  "presets": {}
+}

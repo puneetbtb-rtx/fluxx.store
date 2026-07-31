@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "title": "Built for the<br>Wildest Journeys",
+        "subheading": "Equipment for the next generation of explorers. Crafted from sustainable materials to withstand a lifetime of curiosity and mountains.",
+        "button_text": "Shop Collection",
+        "story_text": "Our Story",
+        "tagline": "Established 2024"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Top Picks",
+        "subheading": "Our most reliable essentials for seasonal expeditions.",
+        "link_text": "Shop All Gear"
+      }
+    },
+    "before_after": {
+      "type": "before-after-slider",
+      "settings": {
+        "title": "Built to Endure",
+        "subheading": "Compare our dry waxed heritage canvas before and after five years of expedition use. The patina tells the story."
+      }
+    },
+    "split_manifesto": {
+      "type": "split-manifesto",
+      "settings": {
+        "tagline": "OUR PHILOSOPHY",
+        "heading": "Crafted with intention, designed for discovery.",
+        "content": "\"We build gear not for a season, but for a lifetime of exploration—designed to be passed down through generations of wild spirits.\"",
+        "desc_text": "Founded in the shadow of the mountains, Wilder Heritage combines traditional alpine techniques with modern sustainability. Every buckle, stitch, and seam is tested against the elements.",
+        "button_text": "Discover Our Craft"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "The Field Guide",
+        "subheading": "Subscribe for expedition reports, early access to limited drops, and tips for parenting in the wild.",
+        "button_text": "Join the Explorer's Club"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection",
+    "before_after",
+    "split_manifesto",
+    "newsletter"
+  ]
+}

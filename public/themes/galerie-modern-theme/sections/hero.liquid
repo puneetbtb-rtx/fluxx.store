@@ -1,0 +1,123 @@
+<!-- sections/hero.liquid -->
+<header class="parallax-hero flex items-center justify-center pt-24 bg-gallery-white overflow-hidden min-h-[90vh]">
+  
+  <!-- Immersive Parallax Background -->
+  <div class="absolute inset-0 z-0">
+    {%- if section.settings.galerie_hero_bg != blank -%}
+      <img src="{{ section.settings.galerie_hero_bg | image_url: width: 2048 }}" 
+           alt="Gallery interior background" 
+           class="parallax-hero-img w-full h-full object-cover opacity-40 grayscale transition-transform duration-700">
+    {%- else -%}
+      <!-- Default beautiful fallback museum background from Stitch design -->
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKRNTbdVyP1C6a4xorhphyhrEvjTneM3pg8od5Vamnq2S6ippltU0p3DApLHtqyrJEFQeVQOQGkmFsIW6f9dSqvSUZB09zmpsalxmkA1e2rD7ufKWX_DPMgQC0YigAr8MZgv16JKhWNJ4LwiBBKsCqNe2Tx0OJQbQpqCU3M8lfdg-rSHpHeyi-5rRaAistjJw2IavWZgof88eD03Sb3AyC40FmlQS-TzgVWn4raiCO6Yl0rrele-E2nw" 
+           alt="Minimalist art gallery interior" 
+           class="parallax-hero-img w-full h-full object-cover opacity-40 grayscale">
+    {%- endif -%}
+  </div>
+
+  <!-- Floating Frame Container -->
+  <div class="relative z-10 flex flex-col items-center w-full px-margin-mobile" id="hero-frame-container">
+    
+    <!-- Title details -->
+    <div class="text-center mb-12 select-none" id="hero-text">
+      <p class="font-sans font-bold text-xs text-ochre-accent mb-4 tracking-[0.25em] uppercase">
+        {{ section.settings.galerie_tagline | default: 'PRIVATE VIEWING' }}
+      </p>
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl leading-[1.1] text-primary px-4 max-w-4xl font-bold uppercase md:normal-case">
+        Beyond the Visible <br/><span class="italic">Dimensions</span>
+      </h1>
+    </div>
+
+    <!-- The central floating artwork frame -->
+    <div id="main-floating-frame" 
+         class="floating-frame relative group cursor-pointer w-[280px] h-[400px] sm:w-[320px] sm:h-[450px] md:w-[380px] md:h-[530px] bg-white p-6 shadow-2xl border border-outline/10 flex flex-col justify-between">
+      
+      <div class="relative overflow-hidden flex-grow bg-surface-container">
+        {%- if section.settings.galerie_artwork_img != blank -%}
+          <img src="{{ section.settings.galerie_artwork_img | image_url: width: 800 }}" 
+               alt="{{ section.settings.galerie_artwork_title | escape }}" 
+               class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105">
+        {%- else -%}
+          <!-- Default Obsidian Flow image -->
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8MYJDvr_Fp8B7JAfwbeHH8ng19TsdRTtkuaPb9KNqf7JqdqoXNHzNX3NTR0c_6DS55nD9qbGMH4zShorJs0-oYER6TsWkD9TEKj91s-5S7T3qgT5VZjF-2K21y5AddtXg7MD1EVGISeaE25eVDYJAy5w7bTZSkQwYf9llhHuWKS6uJaJYca4H8XpMwM6uFoYuhERtZYkPoIvOFVwYN25a3UgZCT7IVZrqepcPml8prYHgYHifpyPqrQ" 
+               alt="Obsidian Flow canvas" 
+               class="w-full h-full object-cover grayscale transition-transform duration-700 group-hover:scale-105">
+        {%- endif -%}
+        
+        <span class="absolute top-4 right-4 bg-ochre-accent text-white px-3 py-1 font-sans font-bold text-[9px] tracking-wider uppercase">
+          {{ section.settings.galerie_badge_text | default: 'LIMITED EDITION' }}
+        </span>
+      </div>
+
+      <div class="mt-6 text-left">
+        <p class="font-sans font-bold text-[10px] tracking-widest text-secondary mb-1">
+          {{ section.settings.galerie_artist_name | default: 'ELARA VANCE' }}
+        </p>
+        <h3 class="font-display text-base sm:text-lg font-bold text-primary italic">
+          {{ section.settings.galerie_artwork_title | default: 'Obsidian Flow, 2024' }}
+        </h3>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+{% schema %}
+{
+  "name": "Cinematic Parallax Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "galerie_tagline",
+      "label": "Tagline Accent text",
+      "default": "PRIVATE VIEWING"
+    },
+    {
+      "type": "text",
+      "id": "galerie_title",
+      "label": "Heading",
+      "default": "Beyond the Visible Dimensions"
+    },
+    {
+      "type": "image_picker",
+      "id": "galerie_hero_bg",
+      "label": "Hero Background Image"
+    },
+    {
+      "type": "header",
+      "content": "Artwork Frame Details"
+    },
+    {
+      "type": "image_picker",
+      "id": "galerie_artwork_img",
+      "label": "Artwork Image"
+    },
+    {
+      "type": "text",
+      "id": "galerie_artist_name",
+      "label": "Artist Name",
+      "default": "ELARA VANCE"
+    },
+    {
+      "type": "text",
+      "id": "galerie_artwork_title",
+      "label": "Artwork Title",
+      "default": "Obsidian Flow, 2024"
+    },
+    {
+      "type": "text",
+      "id": "galerie_badge_text",
+      "label": "Artwork Overlay Badge",
+      "default": "LIMITED EDITION"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cinematic Parallax Hero",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

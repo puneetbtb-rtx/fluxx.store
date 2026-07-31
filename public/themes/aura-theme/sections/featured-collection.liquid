@@ -1,0 +1,170 @@
+<!-- sections/featured-collection.liquid -->
+{%- liquid
+  assign collection = collections[section.settings.aura_collection]
+  assign product_limit = section.settings.aura_product_limit | default: 3
+-%}
+
+<section class="py-16 md:py-24 px-margin-mobile md:px-margin-desktop border-t-2 border-primary/20 reveal-on-scroll">
+  
+  <!-- Header Title & Link -->
+  <div class="flex justify-between items-end mb-12">
+    <div>
+      <h2 class="font-display text-3xl sm:text-5xl italic font-black uppercase underline decoration-primary decoration-4 underline-offset-8">
+        {{ section.settings.aura_title | default: collection.title | default: 'Featured Collection' }}
+      </h2>
+    </div>
+    {%- if section.settings.aura_link_text != blank -%}
+      <a class="font-sans font-bold text-xs uppercase tracking-wider text-primary hover:tracking-widest transition-all group flex items-center gap-2" 
+         href="{{ section.settings.aura_link_url | default: collection.url | default: '#' }}">
+        {{ section.settings.aura_link_text }} 
+        <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- if collection != blank and collection.products_count > 0 -%}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left side: First Product (Large Feature Card) -->
+      {%- assign first_product = collection.products | first -%}
+      <div class="lg:col-span-8 group relative overflow-hidden brutalist-border product-card-zoom bg-surface-container/30">
+        <a href="{{ first_product.url }}" class="block h-full w-full">
+          <div class="aspect-[16/10] bg-surface-container overflow-hidden relative">
+            {%- if first_product.featured_image != blank -%}
+              <img src="{{ first_product.featured_image | image_url: width: 1200 }}" 
+                   alt="{{ first_product.title | escape }}" 
+                   class="w-full h-full object-cover">
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover grayscale opacity-80' }}
+            {%- endif -%}
+
+            <!-- Accent Badges -->
+            <div class="absolute top-4 left-4 flex flex-col gap-2">
+              {%- if first_product.available == false -%}
+                <span class="bg-hyper-pink text-white font-sans font-bold text-[10px] tracking-wider px-3 py-1 uppercase">SOLD OUT</span>
+              {%- elsif first_product.compare_at_price > first_product.price -%}
+                <span class="bg-primary text-black font-sans font-bold text-[10px] tracking-wider px-3 py-1 uppercase">SALE</span>
+              {%- endif -%}
+            </div>
+          </div>
+          
+          <!-- Large Card Info Panel (Revealing hover panel from design) -->
+          <div class="absolute bottom-0 left-0 p-6 md:p-8 bg-black/80 backdrop-blur-md border-t-2 border-primary w-full flex justify-between items-center md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl text-white font-bold uppercase">{{ first_product.title }}</h3>
+              <p class="font-sans text-[11px] text-primary uppercase font-bold tracking-widest mt-1">
+                {%- if first_product.available -%}
+                  {{ 'AVAILABLE NOW' }}
+                {%- else -%}
+                  {{ 'ARCHIVED COLLECTION' }}
+                {%- endif -%}
+              </p>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="font-display text-lg md:text-xl text-primary font-bold">{{ first_product.price | money }}</span>
+              <button class="bg-primary text-black p-3 hover:bg-white hover:text-black transition-colors" aria-label="Add to cart">
+                <span class="material-symbols-outlined text-sm font-bold">add</span>
+              </button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right side: Remaining Products stacked vertically -->
+      <div class="lg:col-span-4 flex flex-col gap-6">
+        {%- for product in collection.products offset: 1 limit: product_limit -%}
+          <div class="flex-1 glass-panel p-6 brutalist-border product-card-zoom group cursor-pointer hover:bg-primary/5 transition-colors relative">
+            <a href="{{ product.url }}" class="block">
+              <div class="aspect-[4/3] sm:aspect-video lg:aspect-square mb-4 overflow-hidden border border-white/10 relative">
+                {%- if product.featured_image != blank -%}
+                  <img src="{{ product.featured_image | image_url: width: 600 }}" 
+                       alt="{{ product.title | escape }}" 
+                       class="w-full h-full object-cover">
+                {%- else -%}
+                  {{ 'product-2' | placeholder_svg_tag: 'w-full h-full object-cover grayscale opacity-80' }}
+                {%- endif -%}
+
+                {%- if product.available == false -%}
+                  <span class="absolute top-3 left-3 bg-hyper-pink text-white font-sans font-bold text-[9px] tracking-wider px-2 py-0.5 uppercase">SOLD OUT</span>
+                {%- endif -%}
+              </div>
+              
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="font-sans font-bold text-sm text-white uppercase mb-1 group-hover:text-primary transition-colors">{{ product.title }}</h4>
+                  <p class="font-sans text-xs text-on-background/50">
+                    {%- if product.type != blank -%}{{ product.type }}{%- else -%}Capsule Collection{%- endif -%}
+                  </p>
+                </div>
+                <span class="text-primary font-sans font-bold text-sm">{{ product.price | money }}</span>
+              </div>
+            </a>
+          </div>
+        {%- else -%}
+          <!-- Display fallbacks if collection has only 1 product -->
+          <div class="flex-1 glass-panel p-6 brutalist-border group">
+            <div class="aspect-square bg-surface-container/30 mb-4 flex items-center justify-center border border-white/10">
+              <span class="material-symbols-outlined text-4xl text-on-background/20">shopping_bag</span>
+            </div>
+            <h4 class="font-sans font-bold text-sm text-white uppercase mb-1">MORE DROPS COMING</h4>
+            <span class="text-primary font-sans font-bold text-sm">--.--</span>
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </div>
+  {%- else -%}
+    <!-- Empty Collection Settings Placeholder -->
+    <div class="text-center py-20 border-2 border-dashed border-primary/20">
+      <span class="material-symbols-outlined text-5xl text-primary/40 mb-4">collections</span>
+      <h3 class="font-display text-xl uppercase font-bold">Configure Collection</h3>
+      <p class="text-on-background/50 text-sm mt-2">Select a collection in the Theme Customizer settings to load products.</p>
+    </div>
+  {%- endif -%}
+
+</section>
+
+{% schema %}
+{
+  "name": "Featured Brutalist Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "aura_title",
+      "label": "Section Title Overwrite",
+      "info": "Defaults to Collection title if empty."
+    },
+    {
+      "type": "collection",
+      "id": "aura_collection",
+      "label": "Shopify Collection Source"
+    },
+    {
+      "type": "range",
+      "id": "aura_product_limit",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2,
+      "label": "Additional stacked products (max)"
+    },
+    {
+      "type": "text",
+      "id": "aura_link_text",
+      "label": "View All CTA Text",
+      "default": "VIEW ALL ARCHIVE"
+    },
+    {
+      "type": "url",
+      "id": "aura_link_url",
+      "label": "View All Destination"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Brutalist Grid",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

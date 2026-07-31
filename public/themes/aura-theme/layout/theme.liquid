@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html class="dark" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.aura_color_background }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.aura_favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.aura_favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  {% render 'meta-tags' %}
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN (Used for utility framework as in Stitch, but styled with custom theme.css overrides) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            background: 'var(--aura-color-background)',
+            primary: 'var(--aura-color-primary)',
+            secondary: 'var(--aura-color-secondary)',
+            'on-background': 'var(--aura-color-on-background)',
+            'surface-container': 'var(--aura-color-surface-container)',
+            'surface-container-high': 'var(--aura-color-surface-container-high)',
+            'surface-container-highest': 'var(--aura-color-surface-container-highest)',
+            'on-surface-variant': 'var(--aura-color-on-surface-variant)',
+            'hyper-pink': '#ff4a8d'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['"Space Grotesk"', 'sans-serif']
+          },
+          spacing: {
+            'margin-desktop': '64px',
+            'margin-mobile': '20px',
+            'stack-sm': '8px',
+            'stack-md': '24px',
+            'stack-lg': '48px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Global Custom CSS Stylesheet -->
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  {{ content_for_header }}
+  
+  <style>
+    :root {
+      --aura-color-background: {{ settings.aura_color_background | default: '#131313' }};
+      --aura-color-primary: {{ settings.aura_color_primary | default: '#c3f400' }};
+      --aura-color-secondary: {{ settings.aura_color_secondary | default: '#ffffff' }};
+      --aura-color-on-background: {{ settings.aura_color_on_background | default: '#e5e2e1' }};
+      --aura-color-surface-container: {{ settings.aura_color_surface_container | default: '#201f1f' }};
+      --aura-color-surface-container-high: {{ settings.aura_color_surface_container_high | default: '#2a2a2a' }};
+      --aura-color-surface-container-highest: {{ settings.aura_color_surface_container_highest | default: '#353534' }};
+      --aura-color-on-surface-variant: {{ settings.aura_color_on_surface_variant | default: '#c4c9ac' }};
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background font-sans selection:bg-primary selection:text-black min-h-screen flex flex-col grain-overlay">
+  <div class="noise-overlay"></div>
+
+  {% section 'header' %}
+
+  <main id="MainContent" class="flex-grow pt-20" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  <!-- Core JS File -->
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>
