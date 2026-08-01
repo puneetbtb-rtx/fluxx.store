@@ -1790,8 +1790,8 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
 
       {/* Cashfree Payment Gateway Sheet Overlay Modal */}
       {paymentModalOpen && paymentTheme && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white rounded border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden flex flex-col animate-fade-in-up">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/70 backdrop-blur-sm p-0 sm:p-4 animate-fade-in">
+          <div className="bg-white rounded-t-xl sm:rounded border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-sm:max-h-[92vh] animate-fade-in-up">
             
             {/* Cashfree Gateway Header */}
             <div className="bg-slate-900 px-5 py-4 flex items-center justify-between shrink-0 select-none text-left border-b border-slate-800 text-white">
@@ -1961,8 +1961,8 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
 
       {/* Legal Policies Modal Drawer */}
       {legalPolicy && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white rounded border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col h-[80vh] animate-fade-in-up font-mono">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/70 backdrop-blur-sm p-0 sm:p-4 animate-fade-in">
+          <div className="bg-white rounded-t-xl sm:rounded border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col h-[88vh] sm:h-[80vh] max-sm:border-x-0 max-sm:border-b-0 animate-fade-in-up font-mono">
             
             {/* Modal Header */}
             <div className="bg-slate-950 px-5 py-4 flex items-center justify-between shrink-0 select-none text-left border-b border-slate-800 text-white">
