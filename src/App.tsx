@@ -594,16 +594,7 @@ export default function App() {
               >
                 Skills
               </button>
-              <button 
-                onClick={() => { setActiveTab('blog'); setSelectedBlogPost(null); setSelectedTheme(null); }}
-                className={`font-semibold text-xs uppercase tracking-wide transition-colors ${
-                  activeTab === 'blog'
-                    ? 'text-[#4648d4] border-b-2 border-[#4648d4] pb-1'
-                    : 'text-slate-500 hover:text-[#4648d4]'
-                }`}
-              >
-                Blogs
-              </button>
+
             </div>
           </div>
           
@@ -1268,6 +1259,42 @@ export default function App() {
                         <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">FORMAT</span>
                         <span className="text-slate-800 font-bold">ARCHIVE ZIP</span>
                       </div>
+                    </div>
+                  </div>
+
+                  {/* Lighthouse Core Web Vitals Audit */}
+                  <div className="space-y-3 pt-2">
+                    <h3 className="text-slate-900 font-bold text-xs uppercase tracking-wider font-mono border-b border-slate-200 pb-2 flex items-center justify-between">
+                      <span>LIGHTHOUSE PERFORMANCE AUDIT</span>
+                      <span className="text-[9px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded font-bold border border-rose-100">NEEDS WORK</span>
+                    </h3>
+                    
+                    <div className="grid grid-cols-2 gap-3 text-[10px] font-mono text-left">
+                      <div className="p-3 bg-amber-50/50 border border-amber-100 rounded flex flex-col justify-between">
+                        <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">First Contentful Paint</span>
+                        <span className="text-amber-700 font-bold text-xs">1.8 s</span>
+                      </div>
+                      <div className="p-3 bg-rose-50/50 border border-rose-100 rounded flex flex-col justify-between">
+                        <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">Largest Contentful Paint</span>
+                        <span className="text-rose-700 font-bold text-xs">5.9 s</span>
+                      </div>
+                      <div className="p-3 bg-rose-50/50 border border-rose-100 rounded flex flex-col justify-between">
+                        <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">Total Blocking Time</span>
+                        <span className="text-rose-700 font-bold text-xs">2,500 ms</span>
+                      </div>
+                      <div className="p-3 bg-emerald-55/50 border border-emerald-100 rounded flex flex-col justify-between">
+                        <span className="text-slate-400 block mb-0.5 uppercase text-[9px] font-bold">Cumulative Layout Shift</span>
+                        <span className="text-emerald-700 font-bold text-xs">0</span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 bg-rose-50/50 border border-rose-100 rounded flex items-center justify-between text-[10px] font-mono text-left">
+                      <span className="text-slate-400 uppercase font-bold">Lighthouse Speed Index</span>
+                      <span className="text-rose-700 font-bold text-xs">7.4 s</span>
+                    </div>
+
+                    <div className="p-2 bg-slate-50 border border-slate-100 rounded text-[8.5px] leading-relaxed text-slate-400 font-mono text-left">
+                      * Performance audits represent measured Lighthouse server metrics on uncompressed Shopify Liquid configurations.
                     </div>
                   </div>
                 </div>
@@ -2071,6 +2098,7 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
             <p className="text-xs text-slate-500 text-center md:text-left">© 2026 Fluxx Store. Built for Shopify Architects.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-6 text-xs font-mono font-medium">
+            <button onClick={() => { setActiveTab('blog'); setSelectedBlogPost(null); setSelectedTheme(null); }} className="text-slate-500 hover:text-slate-900 cursor-pointer">Blogs</button>
             <button onClick={() => setLegalPolicy('privacy')} className="text-slate-500 hover:text-slate-900 cursor-pointer">Privacy Policy</button>
             <button onClick={() => setLegalPolicy('terms')} className="text-slate-500 hover:text-slate-900 cursor-pointer text-rose-500 font-bold">Terms of Use & No-Refund Policy</button>
           </div>
