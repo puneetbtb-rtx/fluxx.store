@@ -1982,6 +1982,8 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
                   <p>All theme codebases, visual mockups, CSS styles, and Liquid schema configurations are copyrighted properties of Fluxx Store and partners.</p>
                   <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1 pt-3">3. Disclaimers</h4>
                   <p>All themes are provided 'as is' without warranty. Fluxx Store is not responsible for site crashes, conversions drop-offs, or Shopify app integration failures.</p>
+                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1 pt-3 text-rose-600">4. No-Refund Policy</h4>
+                  <p className="text-rose-700 font-semibold">Because Fluxx Store presets are delivered instantly as digital, non-tangible ZIP code files, they cannot be returned or revoked. Therefore, all sales are 100% final. By completing your checkout through Cashfree, you agree that no refunds, exchanges, or credit requests will be issued under any circumstance.</p>
                 </>
               )}
 
