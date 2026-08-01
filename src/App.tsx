@@ -2072,8 +2072,7 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
           </div>
           <div className="flex flex-wrap justify-center gap-6 text-xs font-mono font-medium">
             <button onClick={() => setLegalPolicy('privacy')} className="text-slate-500 hover:text-slate-900 cursor-pointer">Privacy Policy</button>
-            <button onClick={() => setLegalPolicy('terms')} className="text-slate-500 hover:text-slate-900 cursor-pointer">Terms of Use</button>
-            <button onClick={() => setLegalPolicy('refund')} className="text-slate-500 hover:text-slate-900 cursor-pointer text-rose-500 font-bold">No-Refund Policy</button>
+            <button onClick={() => setLegalPolicy('terms')} className="text-slate-500 hover:text-slate-900 cursor-pointer text-rose-500 font-bold">Terms of Use & No-Refund Policy</button>
           </div>
           <div className="flex space-x-4 text-slate-400">
             <Terminal className="w-4 h-4 cursor-pointer hover:text-[#4648d4] transition-colors" />
@@ -2296,18 +2295,6 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
                   <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1 pt-3 text-rose-600">4. No-Refund Policy</h4>
                   <p className="text-rose-700 font-semibold">Because Fluxx Store presets are delivered instantly as digital, non-tangible ZIP code files, they cannot be returned or revoked. Therefore, all sales are 100% final. By completing your checkout through Cashfree, you agree that no refunds, exchanges, or credit requests will be issued under any circumstance.</p>
                 </>
-              )}
-
-              {legalPolicy === 'refund' && (
-                <div className="space-y-4">
-                  <div className="bg-rose-50 border border-rose-100 p-4 rounded text-rose-800 text-xs font-bold leading-relaxed mb-4">
-                    ⚠️ STRICT NO-REFUND POLICY: ALL SALES ON DIGITAL DOWNLOADS ARE 100% FINAL.
-                  </div>
-                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1">1. Digital Nature of Products</h4>
-                  <p>Because theme presets are delivered instantly as digital ZIP codes, they cannot be returned, recovered, or locked once downloaded. Therefore, we cannot issue refunds, credits, or exchanges under any circumstance.</p>
-                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1 pt-3">2. Consent Confirmation</h4>
-                  <p>By entering the Cashfree gateway payment sheet and executing the transaction, you confirm that you waive your right to a refund cooling-off period. Please verify specifications on the configuration matrix prior to purchasing.</p>
-                </div>
               )}
             </div>
 
