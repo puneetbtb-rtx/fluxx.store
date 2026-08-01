@@ -210,27 +210,6 @@
     ]
   },
   {
-    "title": "Hiding Admin Gateways via Custom URLs",
-    "slug": "hiding-admin-gateways-custom-urls",
-    "excerpt": "Add entry security by completely hiding admin dashboard entry points from standard user views.",
-    "keywords": [
-      "admin security",
-      "hidden dashboards",
-      "url query parameters"
-    ],
-    "content": "Exposing admin logins to general visitors invites brute-force attacks. Hide panel triggers completely and configure listeners that only reveal admin locks when specific query parameters are passed in URLs.",
-    "faqs": [
-      {
-        "question": "How do hidden admin URL parameters work?",
-        "answer": "The server checks for specific parameters (e.g. ?admin=true) on load, setting visibility states only when match validations succeed."
-      },
-      {
-        "question": "Is query parameter locking secure?",
-        "answer": "It acts as a strong layer of obfuscation. For complete security, combine it with a robust backend passcode lock."
-      }
-    ]
-  },
-  {
     "title": "Single-Store Commercial Developer Licensing",
     "slug": "single-store-commercial-developer-licensing",
     "excerpt": "Understand licensing terms, resell boundaries, and store mapping rules for theme presets.",
