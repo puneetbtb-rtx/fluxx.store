@@ -772,7 +772,7 @@ export default function App() {
                     <div className="w-10 h-10 bg-indigo-50 border border-indigo-150 flex items-center justify-center rounded mb-4 text-[#4648d4] group-hover:scale-105 transition-transform">
                       <ShoppingBag className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Fashion</h3>
+                    <h2 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Fashion</h2>
                     <p className="text-xs text-slate-500 mb-4 leading-relaxed">High-contrast brutalist and streetwear fashion presets designed for luxury apparel and clothing brands.</p>
                     <button className="text-[10px] font-bold font-mono text-[#4648d4] uppercase tracking-wider flex items-center space-x-1">
                       <span>Explore Collection</span>
@@ -792,7 +792,7 @@ export default function App() {
                     <div className="w-10 h-10 bg-slate-100 border border-slate-200 flex items-center justify-center rounded mb-4 text-slate-800 group-hover:scale-105 transition-transform">
                       <Grid className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Art</h3>
+                    <h2 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Art</h2>
                     <p className="text-xs text-slate-500 mb-4 leading-relaxed">Minimalist canvas white layouts and editorial frames optimized for fine arts, gallery curations, and studios.</p>
                     <button className="text-[10px] font-bold font-mono text-[#4648d4] uppercase tracking-wider flex items-center space-x-1">
                       <span>Explore Art Themes</span>
@@ -812,7 +812,7 @@ export default function App() {
                     <div className="w-10 h-10 bg-[#e6deff] border border-slate-200 flex items-center justify-center rounded mb-4 text-[#4648d4] group-hover:scale-105 transition-transform">
                       <BookOpen className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Luxury</h3>
+                    <h2 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Luxury</h2>
                     <p className="text-xs text-slate-500 mb-4 leading-relaxed">Elegant gold-accented interfaces for fine jewelry, diamonds, premium cosmetics, and boutique lifestyles.</p>
                     <button className="text-[10px] font-bold font-mono text-[#4648d4] uppercase tracking-wider flex items-center space-x-1">
                       <span>Explore Luxury</span>
@@ -855,9 +855,9 @@ export default function App() {
                           <span className="px-2 py-0.5 border border-slate-200 font-mono text-[9px] text-slate-500 rounded bg-white uppercase font-bold">
                             PRESET {index + 1}
                           </span>
-                          <h4 className="text-sm font-bold text-slate-900 mt-2 font-mono uppercase group-hover:text-[#4648d4] transition-colors">
+                          <h3 className="text-sm font-bold text-slate-900 mt-2 font-mono uppercase group-hover:text-[#4648d4] transition-colors">
                             {theme.theme_name}
-                          </h4>
+                          </h3>
                         </div>
                         <span className="font-mono text-xs font-bold text-[#4648d4]">₹{theme.price.toFixed(2)}</span>
                       </div>
@@ -875,6 +875,7 @@ export default function App() {
                               e.stopPropagation();
                               handleCopyCode(`theme.config_path = "${theme.folder_name}/config";`, index);
                             }}
+                            aria-label="Copy config path"
                             className="w-9 h-9 border border-slate-200 flex items-center justify-center rounded hover:bg-slate-50 shrink-0"
                           >
                             <Copy className="w-3.5 h-3.5 text-slate-500" />
@@ -2095,17 +2096,17 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
         <div className="w-full py-12 px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex flex-col items-center md:items-start gap-1">
             <span className="text-xs font-bold font-mono text-slate-900 uppercase tracking-widest">FLUXX STORE</span>
-            <p className="text-xs text-slate-500 text-center md:text-left">© 2026 Fluxx Store. Built for Shopify Architects.</p>
+            <p className="text-xs text-slate-750 text-center md:text-left">© 2026 Fluxx Store. Built for Shopify Architects.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-6 text-xs font-mono font-medium">
-            <button onClick={() => { setActiveTab('blog'); setSelectedBlogPost(null); setSelectedTheme(null); }} className="text-slate-500 hover:text-slate-900 cursor-pointer">Blogs</button>
-            <button onClick={() => setLegalPolicy('privacy')} className="text-slate-500 hover:text-slate-900 cursor-pointer">Privacy Policy</button>
-            <button onClick={() => setLegalPolicy('terms')} className="text-slate-500 hover:text-slate-900 cursor-pointer text-rose-500 font-bold">Terms of Use & No-Refund Policy</button>
+            <button onClick={() => { setActiveTab('blog'); setSelectedBlogPost(null); setSelectedTheme(null); }} className="text-slate-750 hover:text-slate-900 cursor-pointer">Blogs</button>
+            <button onClick={() => setLegalPolicy('privacy')} className="text-slate-750 hover:text-slate-900 cursor-pointer">Privacy Policy</button>
+            <button onClick={() => setLegalPolicy('terms')} className="text-slate-750 hover:text-slate-900 cursor-pointer text-rose-705 font-bold">Terms of Use & No-Refund Policy</button>
           </div>
-          <div className="flex space-x-4 text-slate-400">
-            <Terminal className="w-4 h-4 cursor-pointer hover:text-[#4648d4] transition-colors" />
-            <Database className="w-4 h-4 cursor-pointer hover:text-[#4648d4] transition-colors" />
-            <Server className="w-4 h-4 cursor-pointer hover:text-[#4648d4] transition-colors" />
+          <div className="flex space-x-4 text-slate-550">
+            <button aria-label="Terminal command interface"><Terminal className="w-4 h-4 cursor-pointer hover:text-[#4648d4] transition-colors" /></button>
+            <button aria-label="Database storage status"><Database className="w-4 h-4 cursor-pointer hover:text-[#4648d4] transition-colors" /></button>
+            <button aria-label="Server nodes activity"><Server className="w-4 h-4 cursor-pointer hover:text-[#4648d4] transition-colors" /></button>
           </div>
         </div>
       </footer>
