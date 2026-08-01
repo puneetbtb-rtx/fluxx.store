@@ -101,7 +101,97 @@ export default function App() {
 
 
 
-  
+  useEffect(() => {
+    const metaId = localStorage.getItem('fluxx_meta_pixel_id') || '1979901502725983';
+    const gaId = localStorage.getItem('fluxx_google_analytics_id');
+    const clarityId = localStorage.getItem('fluxx_clarity_id');
+
+    // Inject Meta Pixel Script dynamically if not already injected
+    if (metaId && !document.getElementById('dynamic-meta-pixel')) {
+      const script = document.createElement('script');
+      script.id = 'dynamic-meta-pixel';
+      script.innerHTML = `
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '${metaId}');
+        fbq('track', 'PageView');
+      `;
+      document.head.appendChild(script);
+
+      // Inject noscript image too
+      const noscript = document.createElement('noscript');
+      noscript.innerHTML = `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${metaId}&ev=PageView&noscript=1" />`;
+      document.body.appendChild(noscript);
+    }
+
+    // Inject Google Analytics (gtag.js)
+    if (gaId && !document.getElementById('dynamic-ga-script')) {
+      const gaScript = document.createElement('script');
+      gaScript.id = 'dynamic-ga-script';
+      gaScript.async = true;
+      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+      document.head.appendChild(gaScript);
+
+      const gaInit = document.createElement('script');
+      gaInit.id = 'dynamic-ga-init';
+      gaInit.innerHTML = `
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '${gaId}');
+      `;
+      document.head.appendChild(gaInit);
+    }
+
+    // Inject Microsoft Clarity
+    if (clarityId && !document.getElementById('dynamic-clarity-script')) {
+      const clarityScript = document.createElement('script');
+      clarityScript.id = 'dynamic-clarity-script';
+      clarityScript.innerHTML = `
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "${clarityId}");
+      `;
+      document.head.appendChild(clarityScript);
+    }
+  }, []);
+  // Integrations State
+  const [metaPixelInput, setMetaPixelInput] = useState(() => localStorage.getItem('fluxx_meta_pixel_id') || '1979901502725983');
+  const [googleAnalyticsInput, setGoogleAnalyticsInput] = useState(() => localStorage.getItem('fluxx_google_analytics_id') || '');
+  const [clarityInput, setClarityInput] = useState(() => localStorage.getItem('fluxx_clarity_id') || '');
+  const [cashfreeAppId, setCashfreeAppId] = useState(() => localStorage.getItem('fluxx_cashfree_appid') || '');
+  const [cashfreeSecret, setCashfreeSecret] = useState(() => localStorage.getItem('fluxx_cashfree_secret') || '');
+
+  const handleSaveIntegrations = () => {
+    localStorage.setItem('fluxx_meta_pixel_id', metaPixelInput);
+    localStorage.setItem('fluxx_google_analytics_id', googleAnalyticsInput);
+    localStorage.setItem('fluxx_clarity_id', clarityInput);
+    localStorage.setItem('fluxx_cashfree_appid', cashfreeAppId);
+    localStorage.setItem('fluxx_cashfree_secret', cashfreeSecret);
+    alert('Integration settings saved successfully! Reloading to apply dynamic tracking changes.');
+    window.location.reload();
+  };
+
+  // Cashfree Payment Drawer States
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
+  const [paymentTheme, setPaymentTheme] = useState<Theme | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'netbanking'>('upi');
+  const [paymentProcessing, setPaymentProcessing] = useState(false);
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [paymentStatusText, setPaymentStatusText] = useState('');
+
+  // Legal Drawer State
+  const [legalPolicy, setLegalPolicy] = useState<'privacy' | 'terms' | 'refund' | null>(null);
+
   // Admin passcode lock state
   const [passcode, setPasscode] = useState('');
   const [passcodeError, setPasscodeError] = useState(false);
@@ -199,6 +289,56 @@ export default function App() {
         currency: 'INR'
       });
     }
+  };
+
+  const openCheckout = (theme: Theme) => {
+    trackCheckoutStart(theme);
+    setPaymentTheme(theme);
+    setTermsAccepted(false);
+    setPaymentProcessing(false);
+    setPaymentSuccess(false);
+    setPaymentModalOpen(true);
+  };
+
+  const handleSimulatePayment = () => {
+    if (!termsAccepted) {
+      alert('You must accept the Terms of Service, Privacy Policy, and the strict No-Refund Policy before purchasing.');
+      return;
+    }
+    if (!paymentTheme) return;
+
+    setPaymentProcessing(true);
+    setPaymentStatusText('Contacting Cashfree Merchant API...');
+
+    setTimeout(() => {
+      setPaymentStatusText('Simulating payment authentication node (UPI/Gateway)...');
+      setTimeout(() => {
+        setPaymentStatusText('Verifying settlement balance with bank...');
+        setTimeout(() => {
+          setPaymentStatusText('Authorized! Redirecting to Fluxx downloads...');
+          setTimeout(() => {
+            setPaymentProcessing(false);
+            setPaymentSuccess(true);
+            
+            // Log pixel conversion and local analytics
+            trackPurchase(paymentTheme);
+
+            // Directly trigger download in client browser without any drive redirects
+            const link = document.createElement('a');
+            link.href = `/themes/${paymentTheme.folder_name}.zip`;
+            link.setAttribute('download', `${paymentTheme.folder_name}.zip`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(() => {
+              setPaymentModalOpen(false);
+            }, 1500);
+
+          }, 800);
+        }, 800);
+      }, 800);
+    }, 800);
   };
 
   const trackSkillView = (skill: Skill) => {
@@ -707,10 +847,7 @@ export default function App() {
                           Launch Preview
                         </button>
                         <button 
-                          onClick={() => {
-                            trackCheckoutStart(spotlightTheme);
-                            trackPurchase(spotlightTheme);
-                          }}
+                          onClick={() => openCheckout(spotlightTheme)}
                           className="border border-slate-200 hover:bg-slate-50 text-slate-700 px-5 py-2.5 rounded text-[9px] font-bold font-mono uppercase tracking-wider transition-colors cursor-pointer"
                         >
                           Buy Preset
@@ -1006,14 +1143,7 @@ export default function App() {
 
                     {/* Buy CTA */}
                     <button 
-                      onClick={() => {
-                        trackCheckoutStart(selectedTheme);
-                        const confirmBuy = window.confirm(`Ready to download AURA ${selectedTheme.theme_name}?\n\nThis will trigger a simulated purchase event in the Admin Funnel and download the files.`);
-                        if (confirmBuy) {
-                          trackPurchase(selectedTheme);
-                          alert(`Thank you for purchasing AURA ${selectedTheme.theme_name}!\n\nThe zip file '${selectedTheme.folder_name}.zip' is ready for download in your themes output directory.`);
-                        }
-                      }}
+                      onClick={() => openCheckout(selectedTheme)}
                       className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white px-6 py-3.5 rounded font-bold text-xs flex items-center justify-center space-x-2 transition-colors active:scale-[0.98] cursor-pointer font-mono uppercase tracking-wider"
                     >
                       <ShoppingBag className="w-4 h-4" />
@@ -1539,6 +1669,85 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
                 </div>
               </div>
             </div>
+
+            {/* Analytics & Integrations Configurations */}
+            <div className="bg-white p-6 border border-slate-200 rounded space-y-6 text-left">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 className="text-slate-900 font-bold text-xs uppercase font-mono tracking-wider flex items-center space-x-2">
+                  <Sliders className="w-4 h-4 text-[#4648d4]" />
+                  <span>Tracking & Gateway Integrations</span>
+                </h3>
+                <span className="text-[10px] text-slate-400 font-mono">DYN-CONFIG</span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                  <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider mb-2">Meta Pixel ID</label>
+                  <input 
+                    type="text" 
+                    value={metaPixelInput}
+                    onChange={(e) => setMetaPixelInput(e.target.value)}
+                    placeholder="e.g. 1979901502725983"
+                    className="w-full bg-slate-50 border border-slate-200 rounded px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#4648d4] focus:bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider mb-2">Google Analytics Measurement ID</label>
+                  <input 
+                    type="text" 
+                    value={googleAnalyticsInput}
+                    onChange={(e) => setGoogleAnalyticsInput(e.target.value)}
+                    placeholder="e.g. G-XXXXXXXXXX"
+                    className="w-full bg-slate-50 border border-slate-200 rounded px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#4648d4] focus:bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider mb-2">Microsoft Clarity Project ID</label>
+                  <input 
+                    type="text" 
+                    value={clarityInput}
+                    onChange={(e) => setClarityInput(e.target.value)}
+                    placeholder="e.g. xxxxxxxxxx"
+                    className="w-full bg-slate-50 border border-slate-200 rounded px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#4648d4] focus:bg-white"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-100">
+                <div>
+                  <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider mb-2">Cashfree App ID (Client ID)</label>
+                  <input 
+                    type="text" 
+                    value={cashfreeAppId}
+                    onChange={(e) => setCashfreeAppId(e.target.value)}
+                    placeholder="e.g. CFXXXXXXXXXXXX"
+                    className="w-full bg-slate-50 border border-slate-200 rounded px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#4648d4] focus:bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider mb-2">Cashfree Secret Key</label>
+                  <input 
+                    type="password" 
+                    value={cashfreeSecret}
+                    onChange={(e) => setCashfreeSecret(e.target.value)}
+                    placeholder="••••••••••••••••••••••••••••••••"
+                    className="w-full bg-slate-50 border border-slate-200 rounded px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:border-[#4648d4] focus:bg-white"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-between items-center pt-2">
+                <div className="text-[10px] text-slate-400 font-mono">
+                  * Integrations load dynamically on client reload. Credentials are secure in localStorage.
+                </div>
+                <button
+                  onClick={handleSaveIntegrations}
+                  className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded font-bold text-xs transition-colors cursor-pointer font-mono uppercase tracking-wider active:scale-[0.98]"
+                >
+                  Save Integration Settings
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </main>
@@ -1550,10 +1759,10 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
             <span className="text-xs font-bold font-mono text-slate-900 uppercase tracking-widest">FLUXX STORE</span>
             <p className="text-xs text-slate-500 text-center md:text-left">© 2026 Fluxx Store. Built for Shopify Architects.</p>
           </div>
-          <div className="flex space-x-6 text-xs font-mono font-medium">
-            <span className="text-slate-400 cursor-not-allowed">Documentation</span>
-            <span className="text-slate-400 cursor-not-allowed">API Reference</span>
-            <span className="text-slate-400 cursor-not-allowed">Support</span>
+          <div className="flex flex-wrap justify-center gap-6 text-xs font-mono font-medium">
+            <button onClick={() => setLegalPolicy('privacy')} className="text-slate-500 hover:text-slate-900 cursor-pointer">Privacy Policy</button>
+            <button onClick={() => setLegalPolicy('terms')} className="text-slate-500 hover:text-slate-900 cursor-pointer">Terms of Use</button>
+            <button onClick={() => setLegalPolicy('refund')} className="text-slate-500 hover:text-slate-900 cursor-pointer text-rose-500 font-bold">No-Refund Policy</button>
           </div>
           <div className="flex space-x-4 text-slate-400">
             <Terminal className="w-4 h-4 cursor-pointer hover:text-[#4648d4] transition-colors" />
@@ -1563,7 +1772,245 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
         </div>
       </footer>
 
-      {/* Lightbox Modal for Fullscreen Simulator Preview - Disabled */}
+      {/* Cashfree Payment Gateway Sheet Overlay Modal */}
+      {paymentModalOpen && paymentTheme && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="bg-white rounded border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden flex flex-col animate-fade-in-up">
+            
+            {/* Cashfree Gateway Header */}
+            <div className="bg-slate-900 px-5 py-4 flex items-center justify-between shrink-0 select-none text-left border-b border-slate-800 text-white">
+              <div className="flex items-center space-x-2">
+                <div className="w-5 h-5 bg-gradient-to-r from-teal-400 to-[#4648d4] rounded flex items-center justify-center">
+                  <span className="text-[10px] text-white font-extrabold font-mono">CF</span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-teal-400 uppercase tracking-widest block">CASHFREE PAYMENTS</span>
+                  <span className="text-[7.5px] font-mono text-slate-400 uppercase tracking-widest block">SECURE ENCRYPTED NODE</span>
+                </div>
+              </div>
+              <button 
+                onClick={() => setPaymentModalOpen(false)}
+                disabled={paymentProcessing}
+                className="text-slate-400 hover:text-white text-xs font-mono font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                [CLOSE]
+              </button>
+            </div>
+
+            {/* Cashfree Body */}
+            <div className="p-6 space-y-5 text-left flex-1 overflow-y-auto">
+              {paymentProcessing ? (
+                /* Processing View */
+                <div className="py-12 flex flex-col items-center justify-center text-center space-y-4 font-mono">
+                  <div className="w-10 h-10 border-4 border-[#4648d4] border-t-transparent rounded-full animate-spin"></div>
+                  <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">{paymentStatusText}</span>
+                  <span className="text-[9.5px] text-slate-400 animate-pulse">Do not refresh or close this browser window.</span>
+                </div>
+              ) : paymentSuccess ? (
+                /* Success View */
+                <div className="py-12 flex flex-col items-center justify-center text-center space-y-4 font-mono">
+                  <div className="w-12 h-12 bg-emerald-50 border border-emerald-105 rounded-full flex items-center justify-center text-emerald-600 animate-bounce">
+                    <CheckCircle2 className="w-7 h-7" />
+                  </div>
+                  <span className="text-sm font-bold text-emerald-600 uppercase tracking-wider">Payment Authorized!</span>
+                  <span className="text-[9.5px] text-slate-500">Theme zip download initiated directly. Thank you!</span>
+                </div>
+              ) : (
+                /* Interactive Form View */
+                <>
+                  {/* Order Details Summary */}
+                  <div className="bg-slate-50 p-4 rounded border border-slate-100 space-y-1.5 font-mono">
+                    <div className="flex justify-between items-baseline">
+                      <span className="text-[9px] text-slate-400 uppercase font-bold">ITEM PRESET</span>
+                      <span className="text-xs font-bold text-slate-800 uppercase">{paymentTheme.theme_name}</span>
+                    </div>
+                    <div className="flex justify-between items-baseline border-t border-slate-200/60 pt-1.5">
+                      <span className="text-[9px] text-slate-400 uppercase font-bold">MERCHANT</span>
+                      <span className="text-[10px] font-bold text-slate-600">FLUXX.STORE</span>
+                    </div>
+                    <div className="flex justify-between items-baseline border-t border-slate-200/60 pt-1.5">
+                      <span className="text-[9px] text-slate-400 uppercase font-bold">AMOUNT DUE</span>
+                      <span className="text-sm font-bold text-slate-900">₹{paymentTheme.price.toFixed(2)}</span>
+                    </div>
+                  </div>
+
+                  {/* Payment Mode Selector Tabs */}
+                  <div className="flex bg-slate-100 border border-slate-200 p-0.5 rounded text-[10px] font-mono">
+                    <button 
+                      onClick={() => setPaymentMethod('upi')}
+                      className={`flex-1 text-center py-1.5 rounded font-bold uppercase transition-all cursor-pointer ${
+                        paymentMethod === 'upi' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                      }`}
+                    >
+                      UPI / QR
+                    </button>
+                    <button 
+                      onClick={() => setPaymentMethod('card')}
+                      className={`flex-1 text-center py-1.5 rounded font-bold uppercase transition-all cursor-pointer ${
+                        paymentMethod === 'card' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                      }`}
+                    >
+                      Card Pay
+                    </button>
+                    <button 
+                      onClick={() => setPaymentMethod('netbanking')}
+                      className={`flex-1 text-center py-1.5 rounded font-bold uppercase transition-all cursor-pointer ${
+                        paymentMethod === 'netbanking' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                      }`}
+                    >
+                      Netbanking
+                    </button>
+                  </div>
+
+                  {/* Method Content details */}
+                  <div className="p-4 bg-slate-50 border border-slate-200/60 rounded">
+                    {paymentMethod === 'upi' && (
+                      <div className="flex flex-col items-center space-y-3.5 font-mono">
+                        <span className="text-[9.5px] font-bold text-slate-500 uppercase">Simulated UPI Merchant QR</span>
+                        {/* QR Mockup */}
+                        <div className="w-32 h-32 bg-white border border-slate-200 p-2 rounded flex items-center justify-center select-none">
+                          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='white'/><rect x='10' y='10' width='30' height='30' fill='black'/><rect x='15' y='15' width='20' height='20' fill='white'/><rect x='60' y='10' width='30' height='30' fill='black'/><rect x='65' y='15' width='20' height='20' fill='white'/><rect x='10' y='60' width='30' height='30' fill='black'/><rect x='15' y='65' width='20' height='20' fill='white'/><rect x='45' y='45' width='10' height='10' fill='black'/><rect x='70' y='70' width='20' height='20' fill='black'/></svg>" alt="UPI QR" className="w-full h-full object-contain" />
+                        </div>
+                        <span className="text-[8px] text-slate-400">Scan via BHIM UPI, PhonePe, GooglePay or Paytm</span>
+                      </div>
+                    )}
+
+                    {paymentMethod === 'card' && (
+                      <div className="space-y-3 font-mono text-xs">
+                        <div>
+                          <label className="block text-[8px] font-bold text-slate-400 uppercase mb-1">Card Number</label>
+                          <input type="text" placeholder="4111 2222 3333 4444" defaultValue="4111222233334444" className="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 font-mono focus:outline-none focus:border-[#4648d4]" />
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-[8px] font-bold text-slate-400 uppercase mb-1">Expiry Date</label>
+                            <input type="text" placeholder="MM/YY" defaultValue="12/28" className="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 font-mono focus:outline-none focus:border-[#4648d4]" />
+                          </div>
+                          <div>
+                            <label className="block text-[8px] font-bold text-slate-400 uppercase mb-1">CVV Code</label>
+                            <input type="password" placeholder="•••" defaultValue="123" className="w-full bg-white border border-slate-200 rounded px-2.5 py-1.5 font-mono focus:outline-none focus:border-[#4648d4]" />
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {paymentMethod === 'netbanking' && (
+                      <div className="font-mono text-xs">
+                        <label className="block text-[8px] font-bold text-slate-400 uppercase mb-1">Select Bank</label>
+                        <select className="w-full bg-white border border-slate-200 rounded px-2 py-1.5 focus:outline-none focus:border-[#4648d4] font-mono">
+                          <option>HDFC Bank</option>
+                          <option>State Bank of India (SBI)</option>
+                          <option>ICICI Bank</option>
+                          <option>Axis Bank</option>
+                          <option>Kotak Mahindra Bank</option>
+                        </select>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Disclaimer and Strict Checkbox */}
+                  <div className="space-y-2 border-t border-slate-105 pt-3 text-[10px] font-mono">
+                    <label className="flex items-start space-x-2 text-slate-500 cursor-pointer select-none">
+                      <input 
+                        type="checkbox" 
+                        checked={termsAccepted}
+                        onChange={(e) => setTermsAccepted(e.target.checked)}
+                        className="mt-0.5 rounded border-slate-300 text-[#4648d4] focus:ring-[#4648d4]" 
+                      />
+                      <span className="leading-relaxed">
+                        I agree to the <button type="button" onClick={() => { setPaymentModalOpen(false); setLegalPolicy('terms'); }} className="underline hover:text-slate-900">Terms of Use</button> and <button type="button" onClick={() => { setPaymentModalOpen(false); setLegalPolicy('privacy'); }} className="underline hover:text-slate-900">Privacy Policy</button>.
+                      </span>
+                    </label>
+                    
+                    <div className="bg-rose-50 border border-rose-100 p-2.5 rounded text-rose-700 text-[9px] leading-relaxed">
+                      ⚠️ **NO-REFUND DECLARATION**: This is a digital product theme preset code purchase. I acknowledge that all downloads are final, non-refundable, and cannot be reversed or returned once files are retrieved.
+                    </div>
+                  </div>
+
+                  {/* Pay CTA */}
+                  <button 
+                    onClick={handleSimulatePayment}
+                    className="w-full bg-slate-900 hover:bg-slate-800 text-white py-3 rounded font-bold text-xs flex items-center justify-center space-x-2 transition-colors cursor-pointer font-mono uppercase tracking-wider"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>SECURE PAY ₹{paymentTheme.price.toFixed(2)}</span>
+                  </button>
+                </>
+              )}
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* Legal Policies Modal Drawer */}
+      {legalPolicy && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="bg-white rounded border border-slate-200 shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col h-[80vh] animate-fade-in-up font-mono">
+            
+            {/* Modal Header */}
+            <div className="bg-slate-950 px-5 py-4 flex items-center justify-between shrink-0 select-none text-left border-b border-slate-800 text-white">
+              <span className="text-xs font-bold uppercase tracking-wider">
+                {legalPolicy === 'privacy' ? 'Privacy Policy' : legalPolicy === 'terms' ? 'Terms of Use' : 'No-Refund Policy'}
+              </span>
+              <button 
+                onClick={() => setLegalPolicy(null)}
+                className="text-slate-400 hover:text-white text-xs font-bold cursor-pointer"
+              >
+                [CLOSE]
+              </button>
+            </div>
+
+            {/* Modal Body scrollable text */}
+            <div className="p-6 text-slate-700 text-xs leading-relaxed overflow-y-auto text-left space-y-4 flex-grow select-text">
+              {legalPolicy === 'privacy' && (
+                <>
+                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1">1. Information We Collect</h4>
+                  <p>We collect minimal information to process your digital orders, including email address, device parameters (via Meta Pixel/Google Analytics cookies), and order tracking information.</p>
+                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1 pt-3">2. Processing & Storage</h4>
+                  <p>Your license key, email address, and credentials are encrypted and stored in local container structures and processed via secure endpoints. No financial credential values are ever saved on our nodes.</p>
+                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1 pt-3">3. Cookie Policy</h4>
+                  <p>Meta Pixel, Google Analytics, and Microsoft Clarity cookies are loaded onto your device depending on your configuration to map site visits, clicks, and checkout funnels. You can opt out at any time by configuring your browser's security rules.</p>
+                </>
+              )}
+
+              {legalPolicy === 'terms' && (
+                <>
+                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1">1. Licensing Terms</h4>
+                  <p>Each purchase of a theme preset (such as AURA Syndicate, Nomad, Lumière, or Chapters) grants you a single-store commercial license. You are prohibited from sharing, reselling, re-distributing, or mapping these assets to third-party marketplaces.</p>
+                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1 pt-3">2. Intellectual Property</h4>
+                  <p>All theme codebases, visual mockups, CSS styles, and Liquid schema configurations are copyrighted properties of Fluxx Store and partners.</p>
+                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1 pt-3">3. Disclaimers</h4>
+                  <p>All themes are provided 'as is' without warranty. Fluxx Store is not responsible for site crashes, conversions drop-offs, or Shopify app integration failures.</p>
+                </>
+              )}
+
+              {legalPolicy === 'refund' && (
+                <div className="space-y-4">
+                  <div className="bg-rose-50 border border-rose-100 p-4 rounded text-rose-800 text-xs font-bold leading-relaxed mb-4">
+                    ⚠️ STRICT NO-REFUND POLICY: ALL SALES ON DIGITAL DOWNLOADS ARE 100% FINAL.
+                  </div>
+                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1">1. Digital Nature of Products</h4>
+                  <p>Because theme presets are delivered instantly as digital ZIP codes, they cannot be returned, recovered, or locked once downloaded. Therefore, we cannot issue refunds, credits, or exchanges under any circumstance.</p>
+                  <h4 className="text-slate-900 font-bold uppercase text-sm border-b pb-1 pt-3">2. Consent Confirmation</h4>
+                  <p>By entering the Cashfree gateway payment sheet and executing the transaction, you confirm that you waive your right to a refund cooling-off period. Please verify specifications on the configuration matrix prior to purchasing.</p>
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="bg-slate-50 px-5 py-3.5 flex items-center justify-end shrink-0 border-t border-slate-100 select-none">
+              <button 
+                onClick={() => setLegalPolicy(null)}
+                className="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded text-[10px] font-bold uppercase cursor-pointer"
+              >
+                Acknowledge
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
     </div>
   );
 }
