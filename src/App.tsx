@@ -104,7 +104,7 @@ export default function App() {
 
 
   useEffect(() => {
-    const metaId = localStorage.getItem('fluxx_meta_pixel_id') || '1979901502725983';
+    const metaId = localStorage.getItem('fluxx_meta_pixel_id') || '';
     const gaId = localStorage.getItem('fluxx_google_analytics_id');
     const clarityId = localStorage.getItem('fluxx_clarity_id');
 
@@ -233,7 +233,7 @@ export default function App() {
     }
   }, [activeTab, selectedBlogPost]);
   // Integrations State
-  const [metaPixelInput, setMetaPixelInput] = useState(() => localStorage.getItem('fluxx_meta_pixel_id') || '1979901502725983');
+  const [metaPixelInput, setMetaPixelInput] = useState(() => localStorage.getItem('fluxx_meta_pixel_id') || '');
   const [googleAnalyticsInput, setGoogleAnalyticsInput] = useState(() => localStorage.getItem('fluxx_google_analytics_id') || '');
   const [clarityInput, setClarityInput] = useState(() => localStorage.getItem('fluxx_clarity_id') || '');
   const [cashfreeAppId, setCashfreeAppId] = useState(() => localStorage.getItem('fluxx_cashfree_appid') || '');
