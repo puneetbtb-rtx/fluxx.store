@@ -29,6 +29,7 @@ import {
 import themesDataRaw from './themesData.json';
 const themesData = themesDataRaw as Theme[];
 import skillsDataRaw from './skillsData.json';
+import blogsData from './blogsData.json';
 
 
 interface Theme {
@@ -85,9 +86,10 @@ const DEFAULT_STATS = {
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'catalog' | 'themes' | 'admin' | 'detail' | 'skills' | 'skill_detail'>('catalog');
+  const [activeTab, setActiveTab] = useState<'catalog' | 'themes' | 'admin' | 'detail' | 'skills' | 'skill_detail' | 'blog'>('catalog');
   const [selectedTheme, setSelectedTheme] = useState<Theme | null>(null);
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
+  const [selectedBlogPost, setSelectedBlogPost] = useState<any | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [copiedCodeIndex, setCopiedCodeIndex] = useState<number | null>(null);
@@ -163,6 +165,73 @@ export default function App() {
       document.head.appendChild(clarityScript);
     }
   }, []);
+
+  // Dynamic SEO, AEO, and GEO Meta & JSON-LD injection
+  useEffect(() => {
+    const schemaId = 'dynamic-blog-schema';
+    const existingSchema = document.getElementById(schemaId);
+    if (existingSchema) {
+      existingSchema.remove();
+    }
+
+    if (activeTab === 'blog' && selectedBlogPost) {
+      document.title = `${selectedBlogPost.title} | Fluxx E-Commerce`;
+      
+      const metaDescription = document.querySelector('meta[name="description"]');
+      if (metaDescription) {
+        metaDescription.setAttribute('content', selectedBlogPost.excerpt);
+      }
+
+      // Construct JSON-LD Schema
+      const blogSchema = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": selectedBlogPost.title,
+        "description": selectedBlogPost.excerpt,
+        "datePublished": "2026-08-01",
+        "author": {
+          "@type": "Person",
+          "name": selectedBlogPost.author
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Fluxx Store",
+          "logo": {
+            "@type": "ImageObject",
+            "url": window.location.origin + "/logo.png"
+          }
+        }
+      };
+
+      const faqsSchema = selectedBlogPost.faqs?.map((faq: any) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      })) || [];
+
+      const fullSchemaGraph = {
+        "@graph": [
+          blogSchema,
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faqsSchema
+          }
+        ]
+      };
+
+      const script = document.createElement('script');
+      script.id = schemaId;
+      script.type = 'application/ld+json';
+      script.innerHTML = JSON.stringify(fullSchemaGraph);
+      document.head.appendChild(script);
+    } else {
+      document.title = "Fluxx Store - Premium High-Converting Shopify Themes";
+    }
+  }, [activeTab, selectedBlogPost]);
   // Integrations State
   const [metaPixelInput, setMetaPixelInput] = useState(() => localStorage.getItem('fluxx_meta_pixel_id') || '1979901502725983');
   const [googleAnalyticsInput, setGoogleAnalyticsInput] = useState(() => localStorage.getItem('fluxx_google_analytics_id') || '');
@@ -524,6 +593,16 @@ export default function App() {
                 }`}
               >
                 Skills
+              </button>
+              <button 
+                onClick={() => { setActiveTab('blog'); setSelectedBlogPost(null); setSelectedTheme(null); }}
+                className={`font-semibold text-xs uppercase tracking-wide transition-colors ${
+                  activeTab === 'blog'
+                    ? 'text-[#4648d4] border-b-2 border-[#4648d4] pb-1'
+                    : 'text-slate-500 hover:text-[#4648d4]'
+                }`}
+              >
+                Blogs
               </button>
             </div>
           </div>
@@ -1397,6 +1476,222 @@ Five terminal skills that run a Meta Ads workflow end-to-end:
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* VIEW: BLOGS / RESOURCES LIST */}
+        {activeTab === 'blog' && !selectedBlogPost && (
+          <div className="max-w-7xl mx-auto px-6 md:px-12 py-8">
+            <div className="text-left border-b border-slate-200 pb-5 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <h1 className="text-xl font-bold text-slate-900 font-mono uppercase tracking-tight">E-Commerce Knowledge Base</h1>
+                <p className="text-xs text-slate-500 mt-1">
+                  High-performance strategies, speed optimization tutorials, and Generative Search marketing guidelines.
+                </p>
+              </div>
+              <div className="text-[10px] text-slate-400 font-mono">
+                OPTIMIZED FOR SEO / AEO / GEO
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+              {blogsData.map((post: any) => (
+                <article 
+                  key={post.id}
+                  onClick={() => setSelectedBlogPost(post)}
+                  className="group flex flex-col h-full border border-slate-200 hover:border-[#4648d4] hover:shadow-lg transition-all duration-300 rounded bg-white overflow-hidden cursor-pointer"
+                >
+                  <div className="p-6 flex flex-col h-full space-y-4">
+                    <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono font-medium">
+                      <span>{post.date}</span>
+                      <span>{post.readTime}</span>
+                    </div>
+
+                    <h2 className="text-sm font-bold text-slate-900 leading-snug group-hover:text-[#4648d4] transition-colors font-mono uppercase">
+                      {post.title}
+                    </h2>
+
+                    <p className="text-xs text-slate-500 flex-grow leading-relaxed">
+                      {post.excerpt}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                      {post.keywords.slice(0, 2).map((kw: string) => (
+                        <span key={kw} className="text-[8px] font-bold font-mono px-2 py-0.5 bg-slate-50 border border-slate-200 rounded text-slate-500 uppercase">
+                          {kw}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center text-[#4648d4] text-[10px] font-bold font-mono pt-2">
+                      <span>READ ARTICLE</span>
+                      <ChevronRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* VIEW: BLOG POST READER DETAIL */}
+        {activeTab === 'blog' && selectedBlogPost && (
+          <div className="max-w-4xl mx-auto px-6 md:px-12 py-8 text-left">
+            {/* Back CTA */}
+            <button 
+              onClick={() => setSelectedBlogPost(null)}
+              className="flex items-center space-x-1.5 text-[10px] text-slate-500 hover:text-slate-900 font-bold font-mono uppercase tracking-wider mb-6 cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Blogs</span>
+            </button>
+
+            {/* Post Header */}
+            <header className="space-y-4 border-b border-slate-200 pb-6 mb-8">
+              <div className="flex flex-wrap items-center gap-3 text-[10px] font-mono font-medium text-slate-400">
+                <span className="uppercase text-indigo-600 font-bold bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">
+                  {selectedBlogPost.readTime}
+                </span>
+                <span>•</span>
+                <span>{selectedBlogPost.date}</span>
+                <span>•</span>
+                <span>By {selectedBlogPost.author}</span>
+              </div>
+
+              <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight font-mono uppercase">
+                {selectedBlogPost.title}
+              </h1>
+
+              <div className="flex flex-wrap gap-2 pt-2">
+                {selectedBlogPost.keywords.map((kw: string) => (
+                  <span key={kw} className="text-[9px] font-bold font-mono px-2.5 py-0.5 bg-slate-50 border border-slate-200 rounded text-slate-500 uppercase">
+                    #{kw}
+                  </span>
+                ))}
+              </div>
+            </header>
+
+            {/* Post Body (Standard article tags) */}
+            <div className="prose prose-slate max-w-none text-xs leading-relaxed text-slate-600 space-y-6 select-text">
+              {/* Splitting content lines to simulate dynamic paragraphs and styling headings */}
+              {selectedBlogPost.content.split('\n\n').map((paragraph: string, idx: number) => {
+                if (paragraph.startsWith('# ')) {
+                  return null; // Heading is already in header
+                }
+                if (paragraph.startsWith('## ')) {
+                  return (
+                    <h2 key={idx} className="text-sm font-bold text-slate-900 uppercase font-mono border-b pb-1 pt-4">
+                      {paragraph.replace('## ', '')}
+                    </h2>
+                  );
+                }
+                if (paragraph.startsWith('### ')) {
+                  return (
+                    <h3 key={idx} className="text-xs font-bold text-slate-800 uppercase font-mono pt-2">
+                      {paragraph.replace('### ', '')}
+                    </h3>
+                  );
+                }
+                if (paragraph.startsWith('- ')) {
+                  return (
+                    <ul key={idx} className="list-disc pl-5 space-y-1.5">
+                      {paragraph.split('\n').map((li, lidx) => (
+                        <li key={lidx}>{li.replace('- ', '')}</li>
+                      ))}
+                    </ul>
+                  );
+                }
+                if (paragraph.startsWith('`')) {
+                  return (
+                    <pre key={idx} className="bg-slate-950 text-slate-200 p-4 rounded text-[10px] font-mono leading-relaxed overflow-x-auto">
+                      <code>{paragraph.replace(/`/g, '')}</code>
+                    </pre>
+                  );
+                }
+                if (paragraph.startsWith('|')) {
+                  const rows = paragraph.split('\n').filter(Boolean);
+                  return (
+                    <div key={idx} className="overflow-x-auto my-4 border border-slate-200 rounded">
+                      <table className="w-full text-left text-[11px] font-mono border-collapse">
+                        <thead>
+                          <tr className="bg-slate-50 border-b border-slate-200">
+                            {rows[0].split('|').map((col, cidx) => col.trim() && (
+                              <th key={cidx} className="p-3 font-bold text-slate-700">{col.trim()}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {rows.slice(2).map((row, ridx) => (
+                            <tr key={ridx} className="hover:bg-slate-50/50">
+                              {row.split('|').map((col, cidx) => col.trim() && (
+                                <td key={cidx} className="p-3 text-slate-600">{col.trim()}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
+                return (
+                  <p key={idx} className="leading-relaxed">
+                    {paragraph}
+                  </p>
+                );
+              })}
+            </div>
+
+            {/* Answer Engine Optimization (AEO) Q&A Section */}
+            {selectedBlogPost.faqs && selectedBlogPost.faqs.length > 0 && (
+              <section className="mt-12 bg-slate-50 border border-slate-200 rounded-lg p-6 space-y-4">
+                <div className="border-b border-slate-200 pb-3">
+                  <h3 className="text-xs font-bold font-mono text-slate-900 uppercase tracking-wider flex items-center space-x-2">
+                    <BookOpen className="w-4 h-4 text-[#4648d4]" />
+                    <span>Direct Answers & FAQ Engine (AEO/GEO Index)</span>
+                  </h3>
+                  <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                    This section maps structured responses optimized for Gemini, Perplexity, and ChatGPT citations.
+                  </p>
+                </div>
+                
+                <div className="space-y-4">
+                  {selectedBlogPost.faqs.map((faq: any, idx: number) => (
+                    <details 
+                      key={idx} 
+                      className="group border border-slate-200 rounded bg-white p-4 open:border-[#4648d4] open:ring-1 open:ring-[#4648d4]/10 transition-colors"
+                      open
+                    >
+                      <summary className="font-mono text-xs font-bold text-slate-800 cursor-pointer list-none flex justify-between items-center select-none">
+                        <span>Q: {faq.question}</span>
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform" />
+                      </summary>
+                      <div className="mt-3 text-xs text-slate-600 leading-relaxed pl-4 border-l-2 border-[#4648d4]">
+                        <strong>Answer:</strong> {faq.answer}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Content Call-To-Action (Theme Recommendation) */}
+            <div className="mt-12 bg-gradient-to-br from-slate-900 to-slate-950 text-white rounded-lg p-8 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-[#4648d4]/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div className="space-y-2 max-w-md">
+                <span className="text-[9px] font-mono font-bold text-teal-400 uppercase tracking-widest block">CONVERSION OPTIMIZED PRESETS</span>
+                <h4 className="text-base font-bold font-mono uppercase tracking-tight">Deploy a High-Performance Store Today</h4>
+                <p className="text-[11px] text-slate-300 leading-relaxed font-mono">
+                  Scale your store with themes optimized for LCP under 1.2s, built-in Cashfree payments, and microdata schema hooks.
+                </p>
+              </div>
+              <button 
+                onClick={() => { setActiveTab('catalog'); setSelectedBlogPost(null); }}
+                className="bg-white hover:bg-slate-100 text-slate-900 px-5 py-3 rounded font-bold text-xs flex items-center space-x-2 transition-colors shrink-0 font-mono uppercase tracking-wider cursor-pointer active:scale-[0.98]"
+              >
+                <span>EXPLORE PRESETS</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         )}
