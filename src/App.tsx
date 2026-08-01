@@ -192,6 +192,19 @@ export default function App() {
   // Legal Drawer State
   const [legalPolicy, setLegalPolicy] = useState<'privacy' | 'terms' | 'refund' | null>(null);
 
+  // Admin Link Visibility (separate URL parameter access)
+  const [showAdminLink, setShowAdminLink] = useState(() => {
+    return sessionStorage.getItem('fluxx_show_admin_link') === 'true';
+  });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('admin') === 'true' || params.get('manage') === 'fluxx') {
+      setShowAdminLink(true);
+      sessionStorage.setItem('fluxx_show_admin_link', 'true');
+    }
+  }, []);
+
   // Admin passcode lock state
   const [passcode, setPasscode] = useState('');
   const [passcodeError, setPasscodeError] = useState(false);
@@ -432,6 +445,13 @@ export default function App() {
     setAdminAuthenticated(false);
     setPasscode('');
     setActiveTab('catalog');
+    setShowAdminLink(false);
+    sessionStorage.removeItem('fluxx_show_admin_link');
+    // Clear URL parameters
+    const url = new URL(window.location.href);
+    url.searchParams.delete('admin');
+    url.searchParams.delete('manage');
+    window.history.replaceState({}, '', url.pathname + url.search);
   };
 
   const handleCopyCode = (codeText: string, index: number) => {
@@ -509,28 +529,24 @@ export default function App() {
           </div>
           
           <div className="flex items-center space-x-4">
-            {activeTab === 'admin' ? (
-              <button 
-                onClick={exitAdmin} 
-                className="flex items-center space-x-1.5 text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-3.5 py-1.5 rounded font-bold font-mono tracking-wider cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5 text-rose-500" />
-                <span>EXIT ADMIN</span>
-              </button>
-            ) : (
-              <button 
-                onClick={() => {
-                  if (adminAuthenticated) {
-                    setActiveTab('admin');
-                  } else {
-                    setActiveTab('admin');
-                  }
-                }} 
-                className="flex items-center space-x-1.5 text-[10px] bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded font-bold font-mono tracking-wider cursor-pointer"
-              >
-                <Sliders className="w-3.5 h-3.5" />
-                <span>ADMIN PANEL</span>
-              </button>
+            {showAdminLink && (
+              activeTab === 'admin' ? (
+                <button 
+                  onClick={exitAdmin} 
+                  className="flex items-center space-x-1.5 text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-3.5 py-1.5 rounded font-bold font-mono tracking-wider cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5 text-rose-500" />
+                  <span>EXIT ADMIN</span>
+                </button>
+              ) : (
+                <button 
+                  onClick={() => setActiveTab('admin')} 
+                  className="flex items-center space-x-1.5 text-[10px] bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded font-bold font-mono tracking-wider cursor-pointer"
+                >
+                  <Sliders className="w-3.5 h-3.5" />
+                  <span>ADMIN PANEL</span>
+                </button>
+              )
             )}
           </div>
         </div>
