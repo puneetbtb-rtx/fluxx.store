@@ -228,23 +228,23 @@ export default function App() {
   // Category grouping helper
   const getThemeCategory = (theme: Theme) => {
     const folder = theme.folder_name;
-    if (folder === 'aura-theme' || folder === 'nomad-theme' || folder === 'wilder-heritage-theme') return 'Fashion & Apparel';
-    if (folder === 'chapters-theme') return 'Tech & Gadgets';
-    if (folder === 'galerie-modern-theme' || folder === 'paradox-luxe-theme' || folder === 'lumiere-theme') return 'Luxury & Lifestyle';
+    if (folder === 'aura-theme' || folder === 'nomad-theme') return 'Fashion';
+    if (folder === 'wilder-heritage-theme') return 'General';
+    if (folder === 'chapters-theme') return 'Books';
+    if (folder === 'galerie-modern-theme') return 'Art';
+    if (folder === 'paradox-luxe-theme' || folder === 'lumiere-theme') return 'Luxury';
     
-    const fashionFolders = ['aurora-flow', 'haute-couture', 'brutalist-street', 'sleek-apparel', 'kinetic-motion', 'bold-skincare'];
+    const fashionFolders = ['Haute-couture', 'brutalist-street', 'sleek-apparel', 'kinetic-motion', 'bold-skincare'];
     const techFolders = ['apex-tech', 'titan-wearables', 'resonance-audio', 'venture-grid'];
     const luxuryFolders = ['monolith-minimalist', 'noir-prestige', 'narrative-studio', 'the-gazette', 'pure-living', 'atelier-studio', 'crafted-legacy'];
-    const businessFolders = ['syndicate-trade', 'matrix-digital'];
 
-    if (fashionFolders.includes(folder)) return 'Fashion & Apparel';
-    if (techFolders.includes(folder)) return 'Tech & Gadgets';
-    if (luxuryFolders.includes(folder)) return 'Luxury & Lifestyle';
-    if (businessFolders.includes(folder)) return 'Business & SaaS';
-    return 'Luxury & Lifestyle';
+    if (fashionFolders.includes(folder)) return 'Fashion';
+    if (techFolders.includes(folder)) return 'General';
+    if (luxuryFolders.includes(folder)) return 'Luxury';
+    return 'General';
   };
 
-  const categoriesList = ['All', 'Fashion & Apparel', 'Tech & Gadgets', 'Luxury & Lifestyle', 'Business & SaaS'];
+  const categoriesList = ['All', 'Fashion', 'Art', 'Luxury', 'Books', 'General'];
 
   // Verify Admin passcode
   const handlePasscodeSubmit = (e: React.FormEvent) => {
@@ -507,7 +507,7 @@ export default function App() {
                   {/* Category 1 */}
                   <div 
                     onClick={() => {
-                      setSelectedCategory('Fashion & Apparel');
+                      setSelectedCategory('Fashion');
                       setActiveTab('themes');
                       window.scrollTo(0, 0);
                     }}
@@ -516,8 +516,8 @@ export default function App() {
                     <div className="w-10 h-10 bg-indigo-50 border border-indigo-150 flex items-center justify-center rounded mb-4 text-[#4648d4] group-hover:scale-105 transition-transform">
                       <ShoppingBag className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Fashion & Apparel</h3>
-                    <p className="text-xs text-slate-500 mb-4 leading-relaxed">High-contrast brutalist and haute fashion presets designed for luxury apparel and clothing brands.</p>
+                    <h3 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Fashion</h3>
+                    <p className="text-xs text-slate-500 mb-4 leading-relaxed">High-contrast brutalist and streetwear fashion presets designed for luxury apparel and clothing brands.</p>
                     <button className="text-[10px] font-bold font-mono text-[#4648d4] uppercase tracking-wider flex items-center space-x-1">
                       <span>Explore Collection</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -527,7 +527,7 @@ export default function App() {
                   {/* Category 2 */}
                   <div 
                     onClick={() => {
-                      setSelectedCategory('Tech & Gadgets');
+                      setSelectedCategory('Art');
                       setActiveTab('themes');
                       window.scrollTo(0, 0);
                     }}
@@ -536,10 +536,10 @@ export default function App() {
                     <div className="w-10 h-10 bg-slate-100 border border-slate-200 flex items-center justify-center rounded mb-4 text-slate-800 group-hover:scale-105 transition-transform">
                       <Grid className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Tech & Gadgets</h3>
-                    <p className="text-xs text-slate-500 mb-4 leading-relaxed">Sleek, monospaced tech grids and spec layouts optimized for smart devices and tech gear stores.</p>
+                    <h3 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Art</h3>
+                    <p className="text-xs text-slate-500 mb-4 leading-relaxed">Minimalist canvas white layouts and editorial frames optimized for fine arts, gallery curations, and studios.</p>
                     <button className="text-[10px] font-bold font-mono text-[#4648d4] uppercase tracking-wider flex items-center space-x-1">
-                      <span>View Tech Presets</span>
+                      <span>Explore Art Themes</span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -547,19 +547,19 @@ export default function App() {
                   {/* Category 3 */}
                   <div 
                     onClick={() => {
-                      setSelectedCategory('Luxury & Lifestyle');
+                      setSelectedCategory('Luxury');
                       setActiveTab('themes');
                       window.scrollTo(0, 0);
                     }}
                     className="group p-6 border border-slate-200 hover:border-[#4648d4] transition-all duration-350 rounded bg-white cursor-pointer text-left"
                   >
-                    <div className="w-10 h-10 bg-[#e6deff] border border-slate-200 flex items-center justify-center rounded mb-4 text-slate-800 group-hover:scale-105 transition-transform">
+                    <div className="w-10 h-10 bg-[#e6deff] border border-slate-200 flex items-center justify-center rounded mb-4 text-[#4648d4] group-hover:scale-105 transition-transform">
                       <BookOpen className="w-5 h-5" />
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Luxury & Lifestyle</h3>
-                    <p className="text-xs text-slate-500 mb-4 leading-relaxed">Elegant, spacious editorial frameworks for boutique catalogs, jewelry, skincare, and fragrance.</p>
+                    <h3 className="text-base font-bold text-slate-900 mb-2 font-mono uppercase">Luxury</h3>
+                    <p className="text-xs text-slate-500 mb-4 leading-relaxed">Elegant gold-accented interfaces for fine jewelry, diamonds, premium cosmetics, and boutique lifestyles.</p>
                     <button className="text-[10px] font-bold font-mono text-[#4648d4] uppercase tracking-wider flex items-center space-x-1">
-                      <span>View Story Themes</span>
+                      <span>Explore Luxury</span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
