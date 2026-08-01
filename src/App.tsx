@@ -152,6 +152,16 @@ export default function App() {
       themeViews: prev.themeViews + 1
     }));
     addEvent('view', `Visitor viewed details for ${theme.theme_name}`);
+    
+    // Meta Pixel Event
+    if (typeof (window as any).fbq !== 'undefined') {
+      (window as any).fbq('track', 'ViewContent', {
+        content_name: theme.theme_name,
+        content_category: theme.niche,
+        value: theme.price,
+        currency: 'INR'
+      });
+    }
   };
 
   const trackCheckoutStart = (theme: Theme) => {
@@ -160,6 +170,16 @@ export default function App() {
       checkoutIntents: prev.checkoutIntents + 1
     }));
     addEvent('checkout', `Checkout funnel entered for ${theme.theme_name}`);
+    
+    // Meta Pixel Event
+    if (typeof (window as any).fbq !== 'undefined') {
+      (window as any).fbq('track', 'InitiateCheckout', {
+        content_name: theme.theme_name,
+        content_category: theme.niche,
+        value: theme.price,
+        currency: 'INR'
+      });
+    }
   };
 
   const trackPurchase = (theme: Theme) => {
@@ -169,6 +189,16 @@ export default function App() {
       revenue: prev.revenue + theme.price
     }));
     addEvent('purchase', `🎉 Purchased ${theme.theme_name} (₹${theme.price.toFixed(2)})`);
+    
+    // Meta Pixel Event
+    if (typeof (window as any).fbq !== 'undefined') {
+      (window as any).fbq('track', 'Purchase', {
+        content_name: theme.theme_name,
+        content_category: theme.niche,
+        value: theme.price,
+        currency: 'INR'
+      });
+    }
   };
 
   const trackSkillView = (skill: Skill) => {
