@@ -1,0 +1,33 @@
+# Fluxx Store - High-Converting Shopify Themes Portal
+
+Fluxx Store is a curated portal displaying high-performance Shopify Liquid theme presets, custom agentic coding scripts, and analytics integration matrices.
+
+## Navigation Tab Routes
+- **Catalog** (`activeTab === 'catalog'`): Highlights the core Spotlight theme (AURA Syndicate) and active conversions list.
+- **Themes** (`activeTab === 'themes'`): Provides filters across niche labels (Fashion, Art, Luxury, Books, General) to view design features.
+- **Blogs** (`activeTab === 'blog'`): Full SEO/AEO/GEO optimized knowledge base articles and FAQ schema index.
+- **Skills** (`activeTab === 'skills'`): Orchestrates agentic CLI actions for automated Shopify tasks.
+- **Admin Panel** (`activeTab === 'admin'`): Secure tracking dashboards. Hidden from nav; access via URL params `?admin=true` or `?manage=fluxx`.
+
+## Shopify Theme Presets
+1. **AURA Syndicate**
+   - **Niche:** Luxury, Watch Brand, Streetwear
+   - **LCP Speed:** 1.2 seconds
+   - **Key Features:** Full-screen cinematic hero sliders, stock indicators, size drawer guides.
+2. **Nomad**
+   - **Niche:** Streetwear Apparel & D2C Clothing
+   - **LCP Speed:** 1.1 seconds
+   - **Key Features:** Cinematic video backgrounds, shop the look grids, swipeable collections carousel.
+3. **Lumière**
+   - **Niche:** High-End Jewellery & Luxury Boutiques
+   - **LCP Speed:** 1.3 seconds
+   - **Key Features:** 360-degree interactive product gallery, dynamic swatches, stock scarcity notices.
+4. **Chapters**
+   - **Niche:** Bookstores, Art & Reading Hubs
+   - **LCP Speed:** 1.0 seconds
+   - **Key Features:** High-density reading grids, smart predictive search nodes, variant specifications list.
+
+## Checkout & Payment Gateway
+- **Merchant Partner:** Cashfree Payments Secure Nodes.
+- **Modes:** UPI/QR scans, Credit/Debit Card processing, local Netbanking portals.
+- **Refund Policy:** Strict No-Refund / All Sales Final policy on digital theme ZIP downloads.
